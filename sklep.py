@@ -504,8 +504,8 @@ def strona_produktu(p):
     # podobne produkty: automatycznie z tej samej kategorii (wanny -> wanny, bieznie i akcesoria -> bieznie), tylko dostepne, kolejnosc jak w sklepie klienta
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
     kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
-    pod = [PID[i] for i in kol_pod if i != p['id'] and PID[i]['typ'] == typ_pod and PID[i]['dost'] != 'brak']
-    pod.sort(key=lambda x: x.get('model') in MALE)
+    typy_pod = ('wanna',) if typ_pod == 'wanna' else ('bieznia', 'akcesorium')
+    pod = [PID[i] for i in kol_pod if i != p['id'] and PID[i]['typ'] in typy_pod and PID[i]['dost'] != 'brak' and PID[i].get('model') not in MALE]   # klient 28.11 22:03
     nav = ('<div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button>'
            '<button type="button" data-k="1" aria-label="Następne produkty"></button></div>') if len(pod) > 2 else ''
     sek_pod = (f'<section class="pods" aria-labelledby="h-pod"><div class="wrap"><div class="sg"><h2 id="h-pod">Podobne produkty</h2>{nav}</div>'
@@ -575,6 +575,7 @@ def strona_produktu(p):
     </div>
   </div>
 </section>
+{sek_pod}
 {pas_ikon}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
@@ -583,7 +584,6 @@ def strona_produktu(p):
   </div>
 </section>
 {sek_dol}
-{sek_pod}
 <div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">{E(p['nazwa'])}</span><b>{zl(p['cena'])}</b>{pas_kup}</div></div>'''
     zapisz(p['slug'], podstrona(tytul, opis_m, p['slug'] + '/', tresc, ld, SKR_P))
 
