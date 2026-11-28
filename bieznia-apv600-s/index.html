@@ -878,6 +878,56 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .fa .od::before,.siatka .fa .od::before{border-width:14px 0 14px 22px;margin-left:6px}
 .media-s .fa .od::after,.siatka .fa .od::after{width:30px;height:30px;left:-9px;top:-9px}
 @media (max-width:640px){.media-s .fa .od,.siatka .fa .od{width:64px;height:64px}}
+
+/* opis 1:1 jak na aquaholm.pl: kontener 1140, z lewej pozycja "Opis" (200 px), kolumna opisu 600 px */
+.opis-s>.wrap{width:min(var(--w),1140px)}
+@media (min-width:901px){
+.opis-s>.wrap{display:grid;grid-template-columns:200px minmax(0,600px);column-gap:22px;align-items:start}
+.op-nav{display:block;padding-top:6px}
+.op-nav span{display:block;padding:12px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1rem}
+.op-h{font-size:28px;font-weight:500;margin:0 0 18px}
+}
+@media (max-width:900px){.op-nav{display:none}}
+.opis{font-size:1rem}
+.opis p,.opis li{text-align:left;hyphens:manual;-webkit-hyphens:manual;line-height:1.6}
+.opis p{margin-top:0;margin-bottom:0}
+.opis .of-r,.opis .of-v,.opis .ikony,.opis table.par,.opis .ol,.opis .wyr,.opis > p{margin-top:22px}
+.opis h3,.opis h3[data-p]{font-size:1rem!important;font-weight:700;margin-top:22px;padding-top:0;border-top:0;line-height:1.5}
+.opis h3 + p,.opis h3 + .ol,.opis h3 + table.par,.opis h3 + .wyr,.opis h3 + .of-r{margin-top:2px}
+.opis h3:first-child{margin-top:0}
+.opis .wyr{background:none;border-left:0;padding:0;color:#d7140f}
+.opis .wyr p:first-child{margin-top:0}
+.opis h3.red{color:#d7140f}
+.opis .of-r{line-height:0;font-size:0}
+.opis .of-i{display:inline-block;vertical-align:bottom;max-width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.opis .of-i img{display:block;width:100%;height:auto}
+.opis .of-v{width:100%;margin-left:0;margin-right:0}
+.opis .of-v .fa{position:relative;display:block;width:100%;height:auto;background:#000;overflow:hidden}
+.opis .of-v .fa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+.opis .of-v .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.opis .of-v .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:72px;height:72px}
+.opis .of-v .od::before{border-width:13px 0 13px 20px;margin-left:6px}
+.opis .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opis .ikony li{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:6px;font-size:.74rem;line-height:1.2;border-top-width:3px}
+.opis .ikony .ik{width:40px;height:40px}.opis .ikony .ik svg{width:22px;height:22px}.opis .ikony .ik::before{display:none}
+@media (max-width:560px){.opis .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opis .promo{margin-top:22px;margin-bottom:0}
+.opis .par th{width:46%}
+
+@media (min-width:901px){.opis .of-v .fa{aspect-ratio:auto!important;height:var(--fh)}}
+.opis .of-v .fa img{object-fit:contain;opacity:1}
+
+/* tekst opisu zwarty jak na aquaholm.pl (15 px, linie bez duzych odstepow) */
+.opis,.opis p,.opis li,.opis .par th,.opis .par td,.opis .wyr{font-size:15px;line-height:1.5}
+.opis > p,.opis .wyr p{margin-top:6px}
+.opis h3 + p{margin-top:2px}
+.opis .ol{margin-top:6px}
+.opis .ol li{padding:0 0 0 16px;border-bottom:0}
+.opis ul.ol li::before{content:"–";background:none;width:auto;height:auto;left:0;top:0}
+.opis table.par{margin-top:8px}
+.opis .par th,.opis .par td{padding:3px 10px}
+
+@media (max-width:900px){.opis .of-i{width:100%!important;margin:0!important}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznie-elektryczne/"}, {"@type": "ListItem", "position": 3, "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-s/"}]}, {"@type": "Product", "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S, ekran LCD, pas biegowy 125 x 38 cm", "sku": "APV8000-5-1-1-1", "brand": {"@type": "Brand", "name": "APVsport"}, "image": ["https://wylinka-podglad.pl/treg-koncepcja/img/o/a4dc243cc121.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/ebe68ba0c4f0.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/fd5d10d24f1b.webp"], "offers": {"@type": "Offer", "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-s/", "priceCurrency": "PLN", "price": "3885.00", "availability": "https://schema.org/BackOrder", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TREG Łukasz Pawluczuk"}}}]}</script>
 </head>
@@ -923,11 +973,10 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
   </div>
 </section>
 <section class="pods" aria-labelledby="h-pod"><div class="wrap"><div class="sg"><h2 id="h-pod">Podobne produkty</h2><div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button><button type="button" data-k="1" aria-label="Następne produkty"></button></div></div><div class="ptor" id="ptor" data-tor><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-6km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20185-1-600-k.webp" width="600" height="504" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-6km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Futura Prestige 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20145-1-600-k.webp" width="600" height="624" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000 SERIA FUTURA PRESTIGE 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-6-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20177-1-600-k.webp" width="600" height="531" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-6-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Top Quality 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20187-1-600-k.webp" width="600" height="603" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000, SERIA TOP QUALITY 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-6-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20175-1-600-k.webp" width="600" height="493" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-6-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Premium Line 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20189-1-600-k.webp" width="600" height="520" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000, SERIA PREMIUM LINE 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20179-1-600-k.webp" width="600" height="504" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Futura Prestige 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20183-1-600-k.webp" width="600" height="531" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Top Quality 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20181-1-600-k.webp" width="600" height="493" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Premium Line 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article></div></div></section>
-
 <section class="opis-s bz" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     
-    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
+    <div class="op-nav" aria-hidden="true"><span>Opis</span></div><div class="op-k"><h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
 <p>Bieżnia elektryczna do biegania i chodzenia</p><p><strong>Model: APV600 s</strong></p><p>Bieżnia posiada silnik o mocy 3,5 KM zapewniający komfort podczas treningu.</p><p>Solidna rama została zaprojektowana tak, aby wytrzymać duże obciążenia. Limit 140 kg.</p>
 <h3>Cechy wyróżniające</h3>
 <ul class="ol dl"><li>ekran LCD</li><li>obciążenie do 140 kg</li><li>gniazdo audio i port USB – umożliwia podłączenie urządzeń zewnętrznych i dostęp do muzyki</li><li>technologia Silent Motion (cicha praca silnika bieżni)</li><li>Inteligentne funkcje i zaawansowane programy</li><li>teleskopowy system rozkładania/składania bieżni (siłownik gazowy)</li><li>proste składanie i przemieszczanie / transportowanie</li><li>niezliczona ilość funkcji komputera m.in.: czas, prędkość, tętno, kalorie, dystans, nachylenie, liczba kroków itp.</li><li>miejsce na telefon, bidon itp.</li><li>certyfikaty: CE, RoHS</li></ul>
@@ -936,11 +985,11 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 <h3>Amortyzacja</h3>
 <p>Osoby, które często biegają z pewnością wiedzą, że intensywne bieganie może obciążać kości i stawy. Prezentowana bieżnia posiada zaawansowany system amortyzacji, który zapobiega obciążaniu układu kostnego. Trening na naszej bieżni to gwarancja bezpiecznego treningu cardio bez zbędnego ryzyka!</p>
 <h3>Prezentowana bieżnia jest łatwa do złożenia i przemieszczania</h3>
-<div class="siatka jeden"><figure class="mk"><button type="button" class="oi" data-lb="../img/o/c6db7cd29640.webp" aria-label="Powiększ zdjęcie"><img src="../img/o/c6db7cd29640.webp" width="700" height="402" style="max-width:min(100%,700px);max-height:min(100%,402px)" loading="lazy" decoding="async" alt="Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S"></button></figure></div>
+<p class="of-r"><button type="button" class="oi of-i" data-lb="../img/o/c6db7cd29640.webp" aria-label="Powiększ zdjęcie" style="width:700px"><img src="../img/o/c6db7cd29640.webp" width="700" height="402" loading="lazy" decoding="async" alt="Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S"></button></p>
 <h3>Pakowanie produktu</h3>
-<div class="obok"><div class="ob-t"><p>Bezpieczna dostawa to nasz priorytet!</p><p>Na poniższych zdjęciach przedstawiamy sposób pakowania naszych bieżni.</p><p>Każdy produkt wysyłany z naszego magazynu jest solidnie zapakowany i ubezpieczony.</p></div><div class="ob-f"><div class="siatka jeden"><figure class="mk"><button type="button" class="oi" data-lb="../img/o/227e150ea945.webp" aria-label="Powiększ zdjęcie"><img src="../img/o/227e150ea945.webp" width="1024" height="768" style="max-width:min(100%,1024px);max-height:min(100%,768px)" loading="lazy" decoding="async" alt="Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S"></button></figure></div></div></div>
-<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody><tr><th scope="row">Waga bez opakowania</th><td>94 kg</td></tr><tr><th scope="row">Waga z opakowaniem</th><td>110 kg</td></tr><tr><th scope="row">Numer katalogowy</th><td>APV600S</td></tr><tr><th scope="row">Producent</th><td>apvsport.pl</td></tr><tr><th scope="row">SKU</th><td>APV8000-5-1-1-1</td></tr><tr><th scope="row">Kategoria</th><td><a href="../bieznie-elektryczne/">Bieżnie elektryczne</a></td></tr></tbody></table>
-</div></details>
+<p>Bezpieczna dostawa to nasz priorytet!</p><p>Na poniższych zdjęciach przedstawiamy sposób pakowania naszych bieżni.</p><p>Każdy produkt wysyłany z naszego magazynu jest solidnie zapakowany i ubezpieczony.</p>
+<p class="of-r"><button type="button" class="oi of-i" data-lb="../img/o/227e150ea945.webp" aria-label="Powiększ zdjęcie" style="width:1024px"><img src="../img/o/227e150ea945.webp" width="1024" height="768" loading="lazy" decoding="async" alt="Bieżnia elektryczna do biegania i chodzenia APVsport APV600 S"></button></p>
+</div></details></div>
   </div>
 </section>
 

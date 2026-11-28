@@ -398,16 +398,22 @@ def media_dol(S, FILMY, alt):
     return wy
 
 def bez_blokow(bloki):
-    """klient 28.11 21:41-21:42: usunac "Zobacz też" (odsylacz do innej biezni) i Gwarancja najniższej ceny"""
+    """klient 28.11 21:41-21:42: usunac tylko odsylacz "Zobacz też" (naglowek, tekst z linkiem i jego zdjecie)
+    oraz akapity "Gwarancja najniższej ceny"; wszystko, co stoi dalej (np. tabela GRUPA / MODEL), zostaje"""
     wy, tryb = [], None
     for b in bloki:
         if b.startswith('<h3'):
             t = re.sub(r'<[^>]+>', '', b).strip().lower()
-            tryb = 'zobacz' if t.startswith('zobacz też') else ('gw' if 'gwarancja najniższej ceny' in t else None)
-            if tryb: continue
-        if tryb == 'zobacz' and (b.startswith(('<ul class="ikony"', '<p class="promo"', '<div class="wyr"')) or 'Gratis' in b): tryb = None
-        if tryb == 'zobacz': continue
-        if tryb == 'gw' and re.search(r'monitorujemy ceny|niższej cenie', b): continue
+            if t.startswith('zobacz też'): tryb = 'zobacz'; continue
+            if t.startswith('gwarancja najniższej ceny'): tryb = 'gw'; continue
+            tryb = None; wy.append(b); continue
+        if tryb == 'zobacz':
+            if b.startswith('<p class="of-r"'): tryb = None; continue          # zdjecie odsylacza zamyka blok
+            if b.startswith('<p') and not b.startswith('<p class="promo"'): continue
+            tryb = None                                                        # tabela / lista / ramka = dalsza tresc
+        if tryb == 'gw':
+            b = re.sub(r'<p>(?:(?!</p>).)*?(?:monitorujemy ceny|niższej cenie)(?:(?!</p>).)*?</p>', '', b)
+            if not b.strip(): continue
         wy.append(b)
     return wy
 
@@ -427,6 +433,17 @@ def obok(lista):
         wy += nag + cial
         i = k if k > i else i + 1
     return wy
+
+def lista_filmow(bloki):
+    """filmy z opisu (w kolejnosci) do gornej galerii; podpis = naglowek filmu z oferty albo tytul YouTube"""
+    filmy, nagl, byly = [], None, set()
+    for b in bloki:
+        if b.startswith('<h3'): nagl = re.sub(r'<[^>]+>', '', b).strip(); continue
+        for yid, tyt in re.findall(r'data-yt="([\w-]{11})" aria-label="Odtwórz film: ([^"]*)"', b):
+            if yid in byly: continue
+            byly.add(yid)
+            filmy.append((yid, nagl if nagl and FILM_NAGL.search(nagl) and not any(f[1] == nagl for f in filmy) else H.unescape(tyt), oferty.obraz_yt(yid)))
+    return filmy
 
 def wyjmij_filmy(bloki):
     """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
@@ -475,7 +492,8 @@ def strona_produktu(p):
     marka = 'Aquaholm' if p['typ'] == 'wanna' else 'APVsport'
     alt = p['nazwa']
     # galeria: na poczatku glowny film produktu (plakat, YouTube po kliknieciu), potem wszystkie zdjecia z oferty klienta w jego kolejnosci
-    bloki, FILMY = wyjmij_filmy(oferty.opis_bloki(o, SL, alt))
+    bloki = oferty.opis_bloki(o, SL, alt)
+    FILMY = lista_filmow(bloki)                 # filmy zostaja w opisie, kopie na koncu gornej galerii
     bloki = bez_blokow(bloki)
     G = [oferty.obraz(u) for u, w, h in o['galeria']]
     T = [oferty.obraz(u, True) for u, w, h in o['galeria']]
@@ -529,10 +547,9 @@ def strona_produktu(p):
     # opis klienta bez skrotow, tylko rozlozony na sekcje (Opis / Specyfikacja / Wyposazenie / Zdjecia i filmy / Dostawa i gwarancja)
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
     # opis w kolejnosci z oferty klienta (klient 28.11 22:17: sekcje schowane w zakladkach wygladaly na usuniete)
-    S = {'media': [b for b in bloki if not b.startswith('<ul class="ikony"')]}
-    sek_dol = media_dol(S, FILMY, alt)               # filmy i Galeria zdjec na dol oferty
-    ciag = S['media']
-    if p['typ'] != 'wanna': ciag = obok(ciag)
+    # opis 1:1 jak na aquaholm.pl (klient 28.11 22:36): kolejnosc, pasek promocji, zdjecia i filmy w miejscu i rozmiarze z oferty
+    ciag = list(bloki)
+    sek_dol = ''
     if ciag and ciag[0].startswith('<h3') and 'data-p' not in ciag[0]: ciag[0] = ciag[0].replace('<h3', '<h3 data-p', 1)
     gwar = False                                # klient 28.11 21:42: bez gwarancji najnizszej ceny
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
@@ -541,10 +558,10 @@ def strona_produktu(p):
     info += [(a or 'Kod', E(b)) for a, b in kr]
     if o['sku'] and not any(E(o['sku']) == b for a, b in info): info.append(('SKU', E(o['sku'])))
     info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
-    ciag.append('<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in info) + '</tbody></table>')
+    # klient 28.11 22:40: sekcja Informacje dodatkowe usunieta
     zakl = ''
-    szcz = ('<h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
-            + '\n'.join(ciag) + '\n</div></details>')
+    szcz = ('<div class="op-nav" aria-hidden="true"><span>Opis</span></div><div class="op-k"><h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
+            + '\n'.join(ciag) + '\n</div></details></div>')
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
@@ -594,7 +611,6 @@ def strona_produktu(p):
   </div>
 </section>
 {sek_pod}
-{pas_ikon}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     {zakl}
