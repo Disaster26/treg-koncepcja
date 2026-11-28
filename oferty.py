@@ -663,4 +663,5 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .pk .f img{width:100%;height:100%;object-fit:contain}
 
 .pk .f{display:block;box-sizing:border-box}.pk .f img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.pk .f{overflow:hidden;min-height:0}
 '''
