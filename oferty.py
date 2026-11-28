@@ -91,7 +91,7 @@ def nazwa_oferty(o):
     if m:                                                           # APV8000
         seria = zdanie(m.group(1)).title().replace('Line', 'Line')
         g = f'Elektryczna bieżnia do biegania i chodzenia APV8000 {seria} {m.group(2)} KM'
-        if n.startswith('WERSJA KOMERCYJNA'): g = 'Komercyjna e' + g[1:]   # klient 28.11 22:08: tytul zaczyna sie od Komercyjna
+        if n.startswith('WERSJA KOMERCYJNA'): return n, ''   # klient 28.11 22:10: tytul 1:1 jak na aquaholm.pl
         return g, f'pas biegowy {m.group(3)} x {m.group(4)} cm'
     m = re.match(r'APVsport Bieżnia elektryczna do biegania i chodzenia (APV\d+(?: S)?), (.*)$', n)
     if m:
@@ -658,4 +658,7 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .obok .ob-f .siatka.jeden{max-width:none;margin:16px 0 0}
 
 @media (min-width:901px){details.sk>.opis{padding-left:clamp(24px,2vw,40px);padding-right:clamp(24px,2vw,40px)}}
+
+.pk .f{display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:10px}
+.pk .f img{width:100%;height:100%;object-fit:contain}
 '''

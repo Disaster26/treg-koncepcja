@@ -214,8 +214,23 @@ IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygo
           'Dostępne Płatności Blik': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'}
 ODZ_TXT = {}   # tresc kafelkow 1:1 jak na aquaholm.pl
 
+def bez_marginesow(n_d, n_m):
+    """zdjecie produktu bez bialych marginesow (zrodlo: wersja 1200, bez powiekszania), maks. 600 px"""
+    wy = n_m.replace('.webp', '-k.webp')
+    if not os.path.exists('img/p/' + wy):
+        from PIL import Image, ImageChops
+        im = Image.open('img/p/' + n_d).convert('RGB')
+        bb = ImageChops.difference(im, Image.new('RGB', im.size, (255, 255, 255))).convert('L').point(lambda v: 255 if v > 18 else 0).getbbox() or (0, 0) + im.size
+        w, h = im.size; m = round(max(bb[2] - bb[0], bb[3] - bb[1]) * .04)
+        im = im.crop((max(0, bb[0] - m), max(0, bb[1] - m), min(w, bb[2] + m), min(h, bb[3] + m)))
+        if im.width > 600: im = im.resize((600, round(im.height * 600 / im.width)), Image.LANCZOS)
+        im.save('img/p/' + wy, 'WEBP', quality=84, method=6)
+    from PIL import Image
+    return (wy,) + Image.open('img/p/' + wy).size
+
 def mini_karta(x):
-    z = x['zdjecia'][0]
+    z0 = x['zdjecia'][0]
+    z = {'m': bez_marginesow(z0['d'][0], z0['m'][0])}
     st = f'<s>{zl(x["stara"])}</s>' if x['stara'] else ''
     cz = {'zam': x.get('czas', ''), 'brak': 'Brak w magazynie', 'jest': ''}[x['dost']]
     czh = f'<span class="cz">{cz}</span>' if cz else ''
@@ -504,7 +519,7 @@ def strona_produktu(p):
     # podobne produkty: automatycznie z tej samej kategorii (wanny -> wanny, bieznie i akcesoria -> bieznie), tylko dostepne, kolejnosc jak w sklepie klienta
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
     kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
-    typy_pod = ('wanna',) if typ_pod == 'wanna' else ('bieznia', 'akcesorium')
+    typy_pod = ('wanna',) if typ_pod == 'wanna' else ('bieznia',)
     pod = [PID[i] for i in kol_pod if i != p['id'] and PID[i]['typ'] in typy_pod and PID[i]['dost'] != 'brak' and PID[i].get('model') not in MALE]   # klient 28.11 22:03
     nav = ('<div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button>'
            '<button type="button" data-k="1" aria-label="Następne produkty"></button></div>') if len(pod) > 2 else ''
