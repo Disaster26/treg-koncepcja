@@ -346,6 +346,41 @@ def raty_html(cena):
             f'<button type="button" class="dok rd-b" disabled aria-disabled="true">Złóż wniosek</button>'
             f'<p class="rd-u">Kalkulator orientacyjny, wniosek w Raty Przelewy24 (Santander Consumer Bank, Alior Bank, Inbank) po uruchomieniu sklepu. Ostateczne warunki przedstawi bank przed zawarciem umowy.</p></div></dialog>')
 
+def siatka_wiecej(kom, tekst):
+    """duze kafle po 2 w rzedzie, na start 2, reszta pod przyciskiem (jak na aquaholm.pl)"""
+    if len(kom) <= 2:
+        return f'<div class="siatka{" jeden" if len(kom) == 1 else ""}">' + ''.join(kom) + '</div>'
+    kom = kom[:2] + [x.replace('<figure class="', '<figure class="ukr ', 1) for x in kom[2:]]
+    return ('<div class="siatka zw">' + ''.join(kom) + '</div>'
+            f'<button type="button" class="wiecej" data-wiecej="{tekst}" aria-expanded="false">{tekst} <span>(+{len(kom) - 2})</span></button>')
+
+def media_dol(S, FILMY, alt):
+    """filmy i "Galeria zdjec" klienta na dole oferty; galeria zdjec wyjeta z zakladki Zdjecia"""
+    wy = ''
+    if FILMY:
+        pr = [f[1] for f in FILMY if (f[1] or '').startswith('Prezentacja')]
+        tyt = re.sub(r'\s*\(język [^)]*\)$', '', pr[0]) if pr else next((f[1] for f in FILMY if FILM_NAGL.search(f[1] or '')), 'Filmy')
+        kom = [(f'<figure class="mk mf fm2"><button class="fa" type="button" data-yt="{f[0]}" aria-label="Odtwórz film: {E(f[1])}">'
+                f'<img src="../img/o/{f[2][0]}" width="{f[2][1]}" height="{f[2][2]}" style="position:absolute;inset:0;margin:auto;max-width:min(100%,{f[2][1]}px);max-height:min(100%,{f[2][2]}px);object-fit:contain" loading="lazy" decoding="async" alt="">'
+                f'<span class="od" aria-hidden="true"></span></button><figcaption>{E(f[1])}</figcaption></figure>') for f in FILMY]
+        wy += (f'<section class="media-s" id="filmy" aria-labelledby="h-filmy"><div class="wrap"><h2 id="h-filmy">{E(tyt)}</h2>'
+               + siatka_wiecej(kom, 'Zobacz więcej filmów') + '</div></section>')
+    # "Galeria zdjec" z opisu klienta
+    med = S['media']; i = next((j for j, b in enumerate(med) if b.startswith('<h3') and 'galeria' in b.lower()), None)
+    if i is not None:
+        k = next((j for j in range(i + 1, len(med)) if med[j].startswith('<h3')), len(med))
+        figs = []; reszta = []
+        for b in med[i + 1:k]:
+            f = re.findall(r'<figure class="(?:ukr )?mk">.*?</figure>', b)
+            if f: figs += [x.replace('<figure class="ukr ', '<figure class="') for x in f]
+            else: reszta.append(b)
+        if figs:
+            S['media'] = med[:i] + reszta + med[k:]
+            if S['media'] and S['media'][0].startswith('<h3') and 'data-p' not in S['media'][0]: S['media'][0] = S['media'][0].replace('<h3', '<h3 data-p', 1)
+            wy += ('<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2>'
+                   + siatka_wiecej(figs, 'Chcesz zobaczyć więcej zdjęć?') + '</div></section>')
+    return wy
+
 def wyjmij_filmy(bloki):
     """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
     naglowek filmu staje sie jego podpisem, reszta opisu bez zmian"""
@@ -400,7 +435,7 @@ def strona_produktu(p):
     g0 = G[0]
     def ss(g, m): return f'../img/o/{m[0]} {m[1]}w, ../img/o/{g[0]} {g[1]}w' if m[1] < g[1] else ''
     SZ = '(max-width:900px) calc(100vw - 34px), 50vw'
-    F0 = FILMY[0] if FILMY else None
+    F0 = None                                   # klient 28.11: filmy na dole oferty, galeria u gory tylko ze zdjeciami
     N = len(G) + (1 if F0 else 0)
     gf = (f'<div class="gfilm" id="gfilm"><button class="fa" type="button" data-yt="{F0[0]}" aria-label="Odtwórz film: {E(F0[1])}">'
           f'<img src="../img/o/{F0[2][0]}" width="{F0[2][1]}" height="{F0[2][2]}" fetchpriority="high" decoding="async" alt=""><span class="od" aria-hidden="true"></span><span class="et">Film</span></button></div>') if F0 else ''
@@ -446,6 +481,7 @@ def strona_produktu(p):
     # opis klienta bez skrotow, tylko rozlozony na sekcje (Opis / Specyfikacja / Wyposazenie / Zdjecia i filmy / Dostawa i gwarancja)
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
     S = sekcje(bloki)
+    sek_dol = media_dol(S, FILMY, alt)
     gwar = any('Gwarancja najniższej ceny' in b for b in bloki)
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
     kr = [(a, b.lstrip("’'")) for a, b in o.get('krotki', []) if b.strip()]
@@ -506,7 +542,6 @@ def strona_produktu(p):
     </div>
   </div>
 </section>
-{sek_film}
 {pas_ikon}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
@@ -514,6 +549,7 @@ def strona_produktu(p):
     {szcz}
   </div>
 </section>
+{sek_dol}
 {sek_pod}
 <div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">{E(p['nazwa'])}</span><b>{zl(p['cena'])}</b>{pas_kup}</div></div>'''
     zapisz(p['slug'], podstrona(tytul, opis_m, p['slug'] + '/', tresc, ld, SKR_P))
