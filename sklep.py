@@ -356,13 +356,22 @@ def wyjmij_filmy(bloki):
         out.append(b)
     return out, filmy
 
+def waga_biezni(p, o):
+    """klient 28.11 18:57: APV8000 114 kg bez opakowania / 130 kg z opakowaniem;
+    pozostale modele wg wag z jego opisu, a gdy opis ich nie podaje, tez 114 / 130 kg"""
+    bez, z = '114', '130'
+    if p.get('model') != 'APV8000':
+        m = re.search(r'Waga bieżni\s*/\s*bieżni w opakowaniu:?\s*(\d+)\s*kg\s*/\s*(\d+)\s*kg', _tekst_oferty(o))
+        if m: bez, z = m.groups()
+    return [('Waga bez opakowania', bez + ' kg'), ('Waga z opakowaniem', z + ' kg')]
+
 def strona_produktu(p):
     o = dict(oferty.O[p['id']])
     if o['sku'] == 'A9002180x90': o['sku'] = 'A9002185x90'                     # klient 28.11: zostaje 185 x 90
     if p['typ'] != 'wanna':                                                  # EAN-y zdublowane z wannami usuniete do czasu podania wlasciwych
         o['krotki'] = [x for x in o.get('krotki', []) if x[1].strip().lstrip("'’") not in EAN_WANIEN]
         if o.get('ean') in EAN_WANIEN: o['ean'] = None
-    if p['typ'] == 'bieznia': o['info'] = [(a, '130 kg' if a == 'Waga' else b) for a, b in o['info']]   # waga bieżni wg klienta
+    if p['typ'] == 'bieznia': o['info'] = [x for a, b in o['info'] for x in (waga_biezni(p, o) if a == 'Waga' else [(a, b)])]
     k = kier(p)
     kat = ('wanny-z-hydromasazem', 'Wanny z hydromasażem') if p['typ'] == 'wanna' else ('bieznie-elektryczne', 'Bieżnie elektryczne')
     marka = 'Aquaholm' if p['typ'] == 'wanna' else 'APVsport'
