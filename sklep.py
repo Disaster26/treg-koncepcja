@@ -379,7 +379,7 @@ def media_dol(S, FILMY, alt):
             S['media'] = med[:i] + reszta + med[k:]
             if S['media'] and S['media'][0].startswith('<h3') and 'data-p' not in S['media'][0]: S['media'][0] = S['media'][0].replace('<h3', '<h3 data-p', 1)
             wy += ('<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2>'
-                   + siatka_wiecej(figs, 'Chcesz zobaczyć więcej zdjęć?') + '</div></section>')
+                   + siatka_wiecej(figs, 'Zobacz więcej zdjęć') + '</div></section>')
     return wy
 
 def bez_blokow(bloki):

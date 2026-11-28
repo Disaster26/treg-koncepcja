@@ -333,7 +333,7 @@ def opis_bloki(o, sl_url, alt):
                 # pierwszy rzad widoczny, reszta po kliknieciu (bez "tasiemca")
                 filmy = all('class="mk mf"' in x for x in kom[2:])
                 kom = kom[:2] + [x.replace('<figure class="mk', '<figure class="ukr mk', 1) for x in kom[2:]]
-                tekst = 'Zobacz więcej filmów' if filmy else 'Chcesz zobaczyć więcej zdjęć?'
+                tekst = 'Zobacz więcej filmów' if filmy else 'Zobacz więcej zdjęć'
                 html.append('<div class="siatka zw">' + ''.join(kom) + '</div>'
                             f'<button type="button" class="wiecej" data-wiecej="{tekst}" aria-expanded="false">{tekst} <span>(+{len(kom) - 2})</span></button>'); continue
             html.append(f'<div class="siatka{" jeden" if len(kom) == 1 else ""}">' + ''.join(kom) + '</div>'); continue
