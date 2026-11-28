@@ -851,6 +851,20 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 
 .op-h{display:none;font-size:clamp(24px,1.8vw,32px);margin-bottom:6px}
 @media (min-width:901px){.op-h{display:block}}
+
+/* bloki tekst + zdjecia: stala kolumna zdjec po prawej, gora rowno z tekstem */
+.obok{grid-template-columns:minmax(0,1fr) 440px;gap:32px;margin-top:16px}
+@media (max-width:1199px){.obok{grid-template-columns:minmax(0,1fr) 360px;gap:24px}}
+.obok .ob-t>:first-child,.obok .ob-t>:first-child>:first-child{margin-top:0}
+.obok .ob-t .wyr{margin-top:16px;width:100%;box-sizing:border-box}
+.obok .ob-t>.wyr:first-child{margin-top:0}
+.obok .ob-f{display:flex;flex-direction:column;gap:12px}
+.obok .ob-f .siatka,.obok .ob-f .siatka.jeden{display:flex;flex-direction:column;gap:12px;margin:0;max-width:none}
+.obok .ob-f .mk{aspect-ratio:auto;border:1px solid var(--line);background:#fff;overflow:hidden}
+.obok .ob-f .oi{display:block;height:auto;cursor:zoom-in}
+.obok .ob-f .oi img{display:block;width:100%;height:auto;max-height:none!important;margin:0;transition:none}
+.obok .ob-f .mk:hover .oi img{transform:none}
+@media (max-width:900px){.obok{display:block}.obok .ob-f{margin-top:16px}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TREG Łukasz Pawluczuk", "telephone": "+48503538038", "email": "sklep@treg.pl", "url": "https://wylinka-podglad.pl/treg-koncepcja/", "address": {"@type": "PostalAddress", "streetAddress": "ul. 30 Lipca 2", "postalCode": "17-100", "addressLocality": "Bielsk Podlaski", "addressCountry": "PL"}}</script>
 </head>

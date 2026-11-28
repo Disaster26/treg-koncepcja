@@ -851,6 +851,20 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 
 .op-h{display:none;font-size:clamp(24px,1.8vw,32px);margin-bottom:6px}
 @media (min-width:901px){.op-h{display:block}}
+
+/* bloki tekst + zdjecia: stala kolumna zdjec po prawej, gora rowno z tekstem */
+.obok{grid-template-columns:minmax(0,1fr) 440px;gap:32px;margin-top:16px}
+@media (max-width:1199px){.obok{grid-template-columns:minmax(0,1fr) 360px;gap:24px}}
+.obok .ob-t>:first-child,.obok .ob-t>:first-child>:first-child{margin-top:0}
+.obok .ob-t .wyr{margin-top:16px;width:100%;box-sizing:border-box}
+.obok .ob-t>.wyr:first-child{margin-top:0}
+.obok .ob-f{display:flex;flex-direction:column;gap:12px}
+.obok .ob-f .siatka,.obok .ob-f .siatka.jeden{display:flex;flex-direction:column;gap:12px;margin:0;max-width:none}
+.obok .ob-f .mk{aspect-ratio:auto;border:1px solid var(--line);background:#fff;overflow:hidden}
+.obok .ob-f .oi{display:block;height:auto;cursor:zoom-in}
+.obok .ob-f .oi img{display:block;width:100%;height:auto;max-height:none!important;margin:0;transition:none}
+.obok .ob-f .mk:hover .oi img{transform:none}
+@media (max-width:900px){.obok{display:block}.obok .ob-f{margin-top:16px}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznie-elektryczne/"}, {"@type": "ListItem", "position": 3, "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV5000", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-z-zestawem-dodatkow/"}]}, {"@type": "Product", "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV5000, ekran TFT Android 7 cali, dodatkowe wyposażenie: masażer, hantle, brzuszki, mata, pas biegowy 130 x 40 cm", "sku": "APV8000-5-1-1-1-1-3", "brand": {"@type": "Brand", "name": "APVsport"}, "image": ["https://wylinka-podglad.pl/treg-koncepcja/img/o/b51824df9358.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/8fbd2707bec4.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/0213d2eb8c06.webp"], "offers": {"@type": "Offer", "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-z-zestawem-dodatkow/", "priceCurrency": "PLN", "price": "6290.00", "availability": "https://schema.org/BackOrder", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TREG Łukasz Pawluczuk"}}}]}</script>
 </head>
