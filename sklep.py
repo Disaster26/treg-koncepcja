@@ -224,8 +224,9 @@ def mini_karta(x):
 
 SKR_P = '''<script>
 (function(){var d=document,du=d.getElementById('duze'),bd=du.parentNode,mb=[].slice.call(d.querySelectorAll('.mini2 button')),nr=d.getElementById('nrz'),cur=0;
-var gf=d.getElementById('gfilm'),off=gf?1:0;
-function pokaz(i){if(!mb.length)return;cur=(i+mb.length)%mb.length;var b=mb[cur],jf=b.hasAttribute('data-film');if(gf){gf.hidden=!jf;gf.parentNode.classList.toggle('zf',jf);if(!jf){var fr=gf.querySelector('iframe');if(fr)fr.remove()}}if(!jf){if(b.dataset.ss){du.srcset=b.dataset.ss;du.sizes='(max-width:900px) calc(100vw - 34px), 50vw'}else du.removeAttribute('srcset');du.src=b.dataset.duze;du.width=b.dataset.w;du.height=b.dataset.h;du.style.maxWidth='min(100%,'+b.dataset.w+'px)';du.alt=du.alt.replace(/zdjęcie \\d+$/,'zdjęcie '+(cur+1-off))}
+var gf=d.getElementById('gfilm'),off=0;
+function film(b){gf.innerHTML='';var x=d.createElement('button');x.type='button';x.className='fa';x.setAttribute('aria-label','Odtwórz film: '+b.dataset.tyt);x.innerHTML='<img alt="" src="'+b.dataset.poster+'"><span class="od" aria-hidden="true"></span><span class="et">Film</span>';x.addEventListener('click',function(){if(x.querySelector('iframe'))return;var f=d.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.film+'?autoplay=1&rel=0';f.title=b.dataset.tyt;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;x.appendChild(f)});gf.appendChild(x)}
+function pokaz(i){if(!mb.length)return;cur=(i+mb.length)%mb.length;var b=mb[cur],jf=b.hasAttribute('data-film');if(gf){gf.hidden=!jf;gf.parentNode.classList.toggle('zf',jf);if(jf)film(b);else gf.innerHTML=''}if(!jf){if(b.dataset.ss){du.srcset=b.dataset.ss;du.sizes='(max-width:900px) calc(100vw - 34px), 50vw'}else du.removeAttribute('srcset');du.src=b.dataset.duze;du.width=b.dataset.w;du.height=b.dataset.h;du.style.maxWidth='min(100%,'+b.dataset.w+'px)';du.alt=du.alt.replace(/zdjęcie \\d+$/,'zdjęcie '+(cur+1-off))}
 mb.forEach(function(x){x.setAttribute('aria-current',x===b)});if(nr)nr.textContent=cur+1;var s=b.parentNode;s.scrollTo({left:b.offsetLeft-s.offsetLeft-s.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
 mb.forEach(function(b,i){b.addEventListener('click',function(){pokaz(i)})});
 var gp=d.querySelector('.gl2 .gp'),gn=d.querySelector('.gl2 .gn');if(gp){gp.addEventListener('click',function(){pokaz(cur-1)});gn.addEventListener('click',function(){pokaz(cur+1)})}
@@ -381,6 +382,36 @@ def media_dol(S, FILMY, alt):
                    + siatka_wiecej(figs, 'Chcesz zobaczyć więcej zdjęć?') + '</div></section>')
     return wy
 
+def bez_blokow(bloki):
+    """klient 28.11 21:41-21:42: usunac "Zobacz też" (odsylacz do innej biezni) i Gwarancja najniższej ceny"""
+    wy, tryb = [], None
+    for b in bloki:
+        if b.startswith('<h3'):
+            t = re.sub(r'<[^>]+>', '', b).strip().lower()
+            tryb = 'zobacz' if t.startswith('zobacz też') else ('gw' if 'gwarancja najniższej ceny' in t else None)
+            if tryb: continue
+        if tryb == 'zobacz': continue
+        if tryb == 'gw' and re.search(r'monitorujemy ceny|niższej cenie', b): continue
+        wy.append(b)
+    return wy
+
+def obok(lista):
+    """blok opisu "tekst + zdjecie(a) pod spodem" -> na komputerze zdjecia obok tekstu (klient 28.11 21:37)"""
+    wy, i = [], 0
+    while i < len(lista):
+        j = i + 1 if lista[i].startswith('<h3') else i
+        k = j
+        while k < len(lista) and not lista[k].startswith('<h3'): k += 1
+        nag, cial = lista[i:j], lista[j:k]
+        m = len(cial)
+        while m > 0 and cial[m - 1].startswith('<div class="siatka') and 'wiecej' not in cial[m - 1]: m -= 1
+        tekst, zdj = cial[:m], cial[m:]
+        if tekst and zdj and not any(x.startswith('<div class="siatka') for x in tekst) and sum(z.count('<figure') for z in zdj) <= 4:
+            cial = ['<div class="obok"><div class="ob-t">' + '\n'.join(tekst) + '</div><div class="ob-f">' + '\n'.join(zdj) + '</div></div>']
+        wy += nag + cial
+        i = k if k > i else i + 1
+    return wy
+
 def wyjmij_filmy(bloki):
     """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
     naglowek filmu staje sie jego podpisem, reszta opisu bez zmian"""
@@ -429,27 +460,28 @@ def strona_produktu(p):
     alt = p['nazwa']
     # galeria: na poczatku glowny film produktu (plakat, YouTube po kliknieciu), potem wszystkie zdjecia z oferty klienta w jego kolejnosci
     bloki, FILMY = wyjmij_filmy(oferty.opis_bloki(o, SL, alt))
+    bloki = bez_blokow(bloki)
     G = [oferty.obraz(u) for u, w, h in o['galeria']]
     T = [oferty.obraz(u, True) for u, w, h in o['galeria']]
     M = [oferty.obraz(u, 'm') for u, w, h in o['galeria']]
     g0 = G[0]
     def ss(g, m): return f'../img/o/{m[0]} {m[1]}w, ../img/o/{g[0]} {g[1]}w' if m[1] < g[1] else ''
     SZ = '(max-width:900px) calc(100vw - 34px), 50vw'
-    F0 = None                                   # klient 28.11: filmy na dole oferty, galeria u gory tylko ze zdjeciami
-    N = len(G) + (1 if F0 else 0)
-    gf = (f'<div class="gfilm" id="gfilm"><button class="fa" type="button" data-yt="{F0[0]}" aria-label="Odtwórz film: {E(F0[1])}">'
-          f'<img src="../img/o/{F0[2][0]}" width="{F0[2][1]}" height="{F0[2][2]}" fetchpriority="high" decoding="async" alt=""><span class="od" aria-hidden="true"></span><span class="et">Film</span></button></div>') if F0 else ''
-    gal = (f'<div class="gl2" id="gal" data-grupa><div class="duze-w{" zf" if F0 else ""}"><button class="duze" type="button" aria-label="Powiększ zdjęcie">'
-           f'<img id="duze" src="../img/o/{g0[0]}"{f' srcset="{ss(g0, M[0])}" sizes="{SZ}"' if ss(g0, M[0]) else ''} width="{g0[1]}" height="{g0[2]}" style="max-width:min(100%,{g0[1]}px)"{"" if F0 else " fetchpriority=\"high\""} alt="{E(alt)}, zdjęcie 1"></button>{gf}')
+    # galeria u gory: zdjecia klienta, a po ostatnim zdjeciu filmy produktu (klient 28.11 21:50), licznik obejmuje filmy
+    N = len(G) + len(FILMY)
+    gf = '<div class="gfilm" id="gfilm" hidden></div>' if FILMY else ''
+    gal = (f'<div class="gl2" id="gal" data-grupa><div class="duze-w"><button class="duze" type="button" aria-label="Powiększ zdjęcie">'
+           f'<img id="duze" src="../img/o/{g0[0]}"{f' srcset="{ss(g0, M[0])}" sizes="{SZ}"' if ss(g0, M[0]) else ''} width="{g0[1]}" height="{g0[2]}" style="max-width:min(100%,{g0[1]}px)" fetchpriority="high" alt="{E(alt)}, zdjęcie 1"></button>{gf}')
     if N > 1:
-        mf = (f'<button type="button" class="mf" data-film aria-current="true" aria-label="Film: {E(F0[1])}"><img src="../img/o/{F0[2][0]}" width="{F0[2][1]}" height="{F0[2][2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button>') if F0 else ''
+        mf = ''.join(f'<button type="button" class="mf" data-film="{f[0]}" data-poster="../img/o/{f[2][0]}" data-tyt="{E(f[1])}" aria-label="Film: {E(f[1])}"><img src="../img/o/{f[2][0]}" width="{f[2][1]}" height="{f[2][2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button>' for f in FILMY)
         gal += (f'<button class="gp" type="button" aria-label="Poprzednie">&#8249;</button><button class="gn" type="button" aria-label="Następne">&#8250;</button>'
-                f'<span class="licz"><span id="nrz">1</span> / {N}</span></div><div class="mini2">' + mf + ''.join(
-                f'<button type="button" data-duze="../img/o/{g[0]}" data-ss="{ss(g, m)}" data-w="{g[1]}" data-h="{g[2]}"' + (' aria-current="true"' if i == 0 and not F0 else '') + f' aria-label="Zdjęcie {i + 1} z {len(G)}">'
-                f'<img src="../img/o/{t[0]}" width="{t[1]}" height="{t[2]}" loading="lazy" decoding="async" alt=""></button>' for i, (g, t, m) in enumerate(zip(G, T, M))) + '</div>')
+                f'<span class="licz"><span id="nrz">1</span> / {N}</span></div><div class="mini2">' + ''.join(
+                f'<button type="button" data-duze="../img/o/{g[0]}" data-ss="{ss(g, m)}" data-w="{g[1]}" data-h="{g[2]}"' + (' aria-current="true"' if i == 0 else '') + f' aria-label="Zdjęcie {i + 1} z {len(G)}">'
+                f'<img src="../img/o/{t[0]}" width="{t[1]}" height="{t[2]}" loading="lazy" decoding="async" alt=""></button>' for i, (g, t, m) in enumerate(zip(G, T, M))) + mf + '</div>')
     else:
         gal += '</div>'
-    gal += ''.join(f'<span class="lbz" hidden data-lb="../img/o/{g[0]}"><img alt="{E(alt)}, zdjęcie {i + 1}"></span>' for i, g in enumerate(G)) + '</div>'
+    gal += ''.join(f'<span class="lbz" hidden data-lb="../img/o/{g[0]}"><img alt="{E(alt)}, zdjęcie {i + 1}"></span>' for i, g in enumerate(G))
+    gal += ''.join(f'<span class="lbz" hidden data-lb="../img/o/{f[2][0]}" data-lbyt="{f[0]}" data-tyt="{E(f[1])}"><img alt="Film: {E(f[1])}"></span>' for f in FILMY) + '</div>'
     # sekcja "Zobacz na filmie" zaraz pod blokiem zakupu: duzy pierwszy film, kolejne obok (telefon: pasek do przesuwania)
     def fig(f, duzy=False):
         return (f'<figure class="fm"><button class="fa" type="button" data-yt="{f[0]}" aria-label="Odtwórz film: {E(f[1])}">'
@@ -482,7 +514,8 @@ def strona_produktu(p):
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
     S = sekcje(bloki)
     sek_dol = media_dol(S, FILMY, alt)
-    gwar = any('Gwarancja najniższej ceny' in b for b in bloki)
+    if p['typ'] != 'wanna': S = {kk: obok(v) for kk, v in S.items()}
+    gwar = False                                # klient 28.11 21:42: bez gwarancji najnizszej ceny
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
     kr = [(a, b.lstrip("’'")) for a, b in o.get('krotki', []) if b.strip()]
     info = [(a, E(b)) for a, b in o['info'] if not (p['typ'] == 'akcesorium' and a == 'Waga')]   # "Waga: 100 kg" przy macie / pasie / zestawie to blad szablonu

@@ -204,7 +204,6 @@ def kv(t):
 def pasek_ikon():
     # korzysci zakupu (tresc klienta), wlasne ikony w stylu treg: kwadrat z logo, grafit + niebieski/czerwony
     ik = [('<path d="M8 16 16 8"/><rect x="6" y="6.5" width="3.5" height="3.5"/><rect x="14.5" y="14" width="3.5" height="3.5"/>', 'Promocja'),
-          ('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny lub zwrot różnicy'),
           ('<rect x="3.5" y="5.5" width="17" height="13"/><path d="M3.5 9.5h17"/><path d="M7 15h4"/><text x="16.4" y="16.4" text-anchor="middle" font-size="5.6" font-weight="800" fill="currentColor" stroke="none" font-family="Archivo,Arial,sans-serif">0%</text>', 'Zakupy na raty 0%, RRSO 0%'),
           ('<path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><rect x="4.5" y="15.5" width="3" height="3"/><rect x="15.5" y="15.5" width="3" height="3"/>', 'Darmowa dostawa'),
           ('<path d="M4 9.5 12 5l8 4.5v9L12 23l-8-4.5z" transform="translate(0 -2)"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>', 'Wygodna dostawa'),
@@ -635,4 +634,20 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .siatka .fm2{aspect-ratio:auto;overflow:visible;border:0;background:none}
 .media-s .siatka .fm2 .fa{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0b0e11;border:1px solid var(--line)}
 .media-s .siatka .fm2 figcaption{margin-top:8px;font-size:.95rem;line-height:1.35;color:var(--mut)}
+
+.ikony-w .ikony{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.ikony-w .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.obok{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:start}
+.obok .ob-f .siatka,.obok .ob-f .siatka.jeden{grid-template-columns:minmax(0,1fr);max-width:none;margin:16px 0 0}
+@media (max-width:900px){.obok{display:block}}
+.gl2 .gfilm .fa{position:absolute;inset:0}
+.gl2 .gfilm .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gl2 .gfilm .fa img{width:100%;height:100%}
+.lb .lbv{width:min(94vw,calc(78vh*16/9));aspect-ratio:16/9;background:#000}
+.lb .lbv[hidden]{display:none}
+.lb .lbv .fa{position:relative;width:100%;height:100%;display:block}
+.lb .lbv .fa img{max-width:none;max-height:none;width:100%;height:100%;object-fit:contain;background:#000}
+.lb .lbv .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb .lbv .fa .od{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;background:var(--apv);display:grid;place-items:center}
+.lb .lbv .fa .od::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
 '''

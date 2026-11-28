@@ -62,9 +62,13 @@
   /* lightbox */
   var lb=d.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p'),cur=0,last=null,grp=[];
   function opis(b){var a=b.closest('.prod');var h=a&&a.querySelector('h3');return h?h.textContent:''}
-  function pokaz(i){cur=(i+grp.length)%grp.length;var b=grp[cur];li.src=b.dataset.lb;var im=b.querySelector('img');li.alt=im?im.alt:'';lp.textContent=opis(b)+(grp.length>1?'  ('+(cur+1)+'/'+grp.length+')':'');lb.querySelector('.p').hidden=lb.querySelector('.n').hidden=grp.length<2}
+  var lv=null;
+  function pokaz(i){cur=(i+grp.length)%grp.length;var b=grp[cur];if(!lv){lv=d.createElement('div');lv.className='lbv';lb.insertBefore(lv,lp)}lv.innerHTML='';
+    if(b.dataset.lbyt){li.hidden=true;li.removeAttribute('src');lv.hidden=false;var x=d.createElement('button');x.type='button';x.className='fa';x.setAttribute('aria-label','Odtwórz film');x.innerHTML='<img alt="" src="'+b.dataset.lb+'"><span class="od" aria-hidden="true"></span>';
+      x.addEventListener('click',function(){if(x.querySelector('iframe'))return;var f=d.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.lbyt+'?autoplay=1&rel=0';f.title=b.dataset.tyt||'Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;x.appendChild(f)});lv.appendChild(x)}
+    else{li.hidden=false;lv.hidden=true;li.src=b.dataset.lb}var im=b.querySelector('img');li.alt=im?im.alt:'';lp.textContent=opis(b)+(grp.length>1?'  ('+(cur+1)+'/'+grp.length+')':'');lb.querySelector('.p').hidden=lb.querySelector('.n').hidden=grp.length<2}
   d.querySelectorAll('[data-lb]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();last=b;var g=b.closest('[data-grupa]');grp=g?[].slice.call(g.querySelectorAll('[data-lb]')):[b];pokaz(grp.indexOf(b));lb.classList.add('otw');d.body.style.overflow='hidden';lb.querySelector('.x').focus()})});
-  function zam(){lb.classList.remove('otw');d.body.style.overflow='';li.removeAttribute('src');if(last)last.focus()}
+  function zam(){lb.classList.remove('otw');d.body.style.overflow='';li.removeAttribute('src');if(lv)lv.innerHTML='';if(last)last.focus()}
   lb.querySelector('.x').addEventListener('click',zam);
   lb.querySelector('.p').addEventListener('click',function(){pokaz(cur-1)});
   lb.querySelector('.n').addEventListener('click',function(){pokaz(cur+1)});

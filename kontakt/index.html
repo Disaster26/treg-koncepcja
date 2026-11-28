@@ -818,6 +818,22 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .siatka .fm2{aspect-ratio:auto;overflow:visible;border:0;background:none}
 .media-s .siatka .fm2 .fa{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0b0e11;border:1px solid var(--line)}
 .media-s .siatka .fm2 figcaption{margin-top:8px;font-size:.95rem;line-height:1.35;color:var(--mut)}
+
+.ikony-w .ikony{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.ikony-w .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.obok{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:start}
+.obok .ob-f .siatka,.obok .ob-f .siatka.jeden{grid-template-columns:minmax(0,1fr);max-width:none;margin:16px 0 0}
+@media (max-width:900px){.obok{display:block}}
+.gl2 .gfilm .fa{position:absolute;inset:0}
+.gl2 .gfilm .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gl2 .gfilm .fa img{width:100%;height:100%}
+.lb .lbv{width:min(94vw,calc(78vh*16/9));aspect-ratio:16/9;background:#000}
+.lb .lbv[hidden]{display:none}
+.lb .lbv .fa{position:relative;width:100%;height:100%;display:block}
+.lb .lbv .fa img{max-width:none;max-height:none;width:100%;height:100%;object-fit:contain;background:#000}
+.lb .lbv .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb .lbv .fa .od{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;background:var(--apv);display:grid;place-items:center}
+.lb .lbv .fa .od::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TREG Łukasz Pawluczuk", "telephone": "+48503538038", "email": "sklep@treg.pl", "url": "https://wylinka-podglad.pl/treg-koncepcja/", "address": {"@type": "PostalAddress", "streetAddress": "ul. 30 Lipca 2", "postalCode": "17-100", "addressLocality": "Bielsk Podlaski", "addressCountry": "PL"}}</script>
 </head>
