@@ -91,7 +91,7 @@ def nazwa_oferty(o):
     if m:                                                           # APV8000
         seria = zdanie(m.group(1)).title().replace('Line', 'Line')
         g = f'Elektryczna bieżnia do biegania i chodzenia APV8000 {seria} {m.group(2)} KM'
-        if n.startswith('WERSJA KOMERCYJNA'): g += ', wersja komercyjna'
+        if n.startswith('WERSJA KOMERCYJNA'): g = 'Komercyjna e' + g[1:]   # klient 28.11 22:08: tytul zaczyna sie od Komercyjna
         return g, f'pas biegowy {m.group(3)} x {m.group(4)} cm'
     m = re.match(r'APVsport Bieżnia elektryczna do biegania i chodzenia (APV\d+(?: S)?), (.*)$', n)
     if m:
