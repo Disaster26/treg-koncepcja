@@ -178,7 +178,7 @@ def opis_krotki(p):
     return (p.get('wyroznienia') or [''])[0]
 
 def karta(p, nag='h3'):
-    k = kier(p); d = DOST[p['dost']]
+    k = kier(p); d = (p['dost'], p['czas']) if p['dost'] == 'zam' else DOST[p['dost']]
     st = f'<s>{zl(p["stara"])}</s>' if p['stara'] else ''
     z = p['zdjecia'][0]
     if p['dost'] != 'brak':
@@ -204,6 +204,7 @@ for p in P:                                   # nazwy, ceny i dostepnosc wg aktu
     c = [int(round(x)) for x in o['ceny']]
     p['cena'], p['stara'] = (c[1], c[0]) if len(c) > 1 else (c[0], None)
     p['dost'] = 'brak' if 'Brak w magazynie' in o['stock'] else ('zam' if 'Czas realizacji' in o['nazwa'] else 'jest')
+    p['czas'] = 'Czas realizacji: 3 dni' if p['typ'] == 'wanna' else 'Czas realizacji: 14 dni'   # wanny 3 dni wg klienta (WA 28.11 18:53)
 STYL_S = STYL_S.replace('</style>', oferty.CSS + '@media (max-width:900px){#tresc{padding-top:63px}}</style>')   # podstrony: staly pasek Wanny/Bieznie nie zaslania poczatku tresci
 IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
           'Dostępne Raty 0%': '<polyline points="20 6 9 17 4 12"/>',
@@ -214,7 +215,7 @@ ODZ_TXT = {'Dostępne Płatności Blik': 'Dostępne płatności BLIK'}
 def mini_karta(x):
     z = x['zdjecia'][0]
     st = f'<s>{zl(x["stara"])}</s>' if x['stara'] else ''
-    cz = {'zam': 'Czas realizacji: 14 dni', 'brak': 'Brak w magazynie', 'jest': ''}[x['dost']]
+    cz = {'zam': x.get('czas', ''), 'brak': 'Brak w magazynie', 'jest': ''}[x['dost']]
     czh = f'<span class="cz">{cz}</span>' if cz else ''
     return (f'<article class="pk"><a class="f" href="../{x["slug"]}/" tabindex="-1" aria-hidden="true"><img src="../img/p/{z["m"][0]}" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt=""></a>'
             f'<div class="in"><h3><a href="../{x["slug"]}/">{E(x["nazwa"])}</a></h3>{czh}<span class="c">{zl(x["cena"])}{st}</span></div></article>')
@@ -324,6 +325,8 @@ def sekcje(bloki):
     return S
 
 FILM_NAGL = re.compile(r'film|prezentacja|jak połączyć', re.I)
+EAN_WANIEN = {x for p in P if p['typ'] == 'wanna' for x in [oferty.O[p['id']].get('ean')] + [b.strip().lstrip("'’") for a, b in oferty.O[p['id']].get('krotki', [])] if x}
+
 def wyjmij_filmy(bloki):
     """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
     naglowek filmu staje sie jego podpisem, reszta opisu bez zmian"""
@@ -354,7 +357,12 @@ def wyjmij_filmy(bloki):
     return out, filmy
 
 def strona_produktu(p):
-    o = oferty.O[p['id']]
+    o = dict(oferty.O[p['id']])
+    if o['sku'] == 'A9002180x90': o['sku'] = 'A9002185x90'                     # klient 28.11: zostaje 185 x 90
+    if p['typ'] != 'wanna':                                                  # EAN-y zdublowane z wannami usuniete do czasu podania wlasciwych
+        o['krotki'] = [x for x in o.get('krotki', []) if x[1].strip().lstrip("'’") not in EAN_WANIEN]
+        if o.get('ean') in EAN_WANIEN: o['ean'] = None
+    if p['typ'] == 'bieznia': o['info'] = [(a, '130 kg' if a == 'Waga' else b) for a, b in o['info']]   # waga bieżni wg klienta
     k = kier(p)
     kat = ('wanny-z-hydromasazem', 'Wanny z hydromasażem') if p['typ'] == 'wanna' else ('bieznie-elektryczne', 'Bieżnie elektryczne')
     marka = 'Aquaholm' if p['typ'] == 'wanna' else 'APVsport'
@@ -392,7 +400,7 @@ def strona_produktu(p):
                 + (f'<div class="fr">{"".join(fig(f) for f in FILMY[1:])}</div>' if len(FILMY) > 1 else '') + '</div></div></section>') if FILMY else ''
     link_film = (f'<a class="lf" href="#filmy"><span class="od" aria-hidden="true"></span>Obejrzyj film{f" ({len(FILMY)})" if len(FILMY) > 1 else ""}</a>') if FILMY else ''
     st = f'<s>{zl(p["stara"])}</s>' if p['stara'] else ''
-    dost = {'zam': '<p class="dost zam"><span class="b" aria-hidden="true"></span>Czas realizacji: 14 dni</p>',
+    dost = {'zam': f'<p class="dost zam"><span class="b" aria-hidden="true"></span>{p["czas"]}</p>',
             'brak': '<p class="dost brak"><span class="b" aria-hidden="true"></span>Brak w magazynie</p>', 'jest': ''}[p['dost']]
     z0 = p['zdjecia'][0]
     kupuj = o['koszyk'] and p['dost'] != 'brak'

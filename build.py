@@ -17,6 +17,7 @@ PROD = {p['id']: p for p in json.load(open('produkty.json', encoding='utf-8'))}
 KARTY = {'w9014': 19555, 'w9011': 17916, 'w8008': 17905, 'w8008c': 19099, 'w9001': 17827,
          'futura': 20185, 'premium': 20175, 'top': 20183, 'apv6000': 20272, 'apv5000': 20270, 'apv900': 20233}
 ZAM = ('zam', 'Czas realizacji: 14 dni')
+ZAM3 = ('zam', 'Czas realizacji: 3 dni')   # wanny: klient 28.11.2026 'poprawić na 3 dni'
 JEST = ('jest', 'Dostępny')
 BRAK = ('brak', 'Brak w magazynie')
 
@@ -49,7 +50,7 @@ def karta(k, n, wd, wm, nazwa, opis, cena, stara, dost, alt, kier):
     # karta produktu w sklepie (produkty.json, dane_sklepu.py); Elite Series nie ma na aquaholm.pl
     pr = PROD.get(KARTY.get(k))
     if pr:
-        dost = {'zam': ZAM, 'jest': JEST, 'brak': BRAK}[pr['dost']]
+        dost = {'zam': ZAM3 if pr['typ'] == 'wanna' else ZAM, 'jest': JEST, 'brak': BRAK}[pr['dost']]
         cena = f'{pr["cena"]:,}'.replace(',', ' ')
         stara = f'{pr["stara"]:,}'.replace(',', ' ') if pr['stara'] else None
         nazwa, opis = pr['nazwa'], pr.get('podtytul', '')   # nazwa i opis wg oferty klienta na aquaholm.pl
