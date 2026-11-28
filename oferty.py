@@ -561,6 +561,7 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 @media (min-width:901px) and (max-height:760px){.zak{position:static}}
 @media (max-width:900px){
 .kp .okr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;font-size:.88rem}
+.pas b{white-space:nowrap;font-size:1.3rem}.pas .dok{white-space:nowrap;padding:0 18px;flex:1;justify-content:center}.pas .wrap{gap:14px}
 .kp-g{display:flex;flex-direction:column;gap:0;width:100%;min-width:0}
 .kp-g .gl2{width:100%;max-width:100%;min-width:0;align-self:stretch}
 .kp-g .zak{display:contents}
