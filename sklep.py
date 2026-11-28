@@ -204,7 +204,7 @@ for p in P:                                   # nazwy, ceny i dostepnosc wg aktu
     c = [int(round(x)) for x in o['ceny']]
     p['cena'], p['stara'] = (c[1], c[0]) if len(c) > 1 else (c[0], None)
     p['dost'] = 'brak' if 'Brak w magazynie' in o['stock'] else ('zam' if 'Czas realizacji' in o['nazwa'] else 'jest')
-    p['czas'] = 'Czas realizacji: 3 dni' if p['typ'] == 'wanna' else 'Czas realizacji: 14 dni'   # wanny 3 dni wg klienta (WA 28.11 18:53)
+    p['czas'] = 'Czas realizacji: 3 dni'   # wanny i APV8000 3 dni wg klienta (WA 28.11 18:53 i 19:05)
 STYL_S = STYL_S.replace('</style>', oferty.CSS + '@media (max-width:900px){#tresc{padding-top:63px}}</style>')   # podstrony: staly pasek Wanny/Bieznie nie zaslania poczatku tresci
 IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
           'Dostępne Raty 0%': '<polyline points="20 6 9 17 4 12"/>',

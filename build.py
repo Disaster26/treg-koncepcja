@@ -50,7 +50,7 @@ def karta(k, n, wd, wm, nazwa, opis, cena, stara, dost, alt, kier):
     # karta produktu w sklepie (produkty.json, dane_sklepu.py); Elite Series nie ma na aquaholm.pl
     pr = PROD.get(KARTY.get(k))
     if pr:
-        dost = {'zam': ZAM3 if pr['typ'] == 'wanna' else ZAM, 'jest': JEST, 'brak': BRAK}[pr['dost']]
+        dost = {'zam': ZAM3, 'jest': JEST, 'brak': BRAK}[pr['dost']]
         cena = f'{pr["cena"]:,}'.replace(',', ' ')
         stara = f'{pr["stara"]:,}'.replace(',', ' ') if pr['stara'] else None
         nazwa, opis = pr['nazwa'], pr.get('podtytul', '')   # nazwa i opis wg oferty klienta na aquaholm.pl
