@@ -553,6 +553,16 @@ def kroki(n):
     li = ''.join(f'<li class="ok">{x}</li>' if i + 1 < n else (f'<li aria-current="step">{x}</li>' if i + 1 == n else f'<li>{x}</li>') for i, x in enumerate(t))
     return f'<ol class="kroki" aria-label="Etapy zamówienia">{li}</ol>'
 
+def karta_sug(x):
+    z = x['zdjecia'][0]
+    st = f'<s>{zl(x["stara"])}</s>' if x['stara'] else ''
+    promo = '<span class="pr">Promocja!</span>' if x['stara'] else ''
+    pod = f'<span class="po">{E(x["podtytul"])}</span>' if x.get('podtytul') else ''
+    return (f'<article class="sk2" data-sug="{x["id"]}"><a class="f" href="../{x["slug"]}/" tabindex="-1" aria-hidden="true">{promo}<img src="../img/p/{z["m"][0]}" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt=""></a>'
+            f'<div class="in"><h3><a href="../{x["slug"]}/">{E(x["nazwa"])}</a>{pod}</h3><p class="c"><b>{zl(x["cena"])}</b>{st}</p>'
+            f'<button type="button" class="dok" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{z["m"][0]}">Dodaj do koszyka</button></div></article>')
+SUG = f'''<section class="sug" id="sug" aria-labelledby="h-sug" hidden><h2 id="h-sug">Zobacz inne równie interesujące...</h2><div class="sug-l">{karta_sug(PID[20522])}{karta_sug(PID[20530])}</div></section>'''
+
 kosz = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / Koszyk</nav>
@@ -587,6 +597,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <p class="komunikat">To podgląd sklepu: po kliknięciu zobaczysz stronę potwierdzenia, ale zamówienie nigdzie nie zostanie wysłane.</p>
       </form>
     </div>
+    {SUG}
   </div>
 </section>'''
 zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz))

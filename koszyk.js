@@ -23,7 +23,7 @@
     var il=1,pole=b.closest('.kup')&&d.getElementById('il');if(pole)il=Math.max(1,parseInt(pole.value,10)||1);
     dodaj({id:+b.dataset.id,nazwa:b.dataset.nazwa,cena:+b.dataset.cena,url:abs(b.dataset.url||location.href),img:abs(b.dataset.img||'')},il);
     var op=d.getElementById('pas');if(op&&op.checked&&b.closest('.kup')){dodaj({id:PAS.id,nazwa:PAS.nazwa,cena:PAS.cena,url:BAZA+'pas-piersiowy-do-pomiaru-tetna/',img:BAZA+'img/p/20530-1-600.webp'},1)}
-    pokaz(b.dataset.nazwa)});
+    pokaz(b.dataset.nazwa);if(lista)rysuj()});
   licznik();
   window.addEventListener('storage',function(e){if(e.key===KL){licznik();rysuj()}});
 
@@ -38,7 +38,10 @@
       li.querySelector('input').onchange=function(){var k2=czytaj();k2[i].il=Math.max(1,parseInt(this.value,10)||1);zapisz(k2);rysuj()};
       li.querySelector('.us').onclick=function(){var k2=czytaj();k2.splice(i,1);zapisz(k2);rysuj()};
       lista.appendChild(li)});
-    suma.textContent=zl(s);pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length})}
+    suma.textContent=zl(s);pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
+    /* sugerowane do biezni: zestaw dodatkow i pas piersiowy (jak w koszyku aquaholm.pl) */
+    var sg=d.getElementById('sug');if(sg){var bz=k.some(function(p){return /\/bieznia-/.test(p.url||'')}),n=0;
+      sg.querySelectorAll('[data-sug]').forEach(function(a){var jest=k.some(function(p){return p.id==a.dataset.sug});a.hidden=jest;if(!jest)n++});sg.hidden=!(bz&&n)}}
   rysuj();
   /* zamowienie: w podgladzie tylko zapis w sessionStorage i strona potwierdzenia, nic nie jest wysylane */
   if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!zam.checkValidity()){zam.reportValidity();return}
