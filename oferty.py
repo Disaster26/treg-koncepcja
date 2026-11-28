@@ -198,7 +198,7 @@ def nowosc(h):
     return rownowaz(h.replace('<strong>gratis</strong></strong>', 'gratis</strong>'))
 
 def kv(t):
-    m = re.match(r'^([^:]{2,48}):\s*(.+)$', t)
+    m = re.match(r'^([^:]{2,70}):\s*(.+)$', t)
     return (m.group(1).strip(), m.group(2).strip()) if m and not re.search(r'https?$', m.group(1)) else None
 
 def pasek_ikon():
@@ -338,7 +338,34 @@ def opis_bloki(o, sl_url, alt):
                             f'<button type="button" class="wiecej" data-wiecej="{tekst}" aria-expanded="false">{tekst} <span>(+{len(kom) - 2})</span></button>'); continue
             html.append(f'<div class="siatka{" jeden" if len(kom) == 1 else ""}">' + ''.join(kom) + '</div>'); continue
         i += 1
-    return bez_powtorzen(html)
+    return bez_powtorzen(scal_tabele(html))
+
+KVP = r'<p>((?:(?!</?p>).)*?)</p>'
+def _wiersz(inner):
+    t = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', inner))).strip()
+    k = kv(t)
+    if not k or len(k[1]) > 120: return None
+    a = k[0][:1].upper() + k[0][1:]
+    return f'<tr><th scope="row">{E(a)}</th><td>{E(k[1])}</td></tr>'
+def _kv_p(b): return re.fullmatch(KVP, b.strip()) is not None and _wiersz(re.fullmatch(KVP, b.strip()).group(1)) is not None
+def scal_tabele(bl):
+    T0, T1 = '<table class="par"><tbody>', '</tbody></table>'
+    wy = []
+    for b in bl:
+        if wy and ((wy[-1].endswith(T1) and (b.startswith(T0) or _kv_p(b))) or (_kv_p(wy[-1]) and b.startswith(T0))):
+            wy[-1] += b
+        else:
+            wy.append(b)
+    out = []
+    for b in wy:
+        while True:
+            n = b
+            b = re.sub(re.escape(T1) + r'\s*' + re.escape(T0), '', b)
+            b = re.sub(re.escape(T1) + r'\s*' + KVP, lambda m: (_wiersz(m.group(1)) + T1) if _wiersz(m.group(1)) else m.group(0), b, count=1)
+            b = re.sub(KVP + r'\s*' + re.escape(T0), lambda m: (T0 + _wiersz(m.group(1))) if _wiersz(m.group(1)) else m.group(0), b, count=1)
+            if b == n: break
+        out.append(b)
+    return out
 
 def _txt(b): return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', b))).strip()
 def bez_powtorzen(bl):
