@@ -670,6 +670,105 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:1400px){.ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1100px){.ptor{grid-auto-columns:minmax(220px,calc((100% - 2*20px)/3))}}
 @media (max-width:640px){.ptor{grid-auto-columns:84%}.opis .of-z.rz{flex-wrap:wrap}.ikony{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ikony li{flex-direction:column;align-items:flex-start;gap:10px;padding:12px;font-size:.88rem}.ikony .ik{width:42px;height:42px}.ikony .ik svg{width:24px;height:24px}.gl2 .gp,.gl2 .gn{width:44px;height:44px}.gl2 .mini2 button{width:64px;height:64px}.opis .of-z.rz .oi{flex:1 1 100%}}
+/* krotsza karta: zakup u gory, filmy na widoku, opis w sekcjach (telefon) / zakladkach (komputer) */
+.kp{padding-bottom:clamp(20px,2.4vw,40px)}
+.zak h1{font-size:clamp(26px,2vw,38px)}
+.kp .podt{font-size:clamp(15px,.95vw,17px)}
+.zak .cena{margin-top:14px}
+.lf{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;color:var(--ink);text-underline-offset:3px}
+.lf .od{width:30px;height:30px;background:var(--apv);display:grid;place-items:center;flex:none}
+.lf .od::before{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.fk{grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.fk li{padding:7px 10px;gap:1px}
+.fk span{font-size:.72rem}.fk b{font-size:.98rem}
+.zak .war{margin-top:12px}
+.zak .kup{margin-top:14px}
+.zak .odz{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.zak .odz li{padding:0;background:none;border:0;font-size:.9rem;gap:6px}
+.gl2 .gp,.gl2 .gn,.gl2 .licz{z-index:2}
+.gl2 .gfilm{position:absolute;inset:0;z-index:1;background:#0b0e11}
+.gl2 .gfilm[hidden]{display:none}
+.gl2 .gfilm .fa{width:100%;height:100%;aspect-ratio:auto}
+.gl2 .gfilm .fa img{object-fit:contain;opacity:1}
+.gl2 .gfilm .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:78px;height:78px}
+.gl2 .gfilm .od::before{border-width:14px 0 14px 22px}
+.gl2 .gfilm .et{position:absolute;left:12px;top:12px;background:#d7140f;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px}
+.gl2 .mini2 .mf{position:relative;background:#0b0e11}
+.gl2 .mini2 .mf img{object-fit:cover}
+.gl2 .mini2 .mf .od{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:var(--apv);display:grid;place-items:center}
+.gl2 .mini2 .mf .od::before{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.filmy{padding:clamp(22px,3vw,48px) 0;background:#0f1215;color:#fff}
+.filmy h2{font-size:clamp(24px,1.8vw,32px);color:#fff}
+.ft{display:grid;gap:clamp(10px,1.2vw,20px);margin-top:16px}
+.ft .fm{margin:0;min-width:0}
+.ft figcaption{margin-top:8px;font-size:.95rem;line-height:1.35;color:#c9d0d6}
+.ikony-w{padding:0 0 clamp(18px,2vw,30px)}
+.ikony-w .ikony{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
+.ikony-w .ikony li{padding:10px 12px;gap:10px;font-size:.88rem}
+.ikony-w .ikony .ik{width:40px;height:40px}.ikony-w .ikony .ik svg{width:24px;height:24px}
+.ikony-w .ikony .ik::before{width:14px;height:14px;left:-4px;top:-4px;border-width:2px}
+.filmy+.ikony-w{padding-top:clamp(18px,2vw,30px)}
+.opis-s{padding:clamp(18px,2.6vw,44px) 0 clamp(30px,4vw,60px)}
+.tabs{display:none}
+details.sk{border-top:1px solid var(--line)}
+details.sk:last-of-type{border-bottom:1px solid var(--line)}
+details.sk>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;font:800 1.12rem Archivo,Arial,sans-serif;color:var(--ink)}
+details.sk>summary::-webkit-details-marker{display:none}
+details.sk>summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ink);font-size:1.3rem;font-weight:600;line-height:1}
+details.sk[open]>summary::after{content:"\2212"}
+details.sk>.opis{margin-top:0;padding-bottom:26px}
+.opis h3[data-p]{margin-top:6px;border-top:0;padding-top:0}
+.opis .info-h{margin-top:clamp(28px,3vw,44px)}
+.opis h3[data-p].info-h{margin-top:6px}
+@media (min-width:901px){
+.zak{position:sticky;top:calc(var(--hh) + 18px)}
+.js-tabs .tabs{display:flex;gap:clamp(18px,2.4vw,44px);border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;padding:16px 0 13px;margin-bottom:-2px;border:0;border-bottom:3px solid transparent;background:none;font:800 1.12rem Archivo,Arial,sans-serif;color:var(--mut);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--aq)}
+.bz .tabs button[aria-selected="true"]{border-bottom-color:var(--apv)}
+.js-tabs details.sk{border:0}
+.js-tabs details.sk>summary{display:none}
+.js-tabs details.sk:not([open]){display:none}
+.js-tabs details.sk>.opis{padding-top:14px}
+.opis p,.opis li,.opis h3,.opis .ol,.opis .wyr{max-width:78ch}
+.ft3{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense}.ft3 .f1{grid-column:span 2;grid-row:span 2}
+.ft2{grid-template-columns:2fr 1fr;align-items:start}
+.ft1 .f1{max-width:1000px}
+.ft .fr{display:contents}
+.ft .f1 figcaption{font-size:1.05rem}
+.opis .ol.dl{columns:2;column-gap:56px;max-width:none}.opis .ol.dl li{break-inside:avoid}
+.ft2{max-width:1500px}
+.opis .siatka{max-width:1100px}.opis .siatka.jeden{max-width:540px;margin-left:0}
+}
+@media (min-width:901px) and (max-height:760px){.zak{position:static}}
+@media (max-width:900px){
+.kp .okr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;font-size:.88rem}
+.kp-g{display:flex;flex-direction:column;gap:0;width:100%;min-width:0}
+.kp-g .gl2{width:100%;max-width:100%;min-width:0;align-self:stretch}
+.kp-g .zak{display:contents}
+.zak .marka{order:1;font-size:.92rem}
+.zak h1{order:2;margin-top:4px}
+.zak .cena{order:3;margin-top:10px}.zak .cena b{font-size:32px}
+.zak .dost{order:4;margin-top:6px}
+.zak .lf{display:none}
+.kp-g .gl2{order:5;margin-top:14px}
+.zak .kup{order:6}
+.zak .fk{order:7}
+.zak .war{order:8}
+.zak .odz{order:9}
+.gl2 .duze{min-height:240px}
+.gl2 .mini2 button{width:58px;height:58px}
+.ft{display:block}
+.ft .fr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px;scrollbar-width:thin}
+.ft .fr .fm{flex:0 0 64%;scroll-snap-align:start}
+.ft .fr figcaption{font-size:.84rem}
+.ft .fr .fa .od{width:40px;height:40px;left:10px;bottom:10px}
+.ikony-w .ikony{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ikony-w .ikony li{flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;padding:9px 4px;gap:6px;font-size:.74rem;line-height:1.2}
+.ikony-w .ikony .ik{width:34px;height:34px}.ikony-w .ikony .ik svg{width:20px;height:20px}
+.ikony-w .ikony .ik::before{display:none}
+}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznie-elektryczne/"}]}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-6km/"}, {"@type": "ListItem", "position": 2, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-6-km-komercyjna/"}, {"@type": "ListItem", "position": 3, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-6-km/"}, {"@type": "ListItem", "position": 4, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-6-km-komercyjna/"}, {"@type": "ListItem", "position": 5, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-6-km/"}, {"@type": "ListItem", "position": 6, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-6-km-komercyjna/"}, {"@type": "ListItem", "position": 7, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-5-km/"}, {"@type": "ListItem", "position": 8, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-5-km/"}, {"@type": "ListItem", "position": 9, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-5-km/"}, {"@type": "ListItem", "position": 10, "url": "https://wylinka-podglad.pl/treg-koncepcja/pas-piersiowy-do-pomiaru-tetna/"}, {"@type": "ListItem", "position": 11, "url": "https://wylinka-podglad.pl/treg-koncepcja/zestaw-dodatkow-do-biezni-apv8000/"}, {"@type": "ListItem", "position": 12, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-s/"}, {"@type": "ListItem", "position": 13, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 14, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 15, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv900-s/"}, {"@type": "ListItem", "position": 16, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-s/"}, {"@type": "ListItem", "position": 17, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv900-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 18, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv6000-s/"}, {"@type": "ListItem", "position": 19, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv6000-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 20, "url": "https://wylinka-podglad.pl/treg-koncepcja/mata-wygluszajaca-apvsport-pod-bieznie-175-x-75-cm/"}]}]}</script>
 </head>

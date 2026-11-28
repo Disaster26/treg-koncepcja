@@ -221,16 +221,24 @@ def mini_karta(x):
 
 SKR_P = '''<script>
 (function(){var d=document,du=d.getElementById('duze'),bd=du.parentNode,mb=[].slice.call(d.querySelectorAll('.mini2 button')),nr=d.getElementById('nrz'),cur=0;
-function pokaz(i){if(!mb.length)return;cur=(i+mb.length)%mb.length;var b=mb[cur];if(b.dataset.ss){du.srcset=b.dataset.ss;du.sizes='(max-width:900px) calc(100vw - 34px), 50vw'}else du.removeAttribute('srcset');du.src=b.dataset.duze;du.width=b.dataset.w;du.height=b.dataset.h;du.style.maxWidth='min(100%,'+b.dataset.w+'px)';du.alt=du.alt.replace(/zdjęcie \\d+$/,'zdjęcie '+(cur+1));
+var gf=d.getElementById('gfilm'),off=gf?1:0;
+function pokaz(i){if(!mb.length)return;cur=(i+mb.length)%mb.length;var b=mb[cur],jf=b.hasAttribute('data-film');if(gf){gf.hidden=!jf;gf.parentNode.classList.toggle('zf',jf);if(!jf){var fr=gf.querySelector('iframe');if(fr)fr.remove()}}if(!jf){if(b.dataset.ss){du.srcset=b.dataset.ss;du.sizes='(max-width:900px) calc(100vw - 34px), 50vw'}else du.removeAttribute('srcset');du.src=b.dataset.duze;du.width=b.dataset.w;du.height=b.dataset.h;du.style.maxWidth='min(100%,'+b.dataset.w+'px)';du.alt=du.alt.replace(/zdjęcie \\d+$/,'zdjęcie '+(cur+1-off))}
 mb.forEach(function(x){x.setAttribute('aria-current',x===b)});if(nr)nr.textContent=cur+1;var s=b.parentNode;s.scrollTo({left:b.offsetLeft-s.offsetLeft-s.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
 mb.forEach(function(b,i){b.addEventListener('click',function(){pokaz(i)})});
 var gp=d.querySelector('.gl2 .gp'),gn=d.querySelector('.gl2 .gn');if(gp){gp.addEventListener('click',function(){pokaz(cur-1)});gn.addEventListener('click',function(){pokaz(cur+1)})}
-var lz=[].slice.call(d.querySelectorAll('.gl2 .lbz'));bd.addEventListener('click',function(){if(lz[cur])lz[cur].click()});
-var tx=0;bd.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});bd.addEventListener('touchend',function(e){var dd=e.changedTouches[0].clientX-tx;if(Math.abs(dd)>45){pokaz(cur+(dd<0?1:-1))}});
+var lz=[].slice.call(d.querySelectorAll('.gl2 .lbz'));bd.addEventListener('click',function(){if(lz[cur-off])lz[cur-off].click()});
+var tx=0;[bd,gf].forEach(function(el){if(!el)return;el.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',function(e){var dd=e.changedTouches[0].clientX-tx;if(Math.abs(dd)>45){pokaz(cur+(dd<0?1:-1))}})});
 var il=d.getElementById('il');if(il)d.querySelectorAll('[data-il]').forEach(function(b){b.addEventListener('click',function(){il.value=Math.max(1,(+il.value||1)+(+b.dataset.il))})});
-var p=d.getElementById('pasek'),z=d.getElementById('zakup');
+var p=d.getElementById('pasek'),z=d.querySelector('.zak .kup');
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on)}).observe(z);
 var za=[].slice.call(d.querySelectorAll('.zakl2 a'));if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
+/* szczegoly oferty: na telefonie rozwijane sekcje (domyslnie zwiniete), od 901 px zakladki */
+var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.querySelectorAll('.tabs [role=tab]')),mq=matchMedia('(min-width:901px)'),os=d.getElementById('opis');
+if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
+function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(f)tb[i].focus()}
+tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
+function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=false})}
+if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
 d.querySelectorAll('[data-wiecej]').forEach(function(b){var g=b.previousElementSibling,n=b.querySelector('span').outerHTML;b.addEventListener('click',function(){var z=g.classList.toggle('zw');b.setAttribute('aria-expanded',!z);b.innerHTML=z?b.dataset.wiecej+' '+n:'Zwiń';if(z){var r=g.getBoundingClientRect().top;if(r<0)scrollBy({top:r-140,behavior:'instant'})}})});
 /* podobne produkty: karuzela przesuwa sie sama od prawej do lewej, stop po najechaniu / dotyku */
 var t=d.getElementById('ptor');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var st=false,wid=true;
@@ -288,20 +296,62 @@ def warianty(p):
     if len(para) < 2: return []
     return sorted(para, key=lambda x: x['kod'].endswith('C'))
 
-NAV_KLUCZE = [('Parametry', r'opis techniczny|wymiary|parametry elektryczne|kod produktu'), ('Opis funkcji', r'opis funkcji'),
-              ('Rysunki techniczne', r'rysunki techniczne'), ('Filmy', r'^film'), ('Galeria zdjęć', r'galeria'), ('Pakowanie', r'pakowanie')]
-def kotwice(html):
-    """id dla naglowkow opisu + lista kotwic do nawigacji sekcji"""
-    nav, uzyte = [], set()
-    def podmien(m):
-        tekst = re.sub(r'<[^>]+>', '', m.group(2)).strip()
-        for et, wz in NAV_KLUCZE:
-            if et not in uzyte and re.search(wz, tekst, re.I):
-                uzyte.add(et); idx = 'o-' + str(len(nav) + 1); nav.append((idx, et))
-                return f'<h3{m.group(1)} id="{idx}">{m.group(2)}</h3>'
-        return m.group(0)
-    html = re.sub(r'<h3([^>]*)>(.*?)</h3>', podmien, html)
-    return html, nav
+SEK = [('opis', 'Opis'), ('spec', 'Specyfikacja'), ('wyp', 'Wyposażenie'), ('media', 'Zdjęcia'), ('dost', 'Dostawa i gwarancja')]
+def _sekcja_nagl(t):
+    t = t.lower()
+    if re.search(r'gwarancja najniższej|pakowanie|czekasz', t): return 'dost'
+    if re.search(r'kod produ|wymiary|opis techniczny|parametry|materiał wykonania|rysunki techniczne|schemat terminala', t): return 'spec'
+    if re.search(r'akcesoria|gratis|zestaw promocyjny|wyposażenie', t): return 'wyp'
+    if re.search(r'galeria|prezentacja|jak połączyć|łatwa do złożenia', t): return 'media'
+    return 'opis'
+GW_ZOST = re.compile(r'monitorujemy ceny|niższej cenie|Szanowny Kliencie|potwierdzenia dostępności')
+def sekcje(bloki):
+    """bloki opisu klienta w tej samej kolejnosci, przypisane do sekcji wg naglowka (nic nie znika)"""
+    S = {k: [] for k, _ in SEK}
+    biez = 'opis'; gw = False; wst = 0
+    for b in bloki:
+        if b.startswith('<ul class="ikony"'): continue                 # pasek ikon idzie pod blok zakupu
+        if b.startswith('<h3'):
+            nt = re.sub(r'<[^>]+>', '', b)
+            biez = _sekcja_nagl(nt); gw = 'najniższej' in nt.lower()
+            S[biez].append(b); continue
+        if gw and not GW_ZOST.search(b): S['opis'].append(b); continue    # "Dostępne kolory" itp. spod gwarancji -> opis
+        if b.startswith('<table class="par"') and biez == 'opis' and not any(x.startswith('<h3') for x in S['opis']):
+            S['spec'].insert(wst, b); wst += 1; continue                              # tabela parametrow ze wstepu oferty -> specyfikacja
+        S[biez].append(b)
+    for k in S:                                                           # naglowek pierwszego bloku sekcji bez gornej linii
+        if S[k] and S[k][0].startswith('<h3'): S[k][0] = S[k][0].replace('<h3', '<h3 data-p', 1)
+    return S
+
+FILM_NAGL = re.compile(r'film|prezentacja|jak połączyć', re.I)
+def wyjmij_filmy(bloki):
+    """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
+    naglowek filmu staje sie jego podpisem, reszta opisu bez zmian"""
+    filmy, wy, byly, nagl = [], [], set(), None
+    for b in bloki:
+        if b.startswith('<h3'):
+            nagl = re.sub(r'<[^>]+>', '', b).strip(); wy.append(b); continue
+        if 'data-yt="' not in b: wy.append(b); continue
+        for f in re.findall(r'<figure class="(?:ukr )?mk mf">.*?</figure>', b):
+            yid = re.search(r'data-yt="([^"]+)"', f).group(1)
+            if yid in byly: continue
+            byly.add(yid)
+            tyt = H.unescape(re.search(r'aria-label="Odtwórz film: ([^"]*)"', f).group(1))
+            filmy.append((yid, nagl if nagl and FILM_NAGL.search(nagl) and not any(x[1] == nagl for x in filmy) else tyt, oferty.obraz_yt(yid)))
+        reszta = re.sub(r'<figure class="(?:ukr )?mk mf">.*?</figure>', '', b)
+        n = reszta.count('<figure')
+        if not n: continue
+        reszta = reszta.replace('<figure class="ukr ', '<figure class="')
+        reszta = re.sub(r'<button type="button" class="wiecej".*?</button>', '', reszta)
+        reszta = reszta.replace('<div class="siatka zw">', '<div class="siatka">')
+        if n == 1: reszta = reszta.replace('<div class="siatka">', '<div class="siatka jeden">')
+        wy.append(reszta)
+    # naglowki filmow, pod ktorymi nic nie zostalo (tekst jest podpisem filmu)
+    out = []
+    for i, b in enumerate(wy):
+        if b.startswith('<h3') and FILM_NAGL.search(re.sub(r'<[^>]+>', '', b)) and (i + 1 == len(wy) or wy[i + 1].startswith('<h3')): continue
+        out.append(b)
+    return out, filmy
 
 def strona_produktu(p):
     o = oferty.O[p['id']]
@@ -309,28 +359,41 @@ def strona_produktu(p):
     kat = ('wanny-z-hydromasazem', 'Wanny z hydromasażem') if p['typ'] == 'wanna' else ('bieznie-elektryczne', 'Bieżnie elektryczne')
     marka = 'Aquaholm' if p['typ'] == 'wanna' else 'APVsport'
     alt = p['nazwa']
-    # galeria: wszystkie zdjecia z oferty klienta, kolejnosc jak u niego, natywny rozmiar
+    # galeria: na poczatku glowny film produktu (plakat, YouTube po kliknieciu), potem wszystkie zdjecia z oferty klienta w jego kolejnosci
+    bloki, FILMY = wyjmij_filmy(oferty.opis_bloki(o, SL, alt))
     G = [oferty.obraz(u) for u, w, h in o['galeria']]
     T = [oferty.obraz(u, True) for u, w, h in o['galeria']]
     M = [oferty.obraz(u, 'm') for u, w, h in o['galeria']]
     g0 = G[0]
     def ss(g, m): return f'../img/o/{m[0]} {m[1]}w, ../img/o/{g[0]} {g[1]}w' if m[1] < g[1] else ''
     SZ = '(max-width:900px) calc(100vw - 34px), 50vw'
-    gal = (f'<div class="gl2" id="gal" data-grupa><div class="duze-w"><button class="duze" type="button" aria-label="Powiększ zdjęcie">'
-           f'<img id="duze" src="../img/o/{g0[0]}"{f' srcset="{ss(g0, M[0])}" sizes="{SZ}"' if ss(g0, M[0]) else ''} width="{g0[1]}" height="{g0[2]}" style="max-width:min(100%,{g0[1]}px)" fetchpriority="high" alt="{E(alt)}, zdjęcie 1"></button>')
-    if len(G) > 1:
-        gal += (f'<button class="gp" type="button" aria-label="Poprzednie zdjęcie">&#8249;</button><button class="gn" type="button" aria-label="Następne zdjęcie">&#8250;</button>'
-                f'<span class="licz"><span id="nrz">1</span> / {len(G)}</span></div><div class="mini2">' + ''.join(
-                f'<button type="button" data-duze="../img/o/{g[0]}" data-ss="{ss(g, m)}" data-w="{g[1]}" data-h="{g[2]}"' + (' aria-current="true"' if i == 0 else '') + f' aria-label="Zdjęcie {i + 1} z {len(G)}">'
+    F0 = FILMY[0] if FILMY else None
+    N = len(G) + (1 if F0 else 0)
+    gf = (f'<div class="gfilm" id="gfilm"><button class="fa" type="button" data-yt="{F0[0]}" aria-label="Odtwórz film: {E(F0[1])}">'
+          f'<img src="../img/o/{F0[2][0]}" width="{F0[2][1]}" height="{F0[2][2]}" fetchpriority="high" decoding="async" alt=""><span class="od" aria-hidden="true"></span><span class="et">Film</span></button></div>') if F0 else ''
+    gal = (f'<div class="gl2" id="gal" data-grupa><div class="duze-w{" zf" if F0 else ""}"><button class="duze" type="button" aria-label="Powiększ zdjęcie">'
+           f'<img id="duze" src="../img/o/{g0[0]}"{f' srcset="{ss(g0, M[0])}" sizes="{SZ}"' if ss(g0, M[0]) else ''} width="{g0[1]}" height="{g0[2]}" style="max-width:min(100%,{g0[1]}px)"{"" if F0 else " fetchpriority=\"high\""} alt="{E(alt)}, zdjęcie 1"></button>{gf}')
+    if N > 1:
+        mf = (f'<button type="button" class="mf" data-film aria-current="true" aria-label="Film: {E(F0[1])}"><img src="../img/o/{F0[2][0]}" width="{F0[2][1]}" height="{F0[2][2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button>') if F0 else ''
+        gal += (f'<button class="gp" type="button" aria-label="Poprzednie">&#8249;</button><button class="gn" type="button" aria-label="Następne">&#8250;</button>'
+                f'<span class="licz"><span id="nrz">1</span> / {N}</span></div><div class="mini2">' + mf + ''.join(
+                f'<button type="button" data-duze="../img/o/{g[0]}" data-ss="{ss(g, m)}" data-w="{g[1]}" data-h="{g[2]}"' + (' aria-current="true"' if i == 0 and not F0 else '') + f' aria-label="Zdjęcie {i + 1} z {len(G)}">'
                 f'<img src="../img/o/{t[0]}" width="{t[1]}" height="{t[2]}" loading="lazy" decoding="async" alt=""></button>' for i, (g, t, m) in enumerate(zip(G, T, M))) + '</div>')
     else:
-        gal += '</div></div>'
-    gal = gal[:-6] + ''.join(f'<span class="lbz" hidden data-lb="../img/o/{g[0]}"><img alt="{E(alt)}, zdjęcie {i + 1}"></span>' for i, g in enumerate(G)) + '</div></div>'
+        gal += '</div>'
+    gal += ''.join(f'<span class="lbz" hidden data-lb="../img/o/{g[0]}"><img alt="{E(alt)}, zdjęcie {i + 1}"></span>' for i, g in enumerate(G)) + '</div>'
+    # sekcja "Zobacz na filmie" zaraz pod blokiem zakupu: duzy pierwszy film, kolejne obok (telefon: pasek do przesuwania)
+    def fig(f, duzy=False):
+        return (f'<figure class="fm"><button class="fa" type="button" data-yt="{f[0]}" aria-label="Odtwórz film: {E(f[1])}">'
+                f'<img src="../img/o/{f[2][0]}" width="{f[2][1]}" height="{f[2][2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button>'
+                f'<figcaption>{E(f[1])}</figcaption></figure>')
+    sek_film = (f'<section class="filmy" id="filmy" aria-labelledby="h-filmy"><div class="wrap"><h2 id="h-filmy">Zobacz na filmie</h2>'
+                f'<div class="ft ft{min(len(FILMY), 3)}"><div class="f1">{fig(FILMY[0], True)}</div>'
+                + (f'<div class="fr">{"".join(fig(f) for f in FILMY[1:])}</div>' if len(FILMY) > 1 else '') + '</div></div></section>') if FILMY else ''
+    link_film = (f'<a class="lf" href="#filmy"><span class="od" aria-hidden="true"></span>Obejrzyj film{f" ({len(FILMY)})" if len(FILMY) > 1 else ""}</a>') if FILMY else ''
     st = f'<s>{zl(p["stara"])}</s>' if p['stara'] else ''
     dost = {'zam': '<p class="dost zam"><span class="b" aria-hidden="true"></span>Czas realizacji: 14 dni</p>',
             'brak': '<p class="dost brak"><span class="b" aria-hidden="true"></span>Brak w magazynie</p>', 'jest': ''}[p['dost']]
-    odz = ''.join(f'<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IK_ODZ.get(x, "")}</svg>{E(ODZ_TXT.get(x, x))}</li>' for x in o['odznaki'])
-    odz = f'<ul class="odz">{odz}</ul>' if odz else ''
     z0 = p['zdjecia'][0]
     kupuj = o['koszyk'] and p['dost'] != 'brak'
     if kupuj:
@@ -338,7 +401,6 @@ def strona_produktu(p):
                f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}">Dodaj do koszyka</button></div>')
     else:
         kup = f'<div class="kup"><a class="dok pyt" href="{WA}" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a></div>'
-    meta = (f'SKU: {E(o["sku"])}<br>' if o['sku'] else '') + f'Kategoria: <a href="../{kat[0]}/">{kat[1]}</a>'
     # podobne produkty: automatycznie z tej samej kategorii (wanny -> wanny, bieznie i akcesoria -> bieznie), tylko dostepne, kolejnosc jak w sklepie klienta
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
     kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
@@ -347,17 +409,30 @@ def strona_produktu(p):
            '<button type="button" data-k="1" aria-label="Następne produkty"></button></div>') if len(pod) > 2 else ''
     sek_pod = (f'<section class="pods" aria-labelledby="h-pod"><div class="wrap"><div class="sg"><h2 id="h-pod">Podobne produkty</h2>{nav}</div>'
                f'<div class="ptor" id="ptor" data-tor>{"".join(mini_karta(x) for x in pod)}</div></div></section>') if pod else ''
-    opis = oferty.opis_html(o, SL, alt)
-    opis = opis.replace('<ul class="ikony"', '<ul id="korzysci" class="ikony"', 1)
-    opis, nav_o = kotwice(opis)
+    # opis klienta bez skrotow, tylko rozlozony na sekcje (Opis / Specyfikacja / Wyposazenie / Zdjecia i filmy / Dostawa i gwarancja)
+    ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
+    S = sekcje(bloki)
+    gwar = any('Gwarancja najniższej ceny' in b for b in bloki)
+    # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
+    kr = [(a, b.lstrip("’'")) for a, b in o.get('krotki', []) if b.strip()]
+    info = [(a, E(b)) for a, b in o['info'] if not (p['typ'] == 'akcesorium' and a == 'Waga')]   # "Waga: 100 kg" przy macie / pasie / zestawie to blad szablonu
+    info += [(a or 'Kod', E(b)) for a, b in kr]
+    if o['sku'] and not any(E(o['sku']) == b for a, b in info): info.append(('SKU', E(o['sku'])))
+    info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
+    S['spec'].append('<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in info) + '</tbody></table>')
+    SEKC = [(kk, n, S[kk]) for kk, n in SEK if S[kk]]
+    zakl = '<div class="tabs" role="tablist" aria-label="Szczegóły oferty">' + ''.join(
+        f'<button type="button" role="tab" id="t-{kk}" aria-controls="s-{kk}" aria-selected="false" tabindex="-1">{n}</button>' for kk, n, _ in SEKC) + '</div>'
+    szcz = ''.join(f'<details class="sk" id="s-{kk}"><summary><span>{n}</span></summary><div class="opis" data-grupa>\n' + '\n'.join(b) + '\n</div></details>' for kk, n, b in SEKC)
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
+    plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
+    if gwar: plusy.append(('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny'))
+    odz = ('<ul class="odz">' + ''.join(f'<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{sv}</svg>{E(t)}</li>' for sv, t in plusy) + '</ul>') if plusy else ''
     WR = warianty(p)
     war = ('<div class="war"><span class="war-t">Dostępne kolory</span><div class="war-l">' + ''.join(
         (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
          f'<span><b>{"czarna" if x["kod"].endswith("C") else "biała"}</b> {E(x["kod"])}<small>{zl(x["cena"])}{" · brak w magazynie" if x["dost"] == "brak" else ""}</small></span></a>') for x in WR) + '</div></div>') if WR else ''
-    nav_l = [('opis', 'Opis')] + ([('korzysci', 'Dostawa i płatności')] if 'id="korzysci"' in opis else []) + nav_o + ([('info-d', 'Informacje dodatkowe')] if o['info'] else [])
-    nawig = '<nav class="zakl2" aria-label="Sekcje oferty"><div class="wrap">' + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in nav_l) + '</div></nav>'
     url = BAZA + p['slug'] + '/'
     pelna = p['nazwa'] + (f', {p["podtytul"]}' if p['podtytul'] else '')
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -372,13 +447,13 @@ def strona_produktu(p):
     opis_m = f'{pelna}. Cena {zl(p["cena"])}' + (f' (wcześniej {zl(p["stara"])})' if p['stara'] else '') + '.'
     if len(opis_m) > 160: opis_m = opis_m[:157].rsplit(' ', 1)[0] + '...'
     bz = ' bz' if k == 'apv' else ''
-    info = ('<h3 class="info-h" id="info-d">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in o['info']) + '</tbody></table>') if o['info'] else ''
     podt = f'<span class="podt">{E(p["podtytul"])}</span>' if p['podtytul'] else ''
-    kr = [(a, b.lstrip("’'")) for a, b in o.get('krotki', []) if b.strip()]     # tabela z krotkiego opisu oferty (EAN / numer katalogowy / producent)
-    ean = ('<p class="ean">' + '<br>'.join((f'{E(a)}: ' if a else '') + E(b) for a, b in kr) + '</p>') if kr else ''
+    pas_ikon = f'<div class="ikony-w{bz}"><div class="wrap">{oferty.pasek_ikon()}</div></div>' if ikony else ''
+    pas_kup = (f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}" tabindex="-1">Dodaj do koszyka</button>'
+               if kupuj else f'<a class="dok" href="{WA}" target="_blank" rel="noopener" tabindex="-1">Zapytaj o termin</a>')
     tresc = f'''<section class="kp{bz}" aria-labelledby="h1">
   <div class="wrap">
-    <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../{kat[0]}/">{kat[1]}</a> / {E(p['nazwa'])}</nav>
+    <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../{kat[0]}/">{kat[1]}</a> / <span>{E(p['nazwa'])}</span></nav>
     <div class="kp-g">
       {gal}
       <div class="zak" id="zakup">
@@ -386,28 +461,25 @@ def strona_produktu(p):
         <h1 id="h1">{E(p['nazwa'])}{podt}</h1>
         <p class="cena"><b>{zl(p['cena'])}</b>{st}<small>z VAT</small></p>
         {dost}
+        {link_film}
         {kafle}
         {war}
-        {ean}
-        {odz}
         {kup}
-        <p class="meta">{meta}</p>
+        {odz}
       </div>
     </div>
   </div>
 </section>
-{sek_pod}
-{nawig}
-<section class="opis-s{bz}" id="opis" aria-labelledby="h-opis">
+{sek_film}
+{pas_ikon}
+<section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
-    <h2 id="h-opis">Opis</h2>
-    <div class="opis" data-grupa>
-{opis}
-    </div>
-    {info}
+    {zakl}
+    {szcz}
   </div>
 </section>
-<div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">{E(p['nazwa'])}</span><b>{zl(p['cena'])}</b>{f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}" tabindex="-1">Dodaj do koszyka</button>' if kupuj else f'<a class="dok" href="{WA}" target="_blank" rel="noopener" tabindex="-1">Zapytaj o termin</a>'}</div></div>'''
+{sek_pod}
+<div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">{E(p['nazwa'])}</span><b>{zl(p['cena'])}</b>{pas_kup}</div></div>'''
     zapisz(p['slug'], podstrona(tytul, opis_m, p['slug'] + '/', tresc, ld, SKR_P))
 
 for p in P: strona_produktu(p)
