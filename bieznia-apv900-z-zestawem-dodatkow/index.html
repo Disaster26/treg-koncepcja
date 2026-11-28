@@ -900,7 +900,7 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 <section class="opis-s bz" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     
-    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis"><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
+    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
 <p>Szanowny Kliencie!</p><p>Przed dokonaniem zakupu skontaktuj się z nami w celu potwierdzenia dostępności tego produktu.</p><p>Bieżnia elektryczna do biegania i chodzenia</p><p><strong>Model: APV900</strong></p><p>Bieżnia posiada silnik o mocy 4 KM zapewniający komfort podczas treningu.</p><p>Solidna rama została zaprojektowana tak, aby wytrzymać duże obciążenia. Limit 150 kg.</p>
 <h3>Cechy wyróżniające</h3>
 <ul class="ol dl"><li>ekran LCD</li><li>obciążenie do 150 kg</li><li>gniazdo audio i port USB – umożliwia podłączenie urządzeń zewnętrznych i dostęp do muzyki</li><li>technologia Silent Motion (cicha praca silnika bieżni)</li><li>Inteligentne funkcje i zaawansowane programy</li><li>teleskopowy system rozkładania/składania bieżni (siłownik gazowy)</li><li>proste składanie i przemieszczanie / transportowanie</li><li>niezliczona ilość funkcji komputera m.in.: czas, prędkość, tętno, kalorie, dystans, nachylenie, liczba kroków itp.</li><li>miejsce na telefon, bidon itp.</li><li>certyfikaty: CE, RoHS</li></ul>
@@ -952,7 +952,7 @@ var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.queryS
 if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
 function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(f)tb[i].focus()}
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
-function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=false})}
+function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=true})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
 var rd=d.getElementById('raty-d');if(rd){var rn=d.getElementById('raty-n'),c=+rd.dataset.cena,f=function(x){return x.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł'};
 function lic(){var o=rn.options[rn.selectedIndex],n=+o.value,w=+o.dataset.w,s=Math.round(c*w*100)/100;d.getElementById('raty-r').textContent=f(Math.round(s/n*100)/100);d.getElementById('raty-s').textContent=f(s);d.getElementById('raty-0').textContent=w===1?'Raty 0%, RRSO 0%':'Raty oprocentowane, koszt kredytu '+f(Math.round((s-c)*100)/100)}

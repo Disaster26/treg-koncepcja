@@ -900,7 +900,7 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 <section class="opis-s" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     
-    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis"><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
+    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
 <h3 data-p class="red">Czekasz – zyskujesz!</h3>
 <div class="wyr"><p><strong>Zamów wannę z 30-dniowym terminem realizacji i oszczędź ponad 30%. Skontaktuj się z nami i sprawdź szczegóły!</strong></p><p>*wanny dostępne od ręki nie są objęte promocją</p></div>
 <h3>Oferta dotyczy wanny w kolorze CZARNYM</h3>
@@ -978,7 +978,7 @@ var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.queryS
 if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
 function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(f)tb[i].focus()}
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
-function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=false})}
+function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=true})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
 var rd=d.getElementById('raty-d');if(rd){var rn=d.getElementById('raty-n'),c=+rd.dataset.cena,f=function(x){return x.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł'};
 function lic(){var o=rn.options[rn.selectedIndex],n=+o.value,w=+o.dataset.w,s=Math.round(c*w*100)/100;d.getElementById('raty-r').textContent=f(Math.round(s/n*100)/100);d.getElementById('raty-s').textContent=f(s);d.getElementById('raty-0').textContent=w===1?'Raty 0%, RRSO 0%':'Raty oprocentowane, koszt kredytu '+f(Math.round((s-c)*100)/100)}

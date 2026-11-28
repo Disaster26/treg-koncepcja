@@ -256,7 +256,7 @@ var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.queryS
 if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
 function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(f)tb[i].focus()}
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
-function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=false})}
+function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=true})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
 var rd=d.getElementById('raty-d');if(rd){var rn=d.getElementById('raty-n'),c=+rd.dataset.cena,f=function(x){return x.toFixed(2).replace('.',',').replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')+' zł'};
 function lic(){var o=rn.options[rn.selectedIndex],n=+o.value,w=+o.dataset.w,s=Math.round(c*w*100)/100;d.getElementById('raty-r').textContent=f(Math.round(s/n*100)/100);d.getElementById('raty-s').textContent=f(s);d.getElementById('raty-0').textContent=w===1?'Raty 0%, RRSO 0%':'Raty oprocentowane, koszt kredytu '+f(Math.round((s-c)*100)/100)}
@@ -543,7 +543,7 @@ def strona_produktu(p):
     info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
     ciag.append('<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in info) + '</tbody></table>')
     zakl = ''
-    szcz = ('<h2 class="op-h">Opis</h2><details class="sk" id="s-opis"><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
+    szcz = ('<h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
             + '\n'.join(ciag) + '\n</div></details>')
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
