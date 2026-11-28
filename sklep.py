@@ -198,6 +198,7 @@ def karta(p, nag='h3'):
 # --- karty produktow: uporzadkowane kopie ofert z aquaholm.pl (oferty.py), kolejnosc elementow jak u klienta
 import oferty
 SL = {p['id']: (p['slug'], ', '.join(x for x in oferty.nazwa_oferty(oferty.O[p['id']]) if x)) for p in P}
+MALE = {'APV6000', 'APV5000', 'APV900', 'APV600'}   # mniejsze bieznie: na zamowienie, domyslnie na koncu list
 for p in P:                                   # nazwy, ceny i dostepnosc wg aktualnych ofert klienta (28.11.2026)
     o = oferty.O[p['id']]
     p['nazwa'], p['podtytul'] = oferty.nazwa_oferty(o)
@@ -205,6 +206,7 @@ for p in P:                                   # nazwy, ceny i dostepnosc wg aktu
     p['cena'], p['stara'] = (c[1], c[0]) if len(c) > 1 else (c[0], None)
     p['dost'] = 'brak' if 'Brak w magazynie' in o['stock'] else ('zam' if 'Czas realizacji' in o['nazwa'] else 'jest')
     p['czas'] = 'Czas realizacji: 3 dni'   # wanny i APV8000 3 dni wg klienta (WA 28.11 18:53 i 19:05)
+    if p.get('model') in MALE: p['dost'], p['czas'] = 'zam', 'Na zamówienie'   # klient 28.11 19:13
 STYL_S = STYL_S.replace('</style>', oferty.CSS + '@media (max-width:900px){#tresc{padding-top:63px}}</style>')   # podstrony: staly pasek Wanny/Bieznie nie zaslania poczatku tresci
 IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
           'Dostępne Raty 0%': '<polyline points="20 6 9 17 4 12"/>',
@@ -356,13 +358,10 @@ def wyjmij_filmy(bloki):
         out.append(b)
     return out, filmy
 
+WAGI = {'APV8000': ('114', '130'), 'APV6000': ('106', '122'), 'APV5000': ('102', '118'), 'APV900': ('98', '114'), 'APV600': ('94', '110')}
 def waga_biezni(p, o):
-    """klient 28.11 18:57: APV8000 114 kg bez opakowania / 130 kg z opakowaniem;
-    pozostale modele wg wag z jego opisu, a gdy opis ich nie podaje, tez 114 / 130 kg"""
-    bez, z = '114', '130'
-    if p.get('model') != 'APV8000':
-        m = re.search(r'Waga bieżni\s*/\s*bieżni w opakowaniu:?\s*(\d+)\s*kg\s*/\s*(\d+)\s*kg', _tekst_oferty(o))
-        if m: bez, z = m.groups()
+    """waga bez opakowania / z opakowaniem wg klienta (WA 28.11 18:57 i 19:12)"""
+    bez, z = WAGI.get(p.get('model'), ('114', '130'))
     return [('Waga bez opakowania', bez + ' kg'), ('Waga z opakowaniem', z + ' kg')]
 
 def strona_produktu(p):
@@ -422,6 +421,7 @@ def strona_produktu(p):
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
     kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
     pod = [PID[i] for i in kol_pod if i != p['id'] and PID[i]['typ'] == typ_pod and PID[i]['dost'] != 'brak']
+    pod.sort(key=lambda x: x.get('model') in MALE)
     nav = ('<div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button>'
            '<button type="button" data-k="1" aria-label="Następne produkty"></button></div>') if len(pod) > 2 else ''
     sek_pod = (f'<section class="pods" aria-labelledby="h-pod"><div class="wrap"><div class="sg"><h2 id="h-pod">Podobne produkty</h2>{nav}</div>'
@@ -540,7 +540,7 @@ kategoria('wanny-z-hydromasazem', 'Wanny z hydromasażem', 'Wanny z hydromasaże
           f'{len(W)} modeli z serii Premium Line: prostokątne, narożne i podwójne, białe i czarne. Większość z podgrzewaczem wody, oświetleniem LED RGB, Bluetooth i pilotem.',
           W, [('', 'Wszystkie'), ('ksztalt:prostokatna', 'Prostokątne'), ('ksztalt:narozna', 'Narożne'), ('ksztalt:podwojna', 'Podwójne'), ('kolor:biala', 'Białe'), ('kolor:czarna', 'Czarne'), ('dost:jest', 'Od ręki')])
 B = [p for p in P if p['typ'] in ('bieznia', 'akcesorium')]
-B.sort(key=lambda p: oferty.KOL_BIEZNIE.index(p['id']))  # kolejnosc jak na aquaholm.pl: bieznie i akcesoria razem, jak u klienta
+B.sort(key=lambda p: (p.get('model') in MALE, oferty.KOL_BIEZNIE.index(p['id'])))  # kolejnosc jak na aquaholm.pl: bieznie i akcesoria razem, jak u klienta
 A = [p for p in P if p['typ'] == 'akcesorium']
 kategoria('bieznie-elektryczne', 'Bieżnie elektryczne', 'Bieżnie elektryczne APVsport APV8000, APV6000, APV5000 | TREG',
           f'{len(B) - len(A)} bieżni elektrycznych APVsport: APV8000 z silnikiem do 6 KM i pasem 145 x 58 cm, APV6000, APV5000, APV900, APV600. Akcesoria. Raty 0%.',

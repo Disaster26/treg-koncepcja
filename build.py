@@ -51,6 +51,7 @@ def karta(k, n, wd, wm, nazwa, opis, cena, stara, dost, alt, kier):
     pr = PROD.get(KARTY.get(k))
     if pr:
         dost = {'zam': ZAM3, 'jest': JEST, 'brak': BRAK}[pr['dost']]
+        if pr.get('model') in ('APV6000', 'APV5000', 'APV900', 'APV600'): dost = ('zam', 'Na zamówienie')   # klient 28.11 19:13
         cena = f'{pr["cena"]:,}'.replace(',', ' ')
         stara = f'{pr["stara"]:,}'.replace(',', ' ') if pr['stara'] else None
         nazwa, opis = pr['nazwa'], pr.get('podtytul', '')   # nazwa i opis wg oferty klienta na aquaholm.pl
