@@ -405,6 +405,7 @@ def bez_blokow(bloki):
             t = re.sub(r'<[^>]+>', '', b).strip().lower()
             tryb = 'zobacz' if t.startswith('zobacz też') else ('gw' if 'gwarancja najniższej ceny' in t else None)
             if tryb: continue
+        if tryb == 'zobacz' and (b.startswith(('<ul class="ikony"', '<p class="promo"', '<div class="wyr"')) or 'Gratis' in b): tryb = None
         if tryb == 'zobacz': continue
         if tryb == 'gw' and re.search(r'monitorujemy ceny|niższej cenie', b): continue
         wy.append(b)
@@ -527,9 +528,12 @@ def strona_produktu(p):
                f'<div class="ptor" id="ptor" data-tor>{"".join(mini_karta(x) for x in pod)}</div></div></section>') if pod else ''
     # opis klienta bez skrotow, tylko rozlozony na sekcje (Opis / Specyfikacja / Wyposazenie / Zdjecia i filmy / Dostawa i gwarancja)
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
-    S = sekcje(bloki)
-    sek_dol = media_dol(S, FILMY, alt)
-    if p['typ'] != 'wanna': S = {kk: obok(v) for kk, v in S.items()}
+    # opis w kolejnosci z oferty klienta (klient 28.11 22:17: sekcje schowane w zakladkach wygladaly na usuniete)
+    S = {'media': [b for b in bloki if not b.startswith('<ul class="ikony"')]}
+    sek_dol = media_dol(S, FILMY, alt)               # filmy i Galeria zdjec na dol oferty
+    ciag = S['media']
+    if p['typ'] != 'wanna': ciag = obok(ciag)
+    if ciag and ciag[0].startswith('<h3') and 'data-p' not in ciag[0]: ciag[0] = ciag[0].replace('<h3', '<h3 data-p', 1)
     gwar = False                                # klient 28.11 21:42: bez gwarancji najnizszej ceny
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
     kr = [(a, b.lstrip("’'")) for a, b in o.get('krotki', []) if b.strip()]
@@ -537,11 +541,10 @@ def strona_produktu(p):
     info += [(a or 'Kod', E(b)) for a, b in kr]
     if o['sku'] and not any(E(o['sku']) == b for a, b in info): info.append(('SKU', E(o['sku'])))
     info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
-    S['spec'].append('<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in info) + '</tbody></table>')
-    SEKC = [(kk, n, S[kk]) for kk, n in SEK if S[kk]]
-    zakl = '<div class="tabs" role="tablist" aria-label="Szczegóły oferty">' + ''.join(
-        f'<button type="button" role="tab" id="t-{kk}" aria-controls="s-{kk}" aria-selected="false" tabindex="-1">{n}</button>' for kk, n, _ in SEKC) + '</div>'
-    szcz = ''.join(f'<details class="sk" id="s-{kk}"><summary><span>{n}</span></summary><div class="opis" data-grupa>\n' + '\n'.join(b) + '\n</div></details>' for kk, n, b in SEKC)
+    ciag.append('<h3 class="info-h">Informacje dodatkowe</h3><table class="par info-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in info) + '</tbody></table>')
+    zakl = ''
+    szcz = ('<h2 class="op-h">Opis</h2><details class="sk" id="s-opis"><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
+            + '\n'.join(ciag) + '\n</div></details>')
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
