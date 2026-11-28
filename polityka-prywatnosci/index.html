@@ -865,6 +865,12 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .obok .ob-f .oi img{display:block;width:100%;height:auto;max-height:none!important;margin:0;transition:none}
 .obok .ob-f .mk:hover .oi img{transform:none}
 @media (max-width:900px){.obok{display:block}.obok .ob-f{margin-top:16px}}
+
+/* caly opis i dolne sekcje w jednej kolumnie maks. 1140 px (jak kontener aquaholm.pl), te same krawedzie */
+.opis-s>.wrap,.media-s>.wrap{width:min(var(--w),1140px)}
+@media (min-width:901px){details.sk>.opis{padding-left:0;padding-right:0}}
+.obok{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+@media (max-width:1199px){.obok{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 
 </head>
