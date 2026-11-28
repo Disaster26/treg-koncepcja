@@ -687,4 +687,11 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 @media (min-width:901px){details.sk>.opis{padding-left:0;padding-right:0}}
 .obok{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
 @media (max-width:1199px){.obok{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}}
+
+.opis .siatka.jeden{max-width:none;margin-left:0;margin-right:0}
+/* play na srodku kafla filmu */
+.media-s .fa .od,.siatka .fa .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:78px;height:78px}
+.media-s .fa .od::before,.siatka .fa .od::before{border-width:14px 0 14px 22px;margin-left:6px}
+.media-s .fa .od::after,.siatka .fa .od::after{width:30px;height:30px;left:-9px;top:-9px}
+@media (max-width:640px){.media-s .fa .od,.siatka .fa .od{width:64px;height:64px}}
 '''
