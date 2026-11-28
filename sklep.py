@@ -212,7 +212,7 @@ IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygo
           'Dostępne Raty 0%': '<polyline points="20 6 9 17 4 12"/>',
           'Zapłać za 30 dni PayPo': '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>',
           'Dostępne Płatności Blik': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'}
-ODZ_TXT = {'Dostępne Płatności Blik': 'Dostępne płatności BLIK'}
+ODZ_TXT = {}   # tresc kafelkow 1:1 jak na aquaholm.pl
 
 def mini_karta(x):
     z = x['zdjecia'][0]
@@ -242,6 +242,10 @@ function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
 function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=false})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
+var rd=d.getElementById('raty-d');if(rd){var rn=d.getElementById('raty-n'),c=+rd.dataset.cena,f=function(x){return x.toFixed(2).replace('.',',').replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')+' zł'};
+function lic(){var o=rn.options[rn.selectedIndex],n=+o.value,w=+o.dataset.w,s=Math.round(c*w*100)/100;d.getElementById('raty-r').textContent=f(Math.round(s/n*100)/100);d.getElementById('raty-s').textContent=f(s);d.getElementById('raty-0').textContent=w===1?'Raty 0%, RRSO 0%':'Raty oprocentowane, koszt kredytu '+f(Math.round((s-c)*100)/100)}
+rn.addEventListener('change',lic);lic();d.querySelectorAll('[data-raty]').forEach(function(b){b.addEventListener('click',function(){if(rd.showModal)rd.showModal();else rd.setAttribute('open','')})});
+rd.querySelector('[data-zamknij]').addEventListener('click',function(){rd.close?rd.close():rd.removeAttribute('open')});rd.addEventListener('click',function(e){if(e.target===rd&&rd.close)rd.close()})}
 d.querySelectorAll('[data-wiecej]').forEach(function(b){var g=b.previousElementSibling,n=b.querySelector('span').outerHTML;b.addEventListener('click',function(){var z=g.classList.toggle('zw');b.setAttribute('aria-expanded',!z);b.innerHTML=z?b.dataset.wiecej+' '+n:'Zwiń';if(z){var r=g.getBoundingClientRect().top;if(r<0)scrollBy({top:r-140,behavior:'instant'})}})});
 /* podobne produkty: karuzela przesuwa sie sama od prawej do lewej, stop po najechaniu / dotyku */
 var t=d.getElementById('ptor');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var st=false,wid=true;
@@ -328,6 +332,19 @@ def sekcje(bloki):
 
 FILM_NAGL = re.compile(r'film|prezentacja|jak połączyć', re.I)
 EAN_WANIEN = {x for p in P if p['typ'] == 'wanna' for x in [oferty.O[p['id']].get('ean')] + [b.strip().lstrip("'’") for a, b in oferty.O[p['id']].get('krotki', [])] if x}
+
+RATY = [(5, 1.0), (10, 1.0), (20, 1.0), (30, 1.36), (40, 1.36), (50, 1.45)]   # wspolczynnik laczna kwota / cena, symulator Raty Przelewy24 na aquaholm.pl 28.11.2026
+def zl2(x): return f'{x:,.2f}'.replace(',', ' ').replace('.', ',') + ' zł'
+def raty_html(cena):
+    od = round(cena * RATY[-1][1] / RATY[-1][0] + 1e-9, 2)
+    opc = ''.join(f'<option value="{n}" data-w="{w}"{" selected" if n == 20 else ""}>{n} rat{" - 0%" if w == 1 else ""}</option>' for n, w in RATY)
+    return (f'<button type="button" class="raty" data-raty aria-haspopup="dialog"><span class="rt"><small>Kup od</small> <b>{zl2(od)}</b> <small>/mies.</small></span><span class="rl">raty</span></button>'
+            f'<dialog class="raty-d" id="raty-d" aria-labelledby="raty-h" data-cena="{cena}"><div class="rd-in"><button type="button" class="rd-x" data-zamknij aria-label="Zamknij">&times;</button>'
+            f'<h2 id="raty-h">Kalkulator rat</h2><p class="rd-c">Cena: <b>{zl2(cena)}</b></p>'
+            f'<label class="rd-l">Liczba rat<select id="raty-n">{opc}</select></label>'
+            f'<p class="rd-w"><span>Rata miesięczna</span><b id="raty-r"></b></p><p class="rd-s"><span>Łączna kwota do zapłaty</span><b id="raty-s"></b></p><p class="rd-0" id="raty-0">Raty 0%, RRSO 0%</p>'
+            f'<button type="button" class="dok rd-b" disabled aria-disabled="true">Złóż wniosek</button>'
+            f'<p class="rd-u">Kalkulator orientacyjny, wniosek w Raty Przelewy24 (Santander Consumer Bank, Alior Bank, Inbank) po uruchomieniu sklepu. Ostateczne warunki przedstawi bank przed zawarciem umowy.</p></div></dialog>')
 
 def wyjmij_filmy(bloki):
     """filmy YouTube z opisu klienta -> osobna lista (galeria + sekcja "Zobacz na filmie");
@@ -466,6 +483,7 @@ def strona_produktu(p):
     bz = ' bz' if k == 'apv' else ''
     podt = f'<span class="podt">{E(p["podtytul"])}</span>' if p['podtytul'] else ''
     pas_ikon = f'<div class="ikony-w{bz}"><div class="wrap">{oferty.pasek_ikon()}</div></div>' if ikony else ''
+    raty = raty_html(p['cena'])
     pas_kup = (f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}" tabindex="-1">Dodaj do koszyka</button>'
                if kupuj else f'<a class="dok" href="{WA}" target="_blank" rel="noopener" tabindex="-1">Zapytaj o termin</a>')
     tresc = f'''<section class="kp{bz}" aria-labelledby="h1">
@@ -482,6 +500,7 @@ def strona_produktu(p):
         {kafle}
         {war}
         {kup}
+        {raty}
         {odz}
       </div>
     </div>
