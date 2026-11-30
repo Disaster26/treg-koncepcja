@@ -856,8 +856,8 @@ body{font-size:15px}
 .zakl2 a{font-size:14px;padding:7px 0 6px;border-bottom-width:2px}
 @media (max-width:900px){
 .zakl2{position:static;box-shadow:none}
-.zakl2 .wrap{gap:8px;padding:12px 0}
-.zakl2 a{font-size:13.5px;line-height:1.2;padding:8px 12px;border:1px solid var(--line);border-radius:999px;white-space:normal;background:#fff}
+.zakl2 .wrap{gap:5px;padding:10px 0}
+.zakl2 a{font-size:12.5px;line-height:1.2;padding:5px 9px;border:1px solid var(--line);border-radius:999px;white-space:normal;background:#fff}
 .zakl2 a:hover,.zakl2 a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:18px!important}
 }
