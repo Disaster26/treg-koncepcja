@@ -1007,8 +1007,17 @@ body{font-size:15px}
 .zakl2 a:hover,.zakl2 a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .zakl2 .wrap::-webkit-scrollbar{display:none}
 /* html ma scroll-padding-top = naglowek + 56 px (pasek przejsc), tu tylko maly odstep */
-.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:14px!important}
-@media (max-width:900px){.zakl2 .wrap{gap:20px}.zakl2 a{font-size:.9rem;padding:12px 0 10px}.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:66px!important}}
+.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:calc(var(--zh,56px) - 42px)!important}
+/* klient 30.11 14:32: wszystkie odnosniki widoczne naraz (zawijane), bez przewijania paska */
+.zakl2 .wrap{flex-wrap:wrap;overflow:visible;gap:2px 24px;padding:6px 0}
+.zakl2 a{font-size:14px;padding:7px 0 6px;border-bottom-width:2px}
+@media (max-width:900px){
+.zakl2{position:static;box-shadow:none}
+.zakl2 .wrap{gap:8px;padding:12px 0}
+.zakl2 a{font-size:13.5px;line-height:1.2;padding:8px 12px;border:1px solid var(--line);border-radius:999px;white-space:normal;background:#fff}
+.zakl2 a:hover,.zakl2 a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:18px!important}
+}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TREG Łukasz Pawluczuk", "telephone": "+48503538038", "email": "sklep@treg.pl", "url": "https://wylinka-podglad.pl/treg-koncepcja/", "address": {"@type": "PostalAddress", "streetAddress": "ul. 30 Lipca 2", "postalCode": "17-100", "addressLocality": "Bielsk Podlaski", "addressCountry": "PL"}}</script>
 </head>

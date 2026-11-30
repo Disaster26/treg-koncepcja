@@ -1007,8 +1007,17 @@ body{font-size:15px}
 .zakl2 a:hover,.zakl2 a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .zakl2 .wrap::-webkit-scrollbar{display:none}
 /* html ma scroll-padding-top = naglowek + 56 px (pasek przejsc), tu tylko maly odstep */
-.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:14px!important}
-@media (max-width:900px){.zakl2 .wrap{gap:20px}.zakl2 a{font-size:.9rem;padding:12px 0 10px}.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:66px!important}}
+.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:calc(var(--zh,56px) - 42px)!important}
+/* klient 30.11 14:32: wszystkie odnosniki widoczne naraz (zawijane), bez przewijania paska */
+.zakl2 .wrap{flex-wrap:wrap;overflow:visible;gap:2px 24px;padding:6px 0}
+.zakl2 a{font-size:14px;padding:7px 0 6px;border-bottom-width:2px}
+@media (max-width:900px){
+.zakl2{position:static;box-shadow:none}
+.zakl2 .wrap{gap:8px;padding:12px 0}
+.zakl2 a{font-size:13.5px;line-height:1.2;padding:8px 12px;border:1px solid var(--line);border-radius:999px;white-space:normal;background:#fff}
+.zakl2 a:hover,.zakl2 a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:18px!important}
+}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Wanny z hydromasażem", "item": "https://wylinka-podglad.pl/treg-koncepcja/wanny-z-hydromasazem/"}, {"@type": "ListItem", "position": 3, "name": "Podwójna czarna wanna z hydromasażem Aquaholm Premium Line A9002C 180 x 120 x 68 cm", "item": "https://wylinka-podglad.pl/treg-koncepcja/podwojna-czarna-wanna-z-hydromasazem-a9002c-180x120/"}]}, {"@type": "Product", "name": "Podwójna czarna wanna z hydromasażem Aquaholm Premium Line A9002C 180 x 120 x 68 cm, dysze obrotowe, Bluetooth, podgrzewacz wody, wodospad, USB, pilot", "sku": "A9002C180x120", "brand": {"@type": "Brand", "name": "Aquaholm"}, "image": ["https://wylinka-podglad.pl/treg-koncepcja/img/o/687d7710e6e5.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/48e298667d60.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/e51c9e67c930.webp"], "offers": {"@type": "Offer", "url": "https://wylinka-podglad.pl/treg-koncepcja/podwojna-czarna-wanna-z-hydromasazem-a9002c-180x120/", "priceCurrency": "PLN", "price": "7490.00", "availability": "https://schema.org/OutOfStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TREG Łukasz Pawluczuk"}}}]}</script>
 </head>
@@ -1132,7 +1141,7 @@ var tx=0;[bd,gf].forEach(function(el){if(!el)return;el.addEventListener('touchst
 var il=d.getElementById('il');if(il)d.querySelectorAll('[data-il]').forEach(function(b){b.addEventListener('click',function(){il.value=Math.max(1,(+il.value||1)+(+b.dataset.il))})});
 var p=d.getElementById('pasek'),z=d.querySelector('.zak .kup');
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on)}).observe(z);
-var za=[].slice.call(d.querySelectorAll('.zakl2 a'));za.forEach(function(a){new MutationObserver(function(){if(a.classList.contains('on')){var w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.offsetLeft-24,behavior:'smooth'})}}).observe(a,{attributes:true,attributeFilter:['class']})});if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
+var zn=d.querySelector('.zakl2');function zh(){if(zn)d.documentElement.style.setProperty('--zh',zn.offsetHeight+'px')}zh();addEventListener('resize',zh);var za=[].slice.call(d.querySelectorAll('.zakl2 a'));za.forEach(function(a){new MutationObserver(function(){}).observe(a,{attributes:true,attributeFilter:['class']})});if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
 /* szczegoly oferty: na telefonie rozwijane sekcje (domyslnie zwiniete), od 901 px zakladki */
 var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.querySelectorAll('.tabs [role=tab]')),mq=matchMedia('(min-width:901px)'),os=d.getElementById('opis');
 if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
