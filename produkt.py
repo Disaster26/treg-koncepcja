@@ -196,7 +196,7 @@ strona = f'''<!doctype html>
           <li>Elektroniczna regulacja nachylenia</li>
           <li>Aplikacje Kinomap, Zwift i FitShow</li>
         </ul>
-        <label class="opc"><input type="checkbox" id="pas"><span><b>Dodaj pas piersiowy do pomiaru tętna: 125 zł</b> <s>139 zł</s><small>Tętno wyświetla się na ekranie bieżni.</small></span></label>
+        <label class="opc"><input type="checkbox" id="pas"><span><b>Dodaj pas piersiowy do pomiaru tętna: 125 zł</b> <s>199 zł</s><small>Tętno wyświetla się na ekranie bieżni.</small></span></label>
         <div class="kup">
           <div class="ilosc"><button type="button" data-il="-1" aria-label="Mniej">-</button><input id="il" type="number" min="1" value="1" aria-label="Ilość"><button type="button" data-il="1" aria-label="Więcej">+</button></div>
           <button type="button" class="dok" data-kosz data-id="20185" data-nazwa="{E(NAZWA)}" data-cena="4990" data-url="./" data-img="../img/pf-g1-480.webp">Dodaj do koszyka</button>

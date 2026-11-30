@@ -213,6 +213,7 @@ for p in P:                                   # nazwy, ceny i dostepnosc wg aktu
     p['nazwa'], p['podtytul'] = oferty.nazwa_oferty(o)
     c = [int(round(x)) for x in o['ceny']]
     p['cena'], p['stara'] = (c[1], c[0]) if len(c) > 1 else (c[0], None)
+    if p['id'] == 20530: p['stara'] = 199   # klient WA 30.11 18:17: cena regularna pasa piersiowego 199 zl (promocyjna 125 zl)
     p['dost'] = 'brak' if 'Brak w magazynie' in o['stock'] else ('zam' if 'Czas realizacji' in o['nazwa'] else 'jest')
     p['czas'] = 'Czas realizacji: 3 dni'   # wanny i APV8000 3 dni wg klienta (WA 28.11 18:53 i 19:05)
     if p.get('model') in MALE: p['dost'], p['czas'] = 'zam', 'Na zamówienie'   # klient 28.11 19:13
@@ -304,6 +305,7 @@ def karta_oferty(nag, obok_b, x):
                     cena = (cena[0], cena[1], m.group(1) if m else cena[2])
                 else: uwagi.append(tp)
     figs = _figury(obok_b)[:1]          # klient 30.11 12:08: wystarczy gorne zdjecie pasa
+    if cena and x.get('stara'): cena = (cena[0], zl(x['stara']), cena[2])
     h3 = nag.replace('<h3 class="red"', '<h3 class="red kk-h"', 1)
     op = ''.join(f'<p>{E(o[:1].upper() + o[1:])}</p>' for o in opis)
     kup = (f'<button type="button" class="dok kk-b" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" '
