@@ -42,10 +42,9 @@ STYL_S = STYL_P.replace('</style>', '''
 .nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
 .przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
+.zamf.dost-b{margin-top:18px;padding:14px 18px 16px}.zamf.dost-b fieldset{margin:0}.zamf.dost-b legend{margin-bottom:2px}
 .zamf .op[hidden],.zamf [data-adres][hidden]{display:none}
 .zamf .odb{background:#fff;border-left:4px solid var(--ink);padding:12px 14px;margin-top:8px;font-weight:400}
-.kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
-@media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
 .gl .duze{aspect-ratio:auto;min-height:clamp(260px,34vw,620px);display:flex;align-items:center;justify-content:center}
 .gl .duze img{width:auto;max-width:100%;height:auto;max-height:min(70vh,760px);object-fit:contain}
@@ -68,7 +67,7 @@ STYL_S = STYL_P.replace('</style>', '''
 .tekst .okr{margin-bottom:18px}
 .kosz-s{padding:clamp(28px,4vw,60px) 0 clamp(50px,6vw,90px)}
 .kosz-s h1{font-size:clamp(32px,3vw,54px);font-stretch:92%}
-.kg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:26px}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:26px}
 #lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .poz{display:grid;grid-template-columns:160px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .poz img{width:160px;height:128px;object-fit:contain;background:#fff}
@@ -78,8 +77,9 @@ STYL_S = STYL_P.replace('</style>', '''
 .poz .ilosc input{width:44px;border:0;text-align:center;font:700 1rem Archivo,Arial,sans-serif;-moz-appearance:textfield}
 .poz .wr{white-space:nowrap;font-size:1.1rem}
 .poz .us{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;font:600 .95rem Archivo,Arial,sans-serif;min-height:44px}
-.razem{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:1.2rem}.razem b{font-size:1.7rem}
+.razem{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:1rem}.razem b{font-size:1.15rem}.razem.dz{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}.razem.dz b{font-size:1.4rem}
 .uw{color:var(--mut);margin-top:8px}
+.kg .sk2 .f{aspect-ratio:1}.kg .sk2 h3{font-size:1rem}.kg .sk2 .dok{min-height:42px;font-size:.95rem}}
 .pusty{padding:28px;background:var(--g);margin-top:10px}
 .pusty .akc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .zamf{background:var(--g);padding:clamp(20px,2.4vw,34px)}
@@ -115,6 +115,47 @@ STYL_S = STYL_P.replace('</style>', '''
 @media (max-width:700px){.lst{columns:1}.filtry label{margin-left:0;width:100%}.filtry select{flex:1}
 .poz{grid-template-columns:84px minmax(0,1fr) auto;grid-template-areas:"f o o" "f i w" ". u u";gap:8px 12px}.poz .fz{grid-area:f}.poz img{width:84px;height:68px}.poz .op{grid-area:o}.poz .ilosc{grid-area:i;justify-self:start}.poz .wr{grid-area:w;justify-self:end}.poz .us{grid-area:u;justify-self:start;min-height:36px}
 .zamf .r2{grid-template-columns:1fr}}
+/* koszyk w stylu karty oferty (klient 30.11 20:45-20:51): 50/50, kompaktowo, ramki jak "Dokup do biezni" */
+.kosz-s h1{font-size:clamp(24px,2vw,30px);font-stretch:normal}
+.kosz-s .kroki{margin-top:14px;gap:4px}.kosz-s .kroki li{min-height:40px;padding:6px 12px;font-size:.9rem;gap:8px}.kosz-s .kroki li::before{width:24px;height:24px;border-width:2px;font-size:.85rem}
+.kg{gap:clamp(20px,2.4vw,40px);margin-top:20px}
+.kg #lista{border:1px solid var(--line);padding:0 16px;background:#fff}
+.kg .poz{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"f o o" "f i w" "f u w";gap:6px 14px;padding:12px 0}.kg .poz:last-child{border-bottom:0}
+.kg .poz .fz{grid-area:f}.kg .poz img{width:76px;height:76px}.kg .poz .op{grid-area:o}.kg .poz .nz{font-size:.92rem;line-height:1.3}.kg .poz .cj{font-size:.85rem;margin-top:2px}
+.kg .poz .ilosc{grid-area:i;justify-self:start;border-width:1px}.kg .poz .ilosc button{width:34px;font-size:1rem}.kg .poz .ilosc input{width:38px;min-height:34px;font-size:.92rem}
+.kg .poz .wr{grid-area:w;justify-self:end;align-self:start;font-size:1rem}.kg .poz .us{grid-area:u;justify-self:start;min-height:28px;padding:0;font-size:.85rem}
+.poz s,.rz-c s{color:var(--mut);font-weight:400;font-size:.85em;margin-left:6px}.poz .wr s{display:block;margin:2px 0 0;text-align:right}.rz-c{display:flex;align-items:baseline;gap:4px}
+.zamf.dost-b{margin-top:14px;padding:12px 16px 14px}
+.kg .razem{margin-top:6px;font-size:.95rem}.kg .razem b{font-size:1.05rem}.kg .razem:first-of-type{margin-top:14px}.kg .razem.dz{margin-top:10px;padding-top:10px;font-size:1rem}.kg .razem.dz b{font-size:1.3rem}
+.kg .dokup{margin-top:14px;padding:12px 16px;border:1px solid var(--line);background:#fff}.kg .dokup .war-t{display:block;font-size:.95rem;font-weight:700;margin:0 0 2px}
+.kg .dokup ul{list-style:none;margin:0;padding:0}.kg .dokup li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.kg .dokup li:first-child{border-top:0}.kg .dokup li[hidden]{display:none}
+.kg .dokup img{width:64px;height:64px;object-fit:contain;background:#fff}.kg .dokup a{display:block;color:var(--ink);font-size:.86rem;line-height:1.3;text-decoration:none}.kg .dokup a:hover{text-decoration:underline}.kg .dokup b{display:block;font-size:.9rem;margin-top:2px}.kg .dokup b s{color:var(--mut);font-weight:400;margin-left:6px;font-size:.85em}
+.kg .dokup .dk{min-height:38px;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 .88rem Archivo,Arial,sans-serif;cursor:pointer}.kg .dokup .dk:hover{background:var(--ink);color:#fff}
+.kg .uw{font-size:.85rem;margin-top:10px}
+.kg .zamf{padding:clamp(16px,1.6vw,24px)}.kg .zamf h2{font-size:1.1rem}.kg .zamf label{font-size:.88rem;margin-top:8px}
+.kg .zamf input[type=text],.kg .zamf input[type=email],.kg .zamf input[type=tel]{min-height:42px;margin-top:4px;border-width:1px;font-size:.95rem}
+.kg .zamf fieldset{margin-top:14px}.kg .zamf legend{font-size:.95rem;margin-bottom:4px}
+.kg .zamf .op{padding:9px 12px;margin-top:6px;border:1px solid var(--line);font-size:.92rem;gap:10px}.kg .zamf .op input{width:18px;height:18px}.kg .zamf .op small{font-size:.82rem;line-height:1.35}
+.kg .zamf .odb{padding:10px 12px;font-size:.88rem;margin-top:6px}
+.kg .zamf .zg{font-size:.85rem;margin-top:12px}.kg .zamf .btn{margin-top:14px;min-height:50px}.kg .zamf .komunikat{font-size:.82rem;margin-top:12px}
+/* delikatniej (klient 30.11 20:52-20:53): mniej bialego nad tytulem, lzejsza typografia, cienkie jasne ramki, lekkie kroki */
+.kosz-s{padding-top:14px}.kosz-s .okr{margin:0;font-size:.85rem}.kosz-s h1{margin-top:6px;font-size:clamp(22px,1.7vw,26px);font-weight:700}
+.kosz-s .kroki{margin-top:10px;gap:0;border-bottom:1px solid var(--line)}.kosz-s .kroki li{min-height:36px;padding:4px 10px 6px 0;background:none;color:#7a848d;font-weight:500;font-size:.86rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+.kosz-s .kroki li::before{width:20px;height:20px;border-width:1px;font-weight:600;font-size:.75rem;border-radius:50%}
+.kosz-s .kroki li[aria-current]{background:none;color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}.kosz-s .kroki li[aria-current]::before{background:var(--ink);border-color:var(--ink);color:#fff}
+.kosz-s .kroki li.ok{color:var(--ink)}
+.kg{margin-top:16px}
+.kg .poz .nz{font-weight:600;display:block}.kg .poz .wr{font-weight:600}.kg .poz .ilosc{border:1px solid var(--line)}.kg .poz .ilosc button{color:var(--ink)}
+.kg .razem b{font-weight:600}.kg .razem.dz{font-weight:600}.kg .razem.dz b{font-size:1.15rem;font-weight:700}
+.kg .zamf,.kg .zamf.dost-b{background:#f6f8fa;border:1px solid #e6eaee}.kg .zamf.dost-b{padding:10px 16px 14px}.kg .zamf.dost-b fieldset{margin:0}
+.kg .zamf h2{font-size:1rem;font-weight:600}.kg .zamf legend{font-weight:600;font-size:.9rem}.kg .zamf label{font-weight:500}
+.kg .zamf input[type=text],.kg .zamf input[type=email],.kg .zamf input[type=tel]{min-height:40px;border:1px solid var(--line)}
+.kg .zamf .op{font-weight:500;border-color:#e3e8ec}.kg .zamf .op-z>span{font-weight:600}.kg .zamf .op input{accent-color:var(--ink)}
+.kg .zamf .btn{min-height:46px;font-size:.95rem;font-weight:600}.kg .zamf .odb{border-left-width:2px}
+.kg .dokup{border-color:#e3e8ec}.kg .dokup .war-t{font-weight:600}.kg .dokup b{font-weight:600}.kg .dokup .dk{min-height:34px;border-width:1px;font-weight:600;font-size:.84rem}
+.kg #lista{border-color:#e3e8ec}.kg .poz{border-color:#edf0f3}
+@media (max-width:700px){.kosz-s .kroki{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kosz-s .kroki li{font-size:.68rem;gap:4px;padding-right:0;min-width:0;overflow-wrap:anywhere;min-height:34px;line-height:1.15}.kosz-s .kroki li::before{width:18px;height:18px;font-size:.68rem}}
+@media (max-width:480px){.kg .dokup li{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.kg .dokup img{width:56px;height:56px}}
 </style>''')
 
 def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
@@ -146,7 +187,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011d" defer></script>
+<script src="../koszyk.js?v=3011i" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -947,12 +988,9 @@ def kroki(n):
 def karta_sug(x):
     z = x['zdjecia'][0]
     st = f'<s>{zl(x["stara"])}</s>' if x['stara'] else ''
-    promo = '<span class="pr">Promocja!</span>' if x['stara'] else ''
-    pod = f'<span class="po">{E(x["podtytul"])}</span>' if x.get('podtytul') else ''
-    return (f'<article class="sk2" data-sug="{x["id"]}"><a class="f" href="../{x["slug"]}/" tabindex="-1" aria-hidden="true">{promo}<img src="../img/p/{z["m"][0]}" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt=""></a>'
-            f'<div class="in"><h3><a href="../{x["slug"]}/">{E(x["nazwa"])}</a>{pod}</h3><p class="c"><b>{zl(x["cena"])}</b>{st}</p>'
-            f'<button type="button" class="dok" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{z["m"][0]}">Dodaj do koszyka</button></div></article>')
-SUG = f'''<section class="sug" id="sug" aria-labelledby="h-sug" hidden><h2 id="h-sug">Dokup do bieżni</h2><div class="sug-l">{karta_sug(PID[20522])}{karta_sug(PID[20530])}</div></section>'''
+    return (f'<li data-sug="{x["id"]}"><img src="../img/p/{z["m"][0]}" width="76" height="76" loading="lazy" decoding="async" alt=""><span><a href="../{x["slug"]}/">{E(x["nazwa"])}</a><b>{zl(x["cena"])}{st}</b></span>'
+            f'<button type="button" class="dk" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{z["m"][0]}">Dodaj</button></li>')
+SUG = f'''<section class="dokup sug" id="sug" aria-labelledby="h-sug" hidden><h2 id="h-sug" class="war-t">Dokup do bieżni</h2><ul>{karta_sug(PID[20530])}{karta_sug(PID[20522])}</ul></section>'''
 
 kosz = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
@@ -963,10 +1001,15 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
     <div class="kg" data-pelny hidden>
       <div>
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
-        <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
+        <div class="zamf dost-b"><fieldset form="zamowienie"><legend>Dostawa</legend>
+          <label class="op"><input type="radio" name="dost" form="zamowienie" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
+          <label class="op"><input type="radio" name="dost" form="zamowienie" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
+          <p class="odb" id="odb-info" hidden>Odbiór w sklepie: <b>{PRZELEW["adres"]}</b>, poniedziałek-piątek 9:00-18:00. Zadzwonimy, gdy zamówienie będzie gotowe do odbioru.</p>
+        </fieldset></div>
+        <p class="razem"><span>Razem za produkty</span><span class="rz-c"><s id="suma-st" hidden></s><b id="suma">0 zł</b></span></p>
         <p class="razem"><span id="dost-n">Dostawa: kurier (przesyłka paletowa)</span><b>0 zł</b></p>
-        <p class="razem" id="prow-w" hidden><span id="prow-n">Opłata za płatność (1,55%)</span><b id="prow">0 zł</b></p>
-        <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
+        <p class="razem" id="prow-w" hidden><span id="prow-n">Opłata za płatność</span><b id="prow">0 zł</b></p>
+        <p class="razem dz"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         {SUG}
         <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
@@ -974,19 +1017,14 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <h2>Dane do zamówienia</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
-        <fieldset><legend>Dostawa</legend>
-          <label class="op"><input type="radio" name="dost" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
-          <label class="op"><input type="radio" name="dost" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
-          <p class="odb" id="odb-info" hidden>Odbiór w sklepie: <b>{PRZELEW["adres"]}</b>, poniedziałek-piątek 9:00-18:00. Zadzwonimy, gdy zamówienie będzie gotowe do odbioru.</p>
-        </fieldset>
         <div data-adres><label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
         <div class="r2"><label>Kod pocztowy<input type="text" name="k" autocomplete="postal-code" required></label><label>Miejscowość<input type="text" name="m" autocomplete="address-level2" required></label></div></div>
         <fieldset><legend>Płatność</legend>
-          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, nr konta <b class="nk">{PRZELEW["konto"]}</b>. W tytule numer zamówienia (pokażemy go po złożeniu zamówienia).</small></span></label>
-          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
-          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl"><span>Raty 0%</span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
+          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0,00 zł</small></span></label>
+          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0,00 zł</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240,00 zł</span></small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0,00 zł</small></span></label>
           <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie przy odbiorze<small>Gotówką lub kartą w sklepie, bez dodatkowych opłat.</small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
@@ -996,7 +1034,8 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
     </div>
   </div>
 </section>'''
-zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz))
+STARE_JS = '<script>window.TREG_STARE=' + json.dumps({str(x['id']): x['stara'] for x in P if x.get('stara')}) + '</script>'   # klient 30.11 20:43: przekreslona cena regularna w koszyku
+zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz, None, STARE_JS))
 
 # --- potwierdzenie zamowienia (podglad: dane z koszyka w sessionStorage, nic nie jest wysylane)
 potw = f'''<section class="kosz-s" aria-labelledby="h1">
@@ -1013,7 +1052,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
-          <dt id="p-prow-t" hidden>Opłata za płatność (1,55%)</dt><dd id="p-prow" hidden>-</dd>
+          <dt id="p-prow-t" hidden>Opłata za płatność</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
@@ -1040,7 +1079,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
     </div>
   </div>
 </section>'''
-zapisz('zamowienie-przyjete', podstrona('Zamówienie przyjęte | TREG', 'Potwierdzenie zamówienia w sklepie TREG.', 'zamowienie-przyjete/', potw))
+zapisz('zamowienie-przyjete', podstrona('Zamówienie przyjęte | TREG', 'Potwierdzenie zamówienia w sklepie TREG.', 'zamowienie-przyjete/', potw, None, STARE_JS))
 
 # --- strony tresci z treg.pl
 def czysty_html(h):
@@ -1071,8 +1110,8 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}, w tytule numer zamówienia.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Płatność w sklepie przy odbiorze osobistym (gotówką lub kartą), bez dodatkowych opłat.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0% i PayPo: zapłać za 30 dni (przy dostawie kurierem).</li></ul>
-<p>Przy odbiorze osobistym do wyboru: płatność online (przelew online / BLIK / karta, opłata 1,55%) lub płatność w sklepie.</p>
+<ul><li>Przelew tradycyjny: bez dodatkowych opłat. Dane do przelewu ({PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}) wysyłamy w wiadomości e-mail potwierdzającej zamówienie, w tytule numer zamówienia.</li><li>Płatność przy odbiorze (za pobraniem, przy dostawie kurierem).</li><li>Przelew online / BLIK / karta.</li><li>Raty.</li><li>PayPo: zapłać za 30 dni.</li><li>Płatność w sklepie przy odbiorze osobistym (gotówką lub kartą): bez dodatkowych opłat.</li></ul>
+<p>Przy płatności przy odbiorze, przelewie online / BLIK / karcie, ratach i PayPo doliczana jest opłata, której kwotę koszyk wylicza automatycznie i pokazuje przy każdej metodzie przed złożeniem zamówienia. Przy odbiorze osobistym do wyboru: przelew online / BLIK / karta lub płatność w sklepie.</p>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>
