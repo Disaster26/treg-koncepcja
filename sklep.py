@@ -687,7 +687,7 @@ def strona_produktu(p):
     dokup = ''
     if p['typ'] == 'bieznia' and kupuj:
         dokup = ('<div class="dokup" id="dokup"><span class="war-t">Dokup do bieżni</span><ul>' + ''.join(
-            f'<li><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="56" height="56" loading="lazy" decoding="async" alt=""><span><a href="../{x["slug"]}/">{E(x["nazwa"])}</a><b>{zl(x["cena"])}</b></span>'
+            f'<li><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="76" height="76" loading="lazy" decoding="async" alt=""><span><a href="../{x["slug"]}/">{E(x["nazwa"])}</a><b>{zl(x["cena"])}</b></span>'
             f'<button type="button" class="dk" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{x["zdjecia"][0]["m"][0]}">Dodaj</button></li>'
             for x in (PID[20530], PID[20522])) + '</ul></div>')
     url = BAZA + p['slug'] + '/'

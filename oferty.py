@@ -800,9 +800,9 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 /* dokup do biezni */
 .dokup{margin-top:14px;padding:10px 12px;border:1px solid var(--line);background:#fff}
 .dokup ul{list-style:none;margin:6px 0 0;padding:0}
-.dokup li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.dokup li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .dokup li:first-child{border-top:0}
-.dokup img{width:48px;height:48px;object-fit:contain}
+.dokup img{width:76px;height:76px;object-fit:contain;background:#fff}
 .dokup a{display:block;color:var(--ink);font-size:.88rem;line-height:1.3;text-decoration:none}.dokup a:hover{text-decoration:underline}
 .dokup b{display:block;font-size:.92rem;margin-top:2px}
 .dokup .dk{min-height:40px;padding:0 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 .92rem Archivo,Arial,sans-serif;cursor:pointer}
