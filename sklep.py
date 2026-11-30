@@ -196,7 +196,7 @@ def karta(p, nag='h3'):
 
 
 # --- karty produktow: uporzadkowane kopie ofert z aquaholm.pl (oferty.py), kolejnosc elementow jak u klienta
-import oferty
+import oferty, opinie
 SL = {p['id']: (p['slug'], ', '.join(x for x in oferty.nazwa_oferty(oferty.O[p['id']]) if x)) for p in P}
 MALE = {'APV6000', 'APV5000', 'APV900', 'APV600'}   # mniejsze bieznie: na zamowienie, domyslnie na koncu list
 for p in P:                                   # nazwy, ceny i dostepnosc wg aktualnych ofert klienta (28.11.2026)
@@ -667,6 +667,10 @@ def strona_produktu(p):
         return f'<h3{atr}>{txt}</h3>'
     szcz = szcz.replace('Oferujemy Państwu dodatkowe wyposażenie bieżni obejmujące', 'Oferujemy Państwu dodatkowe wyposażenie bieżni gratis obejmujące')   # klient 30.11 14:18
     szcz = re.sub(r'<h3((?: [^>]*)?)>(.*?)</h3>', h3id, szcz, flags=re.S)
+    # 30.11: opinie kupujacych z Ceneo (bieznie: apvsport.pl, wanny: aquaholm.pl, ta sama firma)
+    zest_op = 'wanna' if p['typ'] == 'wanna' else ('futura' if 'futura-prestige' in p['slug'] else 'bieznia')
+    sek_op = opinie.sekcja(zest_op)
+    SPIS.append(('opinie', 'Opinie kupujących'))
     nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
              + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
     FK = fakty(p, o)
@@ -740,6 +744,7 @@ def strona_produktu(p):
   </div>
 </section>
 {sek_dol}
+{sek_op}
 <div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">{E(p['nazwa'])}</span><b>{zl(p['cena'])}</b>{pas_kup}</div></div>'''
     zapisz(p['slug'], podstrona(tytul, opis_m, p['slug'] + '/', tresc, ld, SKR_P))
 
@@ -927,7 +932,7 @@ fir = popraw_linki(wytnij('<section class="sek firma" id="firma"', '</section>')
 fir = fir.replace('poster="film/', 'poster="../film/').replace('data-src="film/', 'data-src="../film/')
 fir = fir.replace('<h2 id="h-firma">TREG: jedna firma, dwa kierunki</h2>', '<h1 id="h-firma">TREG: jedna firma, dwa kierunki</h1>')
 fir = fir.replace('href="#wanny"', 'href="../wanny-z-hydromasazem/"').replace('href="#bieznie"', 'href="../bieznie-elektryczne/"')
-opi = popraw_linki(wytnij('<section class="sek szary opinie" id="opinie"', '</section>') + '</section>').replace('href="#kontakt"', 'href="../kontakt/"')
+opi = popraw_linki(wytnij('<section class="sek szary opn" id="opinie"', '</section>') + '</section>').replace('href="#kontakt"', 'href="../kontakt/"')
 zapisz('o-firmie', podstrona('O firmie TREG z Bielska Podlaskiego: Aquaholm i APVsport | TREG', 'TREG Łukasz Pawluczuk z Bielska Podlaskiego: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport. Produkcja, serwis i magazyn części.', 'o-firmie/',
                              f'<div class="wrap" style="padding-top:clamp(22px,3vw,40px)"><nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / O firmie</nav></div>' + fir + opi))
 

@@ -87,6 +87,11 @@ def film(i, t, duzy):
             f'{img}<span class="od" aria-hidden="true"></span></button>'
             f'<figcaption>{H.escape(t)}</figcaption></figure>')
 s = s.replace('{{FILMY}}', film(*FILMY[0], True) + '\n<div class="reszta">' + ''.join(film(*f, False) for f in FILMY[1:]) + '</div>')
+# opinie kupujacych z Ceneo (apvsport.pl + aquaholm.pl, ta sama firma), teksty slowo w slowo; bez liczby opinii
+import re, opinie
+s = s.replace('/* opinie */', opinie.CSS.strip() + '\n/* opinie */', 1)
+s = re.sub(r'<section class="sek szary opinie" id="opinie".*?</section>', lambda m: opinie.sekcja('glowna'), s, count=1, flags=re.S)
+assert 'class="sek szary opn" id="opinie"' in s
 assert '{{' not in s
 open('index.html', 'w', encoding='utf-8').write(s)
 print('ok', len(s))

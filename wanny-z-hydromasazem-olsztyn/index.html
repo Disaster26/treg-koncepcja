@@ -286,6 +286,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.firma .wrap{grid-template-columns:minmax(0,1fr)}.firma .fot{margin-left:14px}}
 @media (max-width:420px){.firma .dwie{grid-template-columns:minmax(0,1fr)}}
 
+/* opinie z Ceneo */
+.opn .sg{align-items:flex-end}
+.opn-oc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+.opn-oc .r{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:10px 16px 10px 14px;background:#fff;border-left:6px solid var(--apv)}
+.opn-oc .r.aq{border-left-color:var(--aq)}
+.opn-oc b{font-size:clamp(30px,2.4vw,44px);line-height:1;font-weight:800;font-stretch:92%}
+.opn-oc .gw{width:120px;height:24px}
+.opn-oc small{font-size:.95rem;color:var(--ink);font-weight:600}
+.opn .lead{max-width:62ch;color:var(--mut);margin-top:16px}
+.opn-a{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opn-a .btn{min-height:54px}
+.gw{display:block;fill:#a14a00;flex:none}
+.opn .tor{grid-auto-columns:min(86vw,clamp(300px,30vw,520px));align-items:start}
+.opk{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--apv);padding:22px 22px 20px;min-width:0;position:relative}
+.opk:has(.kw.aq){border-top-color:var(--aq)}
+.opk .gw{width:110px;height:22px}
+.opk-t{margin:14px 0 0;font-size:1rem;line-height:1.6;color:var(--ink)}
+.opk-t p{margin:0}.opk-t p+p{margin-top:10px}
+.opk.dl:not(.on) .opk-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+.opk-r{align-self:flex-start;margin-top:10px;padding:8px 0;min-height:44px;border:0;background:none;font:700 .98rem Archivo,"Archivo fb",Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.opk figcaption{display:flex;gap:12px;align-items:flex-start;margin-top:auto;padding-top:18px}
+.opk figcaption .kw{width:14px;height:14px;margin-top:6px}
+.opk figcaption b{display:block;font-size:1.02rem}
+.opk figcaption small{display:block;color:var(--mut);font-size:.9rem;line-height:1.4}
+@media (max-width:900px){.opn .sg{display:block}.opn-a{margin-top:20px}.opn-a .nav{display:none}.opn .tor{grid-auto-columns:min(84vw,420px)}.opk{padding:18px 18px 16px}}
 /* opinie */
 .opinie .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,100px);align-items:center}
 .opinie p{color:var(--mut);margin-top:14px;max-width:58ch}
