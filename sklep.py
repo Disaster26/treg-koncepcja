@@ -474,6 +474,42 @@ def wyjmij_filmy(bloki):
         out.append(b)
     return out, filmy
 
+
+def dol_wiecej(ciag, FILMY):
+    """klient 30.11 11:15 (ustalenia z soboty 28.11 21:17): filmy i "Galeria zdjęć" z opisu na dole oferty,
+    duze kafle, na start 2, reszta pod rozwijanym "Zobacz więcej filmów" / "Zobacz więcej zdjęć"; opis bez tych blokow"""
+    wy, figs, w_gal = [], [], False
+    for b in ciag:
+        if b.startswith('<h3'):
+            w_gal = 'galeria' in b.lower()
+            if w_gal: continue
+        if w_gal and b.startswith('<p class="of-r"'):
+            for btn in re.findall(r'<button type="button" class="oi of-i".*?</button>', b):
+                btn = re.sub(r' style="[^"]*"', '', btn, count=1).replace('class="oi of-i"', 'class="oi"')
+                m = re.search(r'<img [^>]*width="(\d+)" height="(\d+)"', btn)
+                if m: btn = btn.replace('<img ', f'<img style="max-width:min(100%,{m.group(1)}px);max-height:min(100%,{m.group(2)}px)" ', 1)
+                figs.append(f'<figure class="mk">{btn}</figure>')
+            continue
+        if b.startswith('<figure class="of-v"'): continue
+        wy.append(b)
+    out = []                                     # naglowki filmow, pod ktorymi nic nie zostalo
+    for i, b in enumerate(wy):
+        if b.startswith('<h3') and FILM_NAGL.search(re.sub(r'<[^>]+>', '', b)) and (i + 1 == len(wy) or wy[i + 1].startswith('<h3')): continue
+        out.append(b)
+    dol = ''
+    if FILMY:
+        pr = [f[1] for f in FILMY if (f[1] or '').startswith('Prezentacja')]
+        tyt = re.sub(r'\s*\(język [^)]*\)$', '', pr[0]) if pr else 'Filmy'
+        kom = [(f'<figure class="mk mf fm2"><button class="fa" type="button" data-yt="{f[0]}" aria-label="Odtwórz film: {E(f[1])}">'
+                f'<img src="../img/o/{f[2][0]}" width="{f[2][1]}" height="{f[2][2]}" style="position:absolute;inset:0;margin:auto;max-width:min(100%,{f[2][1]}px);max-height:min(100%,{f[2][2]}px);object-fit:contain" loading="lazy" decoding="async" alt="">'
+                f'<span class="od" aria-hidden="true"></span></button><figcaption>{E(f[1])}</figcaption></figure>') for f in FILMY]
+        dol += (f'<section class="media-s" id="filmy" aria-labelledby="h-filmy"><div class="wrap"><h2 id="h-filmy">{E(tyt)}</h2>'
+                + siatka_wiecej(kom, 'Zobacz więcej filmów') + '</div></section>')
+    if figs:
+        dol += ('<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2>'
+                + siatka_wiecej(figs, 'Zobacz więcej zdjęć') + '</div></section>')
+    return out, dol
+
 WAGI = {'APV8000': ('114', '130'), 'APV6000': ('106', '122'), 'APV5000': ('102', '118'), 'APV900': ('98', '114'), 'APV600': ('94', '110')}
 def waga_biezni(p, o):
     """waga bez opakowania / z opakowaniem wg klienta (WA 28.11 18:57 i 19:12)"""
@@ -548,8 +584,7 @@ def strona_produktu(p):
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
     # opis w kolejnosci z oferty klienta (klient 28.11 22:17: sekcje schowane w zakladkach wygladaly na usuniete)
     # opis 1:1 jak na aquaholm.pl (klient 28.11 22:36): kolejnosc, pasek promocji, zdjecia i filmy w miejscu i rozmiarze z oferty
-    ciag = list(bloki)
-    sek_dol = ''
+    ciag, sek_dol = dol_wiecej(list(bloki), FILMY)
     if ciag and ciag[0].startswith('<h3') and 'data-p' not in ciag[0]: ciag[0] = ciag[0].replace('<h3', '<h3 data-p', 1)
     gwar = False                                # klient 28.11 21:42: bez gwarancji najnizszej ceny
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
