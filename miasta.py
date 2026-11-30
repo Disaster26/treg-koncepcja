@@ -191,9 +191,9 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
 
 {STOPKA}
 {LB}
-<script src="../app.js?v=3012j" defer></script>
-<script src="../koszyk.js?v=3012j" defer></script>
-<script src="../wa.js?v=3012j" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3012k" defer></script>
+<script src="../koszyk.js?v=3012k" defer></script>
+<script src="../wa.js?v=3012k" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''

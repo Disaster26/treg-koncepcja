@@ -229,8 +229,7 @@ STYL_S = STYL_P.replace('</style>', '''
 @media (max-width:600px){.kroki2 li:not(:last-child)::after{margin:0 6px}.kroki2 a,.kroki2 .kw2{gap:5px;font-size:.72rem}.kroki2 .nr{width:20px;height:20px;font-size:.7rem}}
 @media (max-width:600px){.kroki2 li:not([aria-current]) .tx{display:none}.kroki2 li[aria-current]{flex:0 0 auto}.kroki2 li[aria-current]:not(:last-child)::after{width:24px;flex:0 0 24px}}
 #k-dost,#k-pl,#k-dane{scroll-margin-top:calc(var(--hh) + 16px)}
-.kg .zamf .plf:first-child{margin-top:0}.kg .zamf .plf:first-child::before{display:none}
-.kg .zamf .konto{position:relative;margin-top:30px}.kg .zamf .konto::before{content:"";position:absolute;left:0;right:0;top:-15px;height:1px;background:var(--line)}
+/* klient 30.11 23:07: Dane do zamowienia znow na gorze prawej kolumny */
 /* czerwony krzyzyk usuwania pozycji (klient 30.11 22:40) */
 .kg .poz{position:relative}.kg .poz .op{padding-right:44px}
 .kg .poz .us{grid-area:auto;position:absolute;top:6px;right:-6px;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--apv);background:transparent;text-decoration:none;transition:background-color .15s}
@@ -282,9 +281,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js?v=3012j" defer></script>
-<script src="../koszyk.js?v=3012j" defer></script>
-<script src="../wa.js?v=3012j" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3012k" defer></script>
+<script src="../koszyk.js?v=3012k" defer></script>
+<script src="../wa.js?v=3012k" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -1118,21 +1117,13 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> <span style="white-space:nowrap">(pon.-pt. 9:00-18:00)</span></p>
       </div>
       <form class="zamf" id="zamowienie" novalidate>
-        <fieldset class="plf" id="k-pl"><legend>Płatność</legend>
-          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" value="przelew" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="pobranie" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" value="online" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="raty" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240 zł</span></small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="paypo" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" value="sklep" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
-        </fieldset>
         <div class="konto" id="k-dane">
           <div class="dokr" role="radiogroup" aria-label="Sposób zakupu"><label><input type="radio" name="konto" value="gosc" checked>Zakupy bez rejestracji</label><label><input type="radio" name="konto" value="rej">Zarejestruj się i załóż konto</label></div>
           <div class="fv" id="rej" hidden><div class="r2"><label>Hasło<input type="password" name="h1" autocomplete="new-password"></label><label>Powtórz hasło<input type="password" name="h2" autocomplete="new-password"></label></div><small class="pod">Co najmniej 8 znaków. Loginem do konta będzie podany niżej e-mail.</small></div>
           <button type="button" class="lnk" id="log-t" aria-expanded="false">Masz już konto? Zaloguj się</button>
           <div class="fv" id="log" hidden><div class="r2"><label>E-mail<input type="email" name="le" autocomplete="username"></label><label>Hasło<input type="password" name="lh" autocomplete="current-password"></label></div><button type="button" class="dk" id="log-b">Zaloguj się</button><small class="pod" id="log-k" hidden>To podgląd sklepu: logowanie zadziała w docelowym sklepie.</small></div>
         </div>
-        <h2>Dane klienta</h2>
+        <h2>Dane do zamówienia</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
         <div data-adres><label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
@@ -1145,6 +1136,14 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
             <div id="fv-adr" hidden><label>Adres firmy: ulica i numer<input type="text" name="fu" autocomplete="off"></label>
             <div class="r2"><label>Kod pocztowy<input type="text" name="fk" autocomplete="off"></label><label>Miejscowość<input type="text" name="fm" autocomplete="off"></label></div></div>
           </div>
+        </fieldset>
+        <fieldset class="plf" id="k-pl"><legend>Płatność</legend>
+          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" value="przelew" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="pobranie" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" value="online" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="raty" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240 zł</span></small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="paypo" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" value="sklep" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
         </fieldset>
         <p class="dz-f">Do zapłaty <b id="dozap-f">0 zł</b></p>
         <button class="btn ciem" type="submit">Przejdź do podsumowania</button>
