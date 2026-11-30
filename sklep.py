@@ -160,6 +160,19 @@ STYL_S = STYL_P.replace('</style>', '''
 .kg .zamf .dz-f{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.kg .zamf .dz-f b{font-size:1.15rem}
 @media (min-width:1001px){.kg>div:first-child{position:sticky;top:calc(var(--hh) + 12px)}}
 @media (min-width:1001px){.kg .zamf .plf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px;align-items:stretch}.kg .zamf .plf .op-z{grid-column:1/-1}}
+/* konto, uwagi, kod rabatowy, pasek zaufania (klient 30.11 21:11) */
+.kg .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;font:500 .86rem Archivo,Arial,sans-serif;cursor:pointer}
+.kg .zamf .konto{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}.kg .zamf .konto .lnk{display:inline-block;margin-top:8px}
+.kg .zamf .pod{display:block;margin-top:6px;font-size:.8rem;color:var(--mut)}.kg .zamf .pod[hidden]{display:none}.kg .zamf .fv .dk,.kg .kodr .dk{min-height:38px;margin-top:8px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:600 .86rem Archivo,Arial,sans-serif;cursor:pointer}
+.kg .zamf #rej[hidden],.kg .zamf #log[hidden]{display:none}
+.kg .zamf input[type=password]{display:block;width:100%;min-height:40px;margin-top:4px;padding:0 12px;border:1px solid var(--line);background:#fff;font:.95rem Archivo,Arial,sans-serif}
+.kg .zamf.dost-b .uwg{display:block;margin-top:10px;font-size:.86rem;font-weight:500}.kg .uwg small{color:var(--mut);font-weight:400}
+.kg .uwg textarea{display:block;width:100%;margin-top:4px;padding:8px 12px;border:1px solid var(--line);background:#fff;font:.92rem/1.4 Archivo,Arial,sans-serif;resize:vertical}
+.kg .kodr{margin-top:8px}.kg .kodr #kod-p{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.kg .kodr #kod-p[hidden]{display:none}.kg .kodr input{flex:1 1 160px;min-height:38px;margin-top:8px;padding:0 12px;border:1px solid var(--line);font:.92rem Archivo,Arial,sans-serif}
+.kg .kodr .err{flex-basis:100%;display:block;margin-top:4px;color:#b3261e;font-size:.8rem}.kg .kodr .err[hidden]{display:none}
+.kg .pyt-t{margin-top:8px;font-size:.86rem;color:var(--mut)}.kg .pyt-t a{color:var(--ink);font-weight:600;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kg .zamf .ufn{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:.8rem;color:var(--mut)}.kg .zamf .ufn li{position:relative;padding-left:16px}.kg .zamf .ufn li::before{content:"";position:absolute;left:2px;top:.32em;width:7px;height:4px;border:solid #2e7d32;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 /* paragon / faktura (klient 30.11 21:09) */
 .kg .zamf .dokr{display:flex;flex-wrap:wrap;gap:6px 22px}.kg .zamf .dokr label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;font-weight:500;cursor:pointer}.kg .zamf .dokr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .kg .zamf .fv{margin-top:6px;padding:4px 12px 12px;background:#fff;border:1px solid #e3e8ec}.kg .zamf .fv[hidden],.kg .zamf #fv-adr[hidden],.kg .zamf .fs[hidden]{display:none}
@@ -197,7 +210,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011m" defer></script>
+<script src="../koszyk.js?v=3011n" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -1016,15 +1029,25 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
           <p class="odb" id="odb-info" hidden>Odbiór w sklepie: <b>{PRZELEW["adres"]}</b>, poniedziałek-piątek 9:00-18:00. Zadzwonimy, gdy zamówienie będzie gotowe do odbioru.</p>
-        </fieldset></div>
+        </fieldset>
+        <label class="uwg">Uwagi do zamówienia <small>(opcjonalnie)</small><textarea name="uw" form="zamowienie" rows="2" maxlength="500" placeholder="np. piętro, winda, dogodne godziny dostawy"></textarea></label></div>
         <p class="razem"><span>Razem za produkty</span><span class="rz-c"><s id="suma-st" hidden></s><b id="suma">0 zł</b></span></p>
         <p class="razem"><span id="dost-n">Dostawa: kurier (przesyłka paletowa)</span><b>0 zł</b></p>
         <p class="razem" id="prow-w" hidden><span id="prow-n">Opłata za płatność</span><b id="prow">0 zł</b></p>
         <p class="razem dz"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
+        <div class="kodr"><button type="button" class="lnk" id="kod-t" aria-expanded="false">Masz kod rabatowy?</button>
+          <div id="kod-p" hidden><label for="kod-i" class="sr">Kod rabatowy</label><input type="text" id="kod-i" placeholder="Kod rabatowy" autocomplete="off"><button type="button" class="dk" id="kod-b">Zastosuj</button><small class="err" id="kod-k" hidden>Kod nieprawidłowy.</small></div></div>
+        <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> (pon.-pt. 9:00-18:00)</p>
         {SUG}
         <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
       <form class="zamf" id="zamowienie" novalidate>
+        <div class="konto">
+          <div class="dokr" role="radiogroup" aria-label="Sposób zakupu"><label><input type="radio" name="konto" value="gosc" checked>Zakupy bez rejestracji</label><label><input type="radio" name="konto" value="rej">Zarejestruj się i załóż konto</label></div>
+          <div class="fv" id="rej" hidden><div class="r2"><label>Hasło<input type="password" name="h1" autocomplete="new-password"></label><label>Powtórz hasło<input type="password" name="h2" autocomplete="new-password"></label></div><small class="pod">Co najmniej 8 znaków. Loginem do konta będzie podany niżej e-mail.</small></div>
+          <button type="button" class="lnk" id="log-t" aria-expanded="false">Masz już konto? Zaloguj się</button>
+          <div class="fv" id="log" hidden><div class="r2"><label>E-mail<input type="email" name="le" autocomplete="username"></label><label>Hasło<input type="password" name="lh" autocomplete="current-password"></label></div><button type="button" class="dk" id="log-b">Zaloguj się</button><small class="pod" id="log-k" hidden>To podgląd sklepu: logowanie zadziała w docelowym sklepie.</small></div>
+        </div>
         <h2>Dane do zamówienia</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
@@ -1050,6 +1073,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <p class="dz-f">Do zapłaty <b id="dozap-f">0 zł</b></p>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
+        <ul class="ufn"><li>Dostawa 0 zł</li><li>14 dni na zwrot</li><li>Gwarancja i serwis w całej Polsce</li><li>BLIK, karta, raty, PayPo</li></ul>
         <p class="komunikat">To podgląd sklepu: po kliknięciu zobaczysz stronę potwierdzenia, ale zamówienie nigdzie nie zostanie wysłane.</p>
       </form>
     </div>
@@ -1074,6 +1098,8 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
           <dt>Dokument</dt><dd id="p-dok">Paragon</dd>
+          <dt id="p-konto-t" hidden>Konto</dt><dd id="p-konto" hidden>Konto zostało założone</dd>
+          <dt id="p-uw-t" hidden>Uwagi</dt><dd id="p-uw" hidden>-</dd>
           <dt id="p-fv-t" hidden>Dane do faktury</dt><dd id="p-fv" hidden>-</dd>
           <dt id="p-prow-t" hidden>Opłata za płatność</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
