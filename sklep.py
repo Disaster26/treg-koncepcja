@@ -177,7 +177,7 @@ STYL_S = STYL_P.replace('</style>', '''
 .potw.potw2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);margin-top:16px}
 .potw2 .p-h{font-size:1rem;font-weight:600;margin:0}
 .potw2 #lista-p{list-style:none;margin:10px 0 0;padding:0 16px;border:1px solid #e3e8ec;background:#fff}
-.potw2 #lista-p .poz{padding:12px 0;border-bottom:1px solid #edf0f3;gap:6px 14px}.potw2 #lista-p .poz:last-child{border-bottom:0}.potw2 #lista-p .nz{font-weight:600;font-size:.92rem}.potw2 #lista-p .cj{font-size:.85rem}.potw2 #lista-p .wr{font-weight:600}
+.potw2 #lista-p .poz{padding:12px 0;border-bottom:1px solid #edf0f3;gap:6px 14px}.potw2 #lista-p .poz:last-child{border-bottom:0}.potw2 #lista-p .nz{display:block;font-weight:600;font-size:.92rem;line-height:1.3}.potw2 #lista-p .cj{font-size:.85rem}.potw2 #lista-p .wr{font-weight:600}
 .potw2 dl{margin:10px 0 0;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:0}.potw2 dt,.potw2 dd{padding:9px 0;border-bottom:1px solid #edf0f3;font-size:.92rem}.potw2 dt{font-weight:500}.potw2 dd{font-weight:600;overflow-wrap:anywhere}
 .potw2 .p-s dd{text-align:right}.potw2 .p-s .dz{border-bottom:0;padding-top:12px;font-size:1rem}.potw2 .p-s dd.dz{font-size:1.15rem;font-weight:700}
 .potw2 .p-r{background:#f6f8fa;border:1px solid #e6eaee;padding:clamp(16px,1.6vw,24px)}.potw2 .p-r dl{background:none}
@@ -225,8 +225,8 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011q" defer></script>
-<script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../koszyk.js?v=3011r" defer></script>
+<script src="../wa.js?v=3011r" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -1051,7 +1051,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <p class="razem dz"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         <div class="kodr"><button type="button" class="lnk" id="kod-t" aria-expanded="false">Masz kod rabatowy?</button>
           <div id="kod-p" hidden><label for="kod-i" class="sr">Kod rabatowy</label><input type="text" id="kod-i" placeholder="Kod rabatowy" autocomplete="off"><button type="button" class="dk" id="kod-b">Zastosuj</button><small class="err" id="kod-k" hidden>Kod nieprawidłowy.</small></div></div>
-        <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> (pon.-pt. 9:00-18:00)</p>
+        <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> <span style="white-space:nowrap">(pon.-pt. 9:00-18:00)</span></p>
         {SUG}
         <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>

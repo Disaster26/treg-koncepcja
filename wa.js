@@ -12,6 +12,8 @@
   '.wa-f{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e6ea}.wa-f textarea{flex:1;resize:none;height:52px;border:1px solid #cfd6dd;border-radius:10px;padding:10px 12px;font:16px/1.3 Archivo,Arial,sans-serif;color:#1e2124}'+
   '.wa-f button{border:0;border-radius:10px;background:#25d366;color:#fff;font:700 15px Archivo,Arial,sans-serif;padding:0 16px;cursor:pointer;min-width:96px}.wa-f button:hover{background:#1ebe5a}'+
   '.wa-i{font-size:13px;color:#5a6570;padding:0 14px 12px}'+
+  '@media (min-width:761px){.wa-b{width:54px;height:54px;right:16px;bottom:16px}.wa-b svg{width:30px;height:30px}.wa-b .wa-t{right:64px;font-size:14px;padding:8px 12px;transition:opacity .2s}.wa-b.wa-cicho .wa-t{opacity:0;pointer-events:none}}'+
+  '@media (min-width:761px) and (max-width:1199px){.wa-b .wa-t{display:none}}'+
   '@media (max-width:760px){.wa-b{right:14px;bottom:14px;width:58px;height:58px}.wa-b .wa-t{display:none}.wa-p{right:12px;bottom:84px}.mob.widac~.wa-b{bottom:84px}.mob.widac~.wa-p{bottom:152px}}'+
   '@media (prefers-reduced-motion:reduce){.wa-b{transition:none}}';
   var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
@@ -25,6 +27,11 @@
     '<form class="wa-f"><label class="wa-l" style="position:absolute;left:-9999px" for="wa-t">Wiadomość</label><textarea id="wa-t" placeholder="Napisz wiadomość"></textarea><button type="submit">Wyślij</button></form>'+
     '<p class="wa-i">Wiadomość wyślesz z własnego WhatsAppa na numer +48 66 048 93 35.</p>';
   d.body.appendChild(p);d.body.appendChild(b);
+  /* napis przy przycisku tylko u gory strony; przy stopce i po przewinieciu chowany, zeby nie zaslanial tresci (np. e-maila w stopce) */
+  var stp=d.querySelector('footer'),widacStopke=false;
+  function napis(){b.classList.toggle('wa-cicho',widacStopke||window.scrollY>400)}
+  if(stp&&'IntersectionObserver' in window)new IntersectionObserver(function(en){widacStopke=en[0].isIntersecting;napis()}).observe(stp);
+  window.addEventListener('scroll',napis,{passive:true});napis();
   if(d.getElementById('mob'))d.body.classList.add('wa-mob');
   var t=p.querySelector('textarea');
   function otw(o){p.classList.toggle('otw',o);b.setAttribute('aria-expanded',o);if(o)setTimeout(function(){t.focus()},50);else b.focus()}
