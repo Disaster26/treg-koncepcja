@@ -1093,6 +1093,9 @@ body{font-size:15px}
 /* ===== 30.11 tip-top: jedna skala odstepow (8/12/16/24/32/48), ciemny tekst, kolory marek, mniej ramek ===== */
 .zak .cena{margin-top:16px}.zak .dost{margin-top:8px}.zak .lf{margin-top:12px}
 .zak .fk,.zak .war,.zak .kup,.zak .dokup{margin-top:16px}.zak .raty{margin-top:12px}
+/* klient 30.11 21:02: kafelek "Zamow przez telefon" pod Dodaj do koszyka */
+.zak .ztel{order:6;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}.zak .ztel:hover{border-color:var(--ink);background:var(--g)}
+.zak .ztel svg{flex:none;color:var(--apv)}.zak .ztel span{display:flex;flex-direction:column;line-height:1.25}.zak .ztel small{font-size:.8rem;color:var(--mut)}.zak .ztel b{font-size:1rem;font-weight:600;letter-spacing:.01em}
 .fk li,.bz .fk li{border-left:0;background:var(--g);padding:10px 12px}
 .fk span{color:#3b4550;letter-spacing:.03em}
 .kp .podt,.zak .cena small,.war-l small,.pk .cz,.media-s .siatka .fm2 figcaption{color:#3b4550}
@@ -1209,8 +1212,8 @@ body{font-size:15px}
       <a class="mx" href="../o-firmie/">O firmie</a>
       <a href="../kontakt/">Kontakt</a>
     </nav>
-    <a class="tel" href="tel:+48660489335"><span>Zadzwoń, doradzimy</span>66 048 93 35</a>
-    <a class="mtel" href="tel:+48660489335" aria-label="Zadzwoń: 66 048 93 35"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+    <a class="tel" href="tel:+48660489335"><span>Zadzwoń, doradzimy</span>+48 66 048 93 35</a>
+    <a class="mtel" href="tel:+48660489335" aria-label="Zadzwoń: +48 66 048 93 35"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
     <a class="kosz" href="../koszyk/" aria-label="Koszyk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.3 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lk" data-licznik hidden>0</span></a>
     <button class="burger" id="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
@@ -1230,6 +1233,7 @@ body{font-size:15px}
         <ul class="fk" aria-label="Najważniejsze parametry"><li><span>Wymiary</span><b>180 x 120 x 68 cm</b></li><li><span>Pojemność</span><b>220 l</b></li><li><span>Dysze powietrzne</span><b>21 szt.</b></li><li><span>Dysze wodne</span><b>18 szt.</b></li><li><span>Pompa wodna</span><b>1500 W</b></li><li><span>Podgrzewacz wody</span><b>2000 W</b></li></ul>
         <div class="war"><span class="war-t">Kolor wanny</span><div class="war-l"><a href="../podwojna-wanna-z-hydromasazem-a9002-180x120/"><img src="../img/p/19550-1-600.webp" width="600" height="460" loading="lazy" decoding="async" alt=""><span><b>biała</b> A9002<small>7 490 zł · brak w magazynie</small></span></a><a href="../podwojna-czarna-wanna-z-hydromasazem-a9002c-180x120/" aria-current="page"><img src="../img/p/19552-1-600.webp" width="600" height="600" loading="lazy" decoding="async" alt=""><span><b>czarna</b> A9002C<small>7 490 zł · brak w magazynie</small></span></a></div></div>
         <div class="kup"><a class="dok pyt" href="https://wa.me/48660489335" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a></div>
+        <a class="ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Zamów przez telefon</small><b>+48 66 048 93 35</b></span></a>
         <button type="button" class="raty" data-raty aria-haspopup="dialog"><span class="rt"><small>Kup od</small> <b>217,21 zł</b> <small>/mies.</small></span><span class="rl">raty</span></button><dialog class="raty-d" id="raty-d" aria-labelledby="raty-h" data-cena="7490"><div class="rd-in"><button type="button" class="rd-x" data-zamknij aria-label="Zamknij">&times;</button><h2 id="raty-h">Kalkulator rat</h2><p class="rd-c">Cena: <b>7 490,00 zł</b></p><label class="rd-l">Liczba rat<select id="raty-n"><option value="5" data-w="1.0">5 rat - 0%</option><option value="10" data-w="1.0">10 rat - 0%</option><option value="20" data-w="1.0" selected>20 rat - 0%</option><option value="30" data-w="1.36">30 rat</option><option value="40" data-w="1.36">40 rat</option><option value="50" data-w="1.45">50 rat</option></select></label><p class="rd-w"><span>Rata miesięczna</span><b id="raty-r"></b></p><p class="rd-s"><span>Łączna kwota do zapłaty</span><b id="raty-s"></b></p><p class="rd-0" id="raty-0">Raty 0%, RRSO 0%</p><button type="button" class="dok rd-b" disabled aria-disabled="true">Złóż wniosek</button><p class="rd-u">Kalkulator orientacyjny, wniosek w Raty Przelewy24 (Santander Consumer Bank, Alior Bank, Inbank) po uruchomieniu sklepu. Ostateczne warunki przedstawi bank przed zawarciem umowy.</p></div></dialog>
         
       </div>
@@ -1302,7 +1306,7 @@ body{font-size:15px}
       <div><a class="logo" href="../" aria-label="TREG"><svg viewBox="0 0 196 60" role="img" aria-label="TREG"><rect x="4" y="5" width="28" height="28" fill="none" stroke="#027FD1" stroke-width="3.4"/><rect x="15" y="16" width="27" height="27" fill="#D7140F"/><text x="54" y="44" fill="#FFFFFF" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg></a><p style="margin-top:14px">Wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport. Bielsk Podlaski.</p></div>
       <div><h4>Kategorie</h4><ul><li><a href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a></li><li><a href="../bieznie-elektryczne/">Bieżnie elektryczne i akcesoria</a></li><li><a href="../#sauny">Sauny parowe (wkrótce)</a></li></ul></div>
       <div><h4>Zakupy</h4><ul><li><a href="../dostawa-i-platnosci/">Dostawa i płatności</a></li><li><a href="../regulamin/">Regulamin</a></li><li><a href="../polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="../koszyk/">Koszyk</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="tel:+48660489335">66 048 93 35</a></li><li><a href="mailto:sklep@treg.pl">sklep@treg.pl</a></li><li>ul. 30 Lipca 2, Bielsk Podlaski</li><li><a href="../kontakt/">Formularz kontaktowy</a></li><li><a href="../o-firmie/">O firmie</a></li></ul><h4 style="margin-top:22px">Obserwuj nas</h4><ul><li><a href="https://www.youtube.com/@TREGpl/videos" target="_blank" rel="noopener">YouTube: TREG</a></li><li><a href="https://www.facebook.com/AQUAHOLM/" target="_blank" rel="noopener">Facebook: Aquaholm</a></li><li><a href="https://www.facebook.com/apvsportpl/" target="_blank" rel="noopener">Facebook: APVsport</a></li><li><a href="https://x.com/AQUAHOLM" target="_blank" rel="noopener">X: Aquaholm</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="tel:+48660489335">+48 66 048 93 35</a></li><li><a href="mailto:sklep@treg.pl">sklep@treg.pl</a></li><li>ul. 30 Lipca 2, Bielsk Podlaski</li><li><a href="../kontakt/">Formularz kontaktowy</a></li><li><a href="../o-firmie/">O firmie</a></li></ul><h4 style="margin-top:22px">Obserwuj nas</h4><ul><li><a href="https://www.youtube.com/@TREGpl/videos" target="_blank" rel="noopener">YouTube: TREG</a></li><li><a href="https://www.facebook.com/AQUAHOLM/" target="_blank" rel="noopener">Facebook: Aquaholm</a></li><li><a href="https://www.facebook.com/apvsportpl/" target="_blank" rel="noopener">Facebook: APVsport</a></li><li><a href="https://x.com/AQUAHOLM" target="_blank" rel="noopener">X: Aquaholm</a></li></ul></div>
     </div>
     <div class="dol"><span>© <span id="rok">2026</span> TREG Łukasz Pawluczuk</span></div>
   </div>
@@ -1367,7 +1371,7 @@ wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(f
 })();
 </script>
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011j" defer></script>
+<script src="../koszyk.js?v=3011k" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

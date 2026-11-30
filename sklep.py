@@ -192,7 +192,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011j" defer></script>
+<script src="../koszyk.js?v=3011k" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -916,6 +916,7 @@ def strona_produktu(p):
         {kafle}
         {war}
         {kup}
+        <a class="ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Zamów przez telefon</small><b>+48 66 048 93 35</b></span></a>
         {raty}
         {dokup}
       </div>
@@ -1079,7 +1080,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <li>Przy wannie albo bieżni na zamówienie przed wysyłką potwierdzimy termin realizacji.</li>
           <li>Dostawa 0 zł: kurier przywozi zamówienie przesyłką paletową pod wskazany adres, a przy odbiorze osobistym zadzwonimy, gdy będzie gotowe do odbioru w sklepie w Bielsku Podlaskim.</li>
         </ol>
-        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>66 048 93 35</b></a> albo napisz na WhatsAppie.</p>
+        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>+48 66 048 93 35</b></a> albo napisz na WhatsAppie.</p>
         <div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div>
       </aside>
     </div>
@@ -1094,7 +1095,8 @@ def czysty_html(h):
     h = re.sub(r'<(p|h1|h2|h3|h4|ul|ol|li|strong|b|em|br)\s[^>]*>', r'<\1>', h)
     h = re.sub(r'<h1>', '<h2>', h).replace('</h1>', '</h2>')
     h = re.sub(r'<p>\s*(?:&nbsp;|\s)*</p>', '', h)
-    h = h.replace('biuro@aquaholm.pl', 'sklep@treg.pl')   # klient 30.11 16:41: e-mail sklepu sklep@treg.pl
+    h = h.replace('biuro@aquaholm.pl', 'sklep@treg.pl')
+    h = re.sub(r'(?<!\+48 )66 048 93 35', '+48 66 048 93 35', h)   # klient 30.11 21:01: telefon wszedzie +48 66 048 93 35   # klient 30.11 16:41: e-mail sklepu sklep@treg.pl
     return h.strip()
 
 def tekst(sciezka, h1, tytul, opis, html_tresc, ld_typ='WebPage'):
@@ -1122,13 +1124,13 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>
 <p>Mamy profesjonalny serwis gwarancyjny i pogwarancyjny na terenie całego kraju oraz magazyn części zamiennych do naszych produktów. Do każdego produktu dołączamy dokument gwarancyjny z dowodem zakupu, instrukcją montażu i obsługi oraz drukiem reklamacyjnym. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym.</p>
-<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">66 048 93 35</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
+<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">+48 66 048 93 35</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
 tekst('dostawa-i-platnosci', 'Dostawa i płatności', 'Dostawa, płatności, zwroty i serwis | TREG', 'Dostawa wanien i bieżni 0 zł: kurier (przesyłka paletowa) lub odbiór osobisty w Bielsku Podlaskim. Płatność BLIK, raty 0%, PayPo, przelew lub przy odbiorze. Zwroty 14 dni, serwis i części.', dost_html)
 
 kon = popraw_linki(wytnij('<section class="sek kontakt" id="kontakt"', '</section>') + '</section>')
 kon = kon.replace('<h2 id="h-kontakt">Zadzwoń albo napisz</h2>', '<h1 id="h-kontakt">Kontakt</h1><p class="lead" style="margin-top:12px">TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, NIP 543-200-95-88, REGON 200140166.</p>')
 kon = f'<div class="wrap" style="padding-top:clamp(22px,3vw,40px)"><nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / Kontakt</nav></div>' + kon
-zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. 66 048 93 35 | TREG', 'Kontakt ze sklepem TREG: tel. 66 048 93 35 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
+zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. +48 66 048 93 35 | TREG', 'Kontakt ze sklepem TREG: tel. +48 66 048 93 35 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
                            {'@context': 'https://schema.org', '@type': 'Store', 'name': 'TREG Łukasz Pawluczuk', 'telephone': '+48660489335', 'email': 'sklep@treg.pl', 'url': BAZA,
                             'address': {'@type': 'PostalAddress', 'streetAddress': 'ul. 30 Lipca 2', 'postalCode': '17-100', 'addressLocality': 'Bielsk Podlaski', 'addressCountry': 'PL'}}))
 

@@ -864,6 +864,9 @@ body{font-size:15px}
 /* ===== 30.11 tip-top: jedna skala odstepow (8/12/16/24/32/48), ciemny tekst, kolory marek, mniej ramek ===== */
 .zak .cena{margin-top:16px}.zak .dost{margin-top:8px}.zak .lf{margin-top:12px}
 .zak .fk,.zak .war,.zak .kup,.zak .dokup{margin-top:16px}.zak .raty{margin-top:12px}
+/* klient 30.11 21:02: kafelek "Zamow przez telefon" pod Dodaj do koszyka */
+.zak .ztel{order:6;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}.zak .ztel:hover{border-color:var(--ink);background:var(--g)}
+.zak .ztel svg{flex:none;color:var(--apv)}.zak .ztel span{display:flex;flex-direction:column;line-height:1.25}.zak .ztel small{font-size:.8rem;color:var(--mut)}.zak .ztel b{font-size:1rem;font-weight:600;letter-spacing:.01em}
 .fk li,.bz .fk li{border-left:0;background:var(--g);padding:10px 12px}
 .fk span{color:#3b4550;letter-spacing:.03em}
 .kp .podt,.zak .cena small,.war-l small,.pk .cz,.media-s .siatka .fm2 figcaption{color:#3b4550}

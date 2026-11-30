@@ -181,8 +181,8 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
     <h2 id="h-kontakt">Zadzwoń albo napisz</h2>
     <p class="lead" style="max-width:62ch;color:var(--mut);margin-top:14px">Odpowiemy na pytania o model, termin i dostawę {E(w)}. Telefon od poniedziałku do piątku, 9:00-18:00.</p>
     <div class="mkon">
-      <a class="btn ciem" href="tel:+48660489335">Zadzwoń: 66 048 93 35</a>
-      <a class="btn wa" href="{WA}" target="_blank" rel="noopener">WhatsApp: 66 048 93 35</a>
+      <a class="btn ciem" href="tel:+48660489335">Zadzwoń: +48 66 048 93 35</a>
+      <a class="btn wa" href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 66 048 93 35</a>
       <a class="btn aq" href="mailto:sklep@treg.pl">sklep@treg.pl</a>
     </div>
   </div>
@@ -192,7 +192,7 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
 {STOPKA}
 {LB}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011j" defer></script>
+<script src="../koszyk.js?v=3011k" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
