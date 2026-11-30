@@ -251,7 +251,7 @@ var tx=0;[bd,gf].forEach(function(el){if(!el)return;el.addEventListener('touchst
 var il=d.getElementById('il');if(il)d.querySelectorAll('[data-il]').forEach(function(b){b.addEventListener('click',function(){il.value=Math.max(1,(+il.value||1)+(+b.dataset.il))})});
 var p=d.getElementById('pasek'),z=d.querySelector('.zak .kup');
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on)}).observe(z);
-var za=[].slice.call(d.querySelectorAll('.zakl2 a'));if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
+var za=[].slice.call(d.querySelectorAll('.zakl2 a'));za.forEach(function(a){new MutationObserver(function(){if(a.classList.contains('on')){var w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.offsetLeft-24,behavior:'smooth'})}}).observe(a,{attributes:true,attributeFilter:['class']})});if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
 /* szczegoly oferty: na telefonie rozwijane sekcje (domyslnie zwiniete), od 901 px zakladki */
 var sk=[].slice.call(d.querySelectorAll('details.sk')),tb=[].slice.call(d.querySelectorAll('.tabs [role=tab]')),mq=matchMedia('(min-width:901px)'),os=d.getElementById('opis');
 if(sk.length&&os){os.classList.add('js-tabs');sk.forEach(function(x){x.setAttribute('role','tabpanel');x.setAttribute('aria-labelledby','t-'+x.id.slice(2))});
@@ -637,6 +637,37 @@ def strona_produktu(p):
     zw = (f'<div class="opz-t{" po-g" if gora else ""}" id="opis-t">\n' + '\n'.join(tekst) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div>') if tekst else ''
     szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2><span class="op-m">{marka}</span></div><div class="opz" id="s-opis"><div class="opis" data-grupa>\n'
             + '\n'.join(gora) + zw + '\n'.join(dol) + '\n</div></div>')
+    # klient 30.11 13:59: szybkie przejscia do sekcji oferty (automatycznie z naglowkow tej oferty)
+    def etyk(t, red):
+        tl = t.lower()
+        if re.search(r'oferujemy .*wyposażenie', tl): return 'Wyposażenie / zestaw'
+        if 'pas piersiowy' in tl: return 'Pas piersiowy'
+        if red: return None
+        if re.match(r'(prezentacja|film prezentowanego)', tl): return 'Filmy'
+        if 'galeria' in tl: return 'Galeria zdjęć'
+        if re.search(r'łatwa do złożenia', tl): return 'Składanie'
+        if re.match(r'(kod produktu|kod producenta|oferta dotyczy|czekasz|nowość|wersja komercyjna)', tl): return None
+        t = re.split(r' [–-] ', t)[0].strip(' ?:')
+        return t if len(t) <= 34 else None
+    SPIS, uzyte = [('opis', 'Opis produktu')], {'opis'}
+    def h3id(m):
+        atr, txt = m.group(1) or '', m.group(2)
+        t = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', txt))).strip()
+        if not t: return m.group(0)
+        e = etyk(t, 'class="red"' in atr)
+        idm = re.search(r'id="([^"]+)"', atr)
+        hid = idm.group(1) if idm else None
+        if e and e not in [x[1] for x in SPIS]:
+            if not hid:
+                base = 's-' + re.sub(r'[^a-z0-9]+', '-', t.lower().translate(str.maketrans('ąćęłńóśźż', 'acelnoszz')))[:40].strip('-')
+                hid = base; k = 2
+                while hid in uzyte: hid = f'{base}-{k}'; k += 1
+                atr = atr + f' id="{hid}"'
+            uzyte.add(hid); SPIS.append((hid, e))
+        return f'<h3{atr}>{txt}</h3>'
+    szcz = re.sub(r'<h3((?: [^>]*)?)>(.*?)</h3>', h3id, szcz, flags=re.S)
+    nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
+             + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
@@ -700,6 +731,7 @@ def strona_produktu(p):
 </section>
 {sek_pod}
 {pas_ikon}
+{nav_s}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     {zakl}
