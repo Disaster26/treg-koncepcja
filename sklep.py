@@ -568,7 +568,7 @@ def strona_produktu(p):
     if gwar: plusy.append(('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny'))
     odz = ('<ul class="odz">' + ''.join(f'<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{sv}</svg>{E(t)}</li>' for sv, t in plusy) + '</ul>') if plusy else ''
     WR = warianty(p)
-    war = ('<div class="war"><span class="war-t">Dostępne kolory</span><div class="war-l">' + ''.join(
+    war = ('<div class="war"><span class="war-t">Kolor wanny</span><div class="war-l">' + ''.join(
         (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
          f'<span><b>{"czarna" if x["kod"].endswith("C") else "biała"}</b> {E(x["kod"])}<small>{zl(x["cena"])}{" · brak w magazynie" if x["dost"] == "brak" else ""}</small></span></a>') for x in WR) + '</div></div>') if WR else ''
     url = BAZA + p['slug'] + '/'
