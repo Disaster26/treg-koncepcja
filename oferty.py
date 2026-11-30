@@ -829,4 +829,12 @@ body{font-size:15px}
 .media-s .siatka .fm2 figcaption{font-size:.88rem}
 .pas .n{font-size:1rem}.pas b{font-size:1.2rem}
 }
+/* klient 30.11 13:3x: zdjecie w Pakowaniu za male - wszystkie pojedyncze zdjecia z boku tej samej szerokosci (do 420 px), gora rowno z tekstem */
+@media (min-width:901px){
+.obok .ob-f.ob1{position:static;min-height:0}
+.obok .ob-f.ob1 .siatka{position:static}
+.obok .ob-f.ob1 .mk,.obok .ob-f.ob1 .oi{height:auto}
+.obok .ob-f.ob1 .oi{display:block}
+.obok .ob-f.ob1 .oi img{display:block;width:100%!important;max-width:420px!important;max-height:none!important;height:auto!important;margin:0 auto 0 0}
+}
 '''
