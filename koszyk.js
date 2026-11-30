@@ -5,10 +5,10 @@
   function czytaj(){try{var k=JSON.parse(localStorage.getItem(KL)||'[]');return Array.isArray(k)?k:[]}catch(e){return []}}
   function zapisz(k){try{localStorage.setItem(KL,JSON.stringify(k))}catch(e){}licznik(k)}
   function zl(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł'}
-  function zl2(n){var t=n.toFixed(2).split('.');return t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+t[1]+' zł'}
+  function zl2(n){return zl(Math.round(n))}   /* kwoty bez groszy (opłaty zaokraglone do pelnych zl) */
   /* prowizja za platnosc online/BLIK i za pobraniem (klient 30.11 16:53): kwota wyliczana od wartosci zamowienia, przy metodzie i w podsumowaniu */
   /* klient 30.11 20:42: przy pobraniu, online i PayPo 1,55%, raty stala oplata za obsluge ratalna (data-stala) */
-  function opl(s,p){if(!p)return 0;if(p.dataset.stala)return +p.dataset.stala;return p.dataset.prow?Math.round(s*parseFloat(p.dataset.prow))/100:0}
+  function opl(s,p){if(!p)return 0;if(p.dataset.stala)return +p.dataset.stala;return p.dataset.prow?Math.ceil(Math.round(s*parseFloat(p.dataset.prow)*1000)/1000/100):0}   /* klient 30.11 21:47: pelne zl, zaokraglenie w gore */
   function prow(s,f){return opl(s,f&&f.querySelector('input[name=pl]:checked'))}
   function etyk(p){return p&&p.dataset.prowN||''}   /* klient 30.11 20:46: bez procentu, tylko wyliczona kwota */
   var STARE=window.TREG_STARE||{};function stara(p){var x=STARE[p.id];return x&&x>p.cena?x:0}

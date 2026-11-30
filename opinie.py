@@ -7,27 +7,16 @@ CENEO = {'apv': ('apvsport.pl', 'https://www.ceneo.pl/sklepy/apvsport.pl-s15238'
          'aq': ('aquaholm.pl', 'https://www.ceneo.pl/sklepy/aquaholm.pl-s15164')}
 
 # (klucz, autor, kierunek, tekst)
-O = {
-    'decyzja': ('U...o', 'apv', 'Najlepsza decyzja w tym roku!! Jako mama dwójki maluchów nie miałam szans wyrwać się na siłownię, a pogoda za oknem nie zachęca. Pan na infolinii doradził mi solidną bieżnię. Teraz biegam, kiedy dzieci śpią. Zaczęłam od marszów, a dziś zrobiłam swoje pierwsze 5 km! Dziękuję za cierpliwość i pomoc w wyborze, jestem przeszczęśliwa!'),
-    'sklep': ('U...o', 'apv', 'super sklep naprawdę polecam długo szukałem dobrej bieżni i tutaj mieli najlepszą cenę a do tego darmowa dostawa wszystko przyszło w całości nic nie uszkodzone śrubki wszystkie były w komplecie złożyłem sam w pół godziny i już biegam pozdrawiam ekipę'),
-    'porzadek': ('U...o', 'apv', 'Wszystko w najlepszym porządku! Błyskawiczna i sprawna transakcja oraz w pełni profesjonalna obsługa. Sama bieżnia jest bardzo dobrej jakości.'),
-    'tadeusz': ('Tadeusz', 'apv', 'Polecam! Bieżnia z serii futura prestige jest świetna i warta każdej złotówki. Czuć wysoką jakość wykonania. Urządzenie działa płynnie i cicho, a obsługa jest intuicyjna. Dodatkowy plus to wielki, dotykowy ekran, który służy również jako tablet. Jestem bardzo zadowolony z zakupu - bieżnia spełniła moje oczekiwania'),
-    'apv8000': ('U...o', 'apv', 'Kupiłam bieżnię APV8000 i jestem zadowolona. Super bieżnia! Kupiłam ją na obecnej promocji – stosunek jakości do ceny jest niesamowity. Sprzęt jest bardzo solidny, wykonany z dobrych materiałów i jest stabilny, ponadto ma mocny silnik. Bardzo miłym zaskoczeniem są dodatki, których nie spodziewałam się w tak niskiej cenie. Masażer idealnie sprawdza się do rozluźnienia mięśni po treningu, a mata świetnie wycisza sprzęt i chroni podłogę. Dołączony olej i inne akcesoria to super gratis od producenta, dzięki któremu od razu mogłam zacząć ćwiczyć.'),
-    'futura': ('U...o', 'apv', 'Długo szukałem bieżni, która poradzi sobie z intensywnymi treningami i model APV8000 Futura prestige okazał się strzałem w dziesiątkę. Sprzęt jest bardzo duży i masywny, dzięki czemu zapewnia pełną stabilność nawet podczas szybkiego biegu – zero drgań czy chybotania. Silnik ma ogromną moc, co czuć od pierwszych sekund. Bieżnia płynnie zmienia prędkości i bez problemu radzi sobie z dużym obciążeniem. Największym plusem jest jednak komfort. Pas biegowy jest na tyle szeroki i długi, że zapewnia pełną swobodę ruchów, a system amortyzacji świetnie chroni stawy. Nawet po długim treningu nie czuć zmęczenia. Wrażenie robi też 16-calowy wyświetlacz. Ekran jest gigantyczny, bardzo czytelny i intuicyjny w obsłudze. Dzięki niemu śledzenie parametrów treningowych czy oglądanie filmów w trakcie biegu to czysta przyjemność. To sprzęt, który jakością dorównuje profesjonalnym bieżniom z siłowni. Z czystym sumieniem polecam każdemu, kto szuka solidnego i komfortowego urządzenia do domowego cardio!'),
-    'jaroslaw': ('Jarosław', 'apv', 'Bieżnia elektryczna, model APV8000 SERIA FUTURA PRESTIGE 6KM\n\nPolecam. Bieżnia bdb. Cicha,duży ekran , ja ściągnąłem sobie aplikację do chodzenia Bitgym i mam chodzenie ze zwiedzaniem . *****'),
-    'paleta': ('Użytkownik Ceneo', 'aq', 'Super kontakt ze sklepem i ekspresowa wysyłka. Wanna dotarła na palecie świetnie zabezpieczona, wszystko działa bez zarzutu. Polecam!'),
-    'solidna': ('Użytkownik Ceneo', 'aq', 'Bardzo solidna, profesjonalna i uczciwa firma. Wanna bez zastrzeżeń. Posiadają serwis, który pomoże zainstalować zakupiony produkt'),
-    'szklana': ('n...p', 'aq', '"Szklana" wanna robi wrażenie na wszystkich :) Jakość towaru bez zarzutu. Do tego błyskawiczna dostawa i miła obsługa. POLECAM!'),
-    'blyskawicznie': ('m...9', 'aq', 'Szybko wręcz błyskawicznie dostarczona przesyłka, jestem zachwycona! Bardzo dobrej jakości wanna! Pozdrawiam i w 100 % polecam!'),
-    'zgodny': ('T...z', 'aq', 'Wszystko w najlepszym porządku (kontakt, wysyłka oraz sam przedmiot w 100% zgodny z opisem). Transakcja przebiegła pomyślnie. Zdecydowanie polecam i pozdrawiam!'),
-}
-
-ZESTAWY = {
-    'futura': ['tadeusz', 'futura', 'jaroslaw', 'decyzja', 'apv8000'],
-    'bieznia': ['decyzja', 'sklep', 'porzadek', 'apv8000', 'tadeusz'],
-    'wanna': ['paleta', 'solidna', 'szklana', 'blyskawicznie', 'zgodny'],
-    'glowna': ['decyzja', 'paleta', 'tadeusz', 'solidna', 'sklep'],
-}
+# klient 30.11 21:37-21:40: "Opinie klientow", wszystkie opinie (dynamiczna karuzela). Dane: opinie_ceneo.json (pobrane z Ceneo 30.11.2026, teksty 1:1).
+import json as _json, os as _os
+_D = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'opinie_ceneo.json'), encoding='utf-8'))
+O = {}
+for _k in ('apv', 'aq'):
+    for _o in _D[_k]:
+        O[_o['id']] = (_o['autor'], _k, _o['tekst'], _o['data'], _o['ocena'])
+_APV = [o['id'] for o in _D['apv']]; _AQ = [o['id'] for o in _D['aq']]
+_WSZ = sorted(O, key=lambda k: O[k][3], reverse=True)
+ZESTAWY = {'futura': _APV + _AQ, 'bieznia': _APV + _AQ, 'wanna': _AQ + _APV, 'glowna': _WSZ}
 
 GWIAZDKA = 'M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'
 def gwiazdki(cls='gw'):
@@ -35,15 +24,20 @@ def gwiazdki(cls='gw'):
     return f'<svg class="{cls}" viewBox="0 0 120 24" width="120" height="24" role="img" aria-label="Ocena 5 na 5"><title>Ocena 5 na 5</title>{p}</svg>'
 
 def karta(k):
-    autor, kier, tekst = O[k]
+    autor, kier, tekst, data, ocena = O[k]
     sklep = CENEO[kier][0]
+    assert ocena == '5/5', ocena
     akap = ''.join(f'<p>{E(a, quote=False)}</p>' for a in tekst.split('\n\n'))
     dl = ' dl' if len(tekst) > 300 else ''
     return (f'<figure class="opk{dl}">{gwiazdki()}<blockquote class="opk-t">{akap}</blockquote>'
             + ('<button type="button" class="opk-r" aria-expanded="false">Czytaj całą opinię</button>' if dl else '')
-            + f'<figcaption><span class="kw {kier}"></span><span><b>{E(autor)}</b><small>Opinia z Ceneo, {sklep} (marka TREG)</small></span></figcaption></figure>')
+            + f'<figcaption><span class="kw {kier}"></span><span><b>{E(autor)}</b><small>{data[8:10]}.{data[5:7]}.{data[:4]} · Ceneo, {sklep} (marka TREG)</small></span></figcaption></figure>')
 
 CSS = '''
+/* karuzela opinii: licznik + strzalki, takze na telefonie (klient 30.11 21:40) */
+.opn-r{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:16px}.opn-r .lead{margin:0;flex:1 1 320px}.opn .tor{margin-top:16px}
+@media (max-width:900px){.opn-r .opn-n{width:100%;justify-content:space-between}.opn-n .nav button{width:46px;height:46px}.opn-n .nav button::before{left:15px;top:16px}}
+.opn-n{display:flex;align-items:center;gap:14px;flex:none}.opn-l{font-size:.9rem;color:#3b4550;font-weight:600;white-space:nowrap}
 /* opinie z Ceneo: belka oceny (ocena + marka TREG + Ceneo) i karty rownej wysokosci */
 .opn .sg{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:20px}.opn .sg h2{flex:1;min-width:0}.opn .sg .nav{flex:none}
 .opn h2{display:flex;align-items:center;gap:12px}
@@ -74,7 +68,7 @@ CSS = '''
 .opk figcaption .kw{width:12px;height:12px;margin:0;flex:none}
 .opk figcaption b{display:block;font-size:1rem}
 .opk figcaption small{display:block;color:#3b4550;font-size:.88rem;line-height:1.4}
-@media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn .sg .nav{display:none}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
+@media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
 '''
 
 JS = ('<script>document.querySelectorAll(".opk-r").forEach(function(b){b.addEventListener("click",function(){var k=b.parentNode,on=k.classList.toggle("on");'
@@ -88,22 +82,18 @@ def sekcja(zestaw, tytul=None, lead=None):
     kier = {O[k][1] for k in klucze}
     kolej = [x for x in ('apv', 'aq') if x in kier]
     if tytul is None:
-        tytul = {'futura': 'Opinie kupujących bieżnie w apvsport.pl, sklepie marki TREG', 'bieznia': 'Opinie kupujących bieżnie w apvsport.pl, sklepie marki TREG',
-                 'wanna': 'Opinie kupujących wanny w aquaholm.pl, sklepie marki TREG', 'glowna': 'Opinie kupujących sklepów marki TREG: apvsport.pl i aquaholm.pl'}[zestaw]
+        tytul = 'Opinie klientów'   # klient 30.11 21:37
     if lead is None:
-        if len(kolej) == 2:
-            lead = '5 najlepszych opinii kupujących z Ceneo: bieżnie ze sklepu apvsport.pl i wanny ze sklepu aquaholm.pl. Oba sklepy to marki TREG z Bielska Podlaskiego.'
-        else:
-            lead = f'5 najlepszych opinii kupujących ze sklepu {CENEO[kolej[0]][0]} na Ceneo. {CENEO[kolej[0]][0]} to sklep marki TREG z Bielska Podlaskiego, pełne teksty bez skrótów.'
+        lead = f'Wszystkie opinie z Ceneo ({len(klucze)}) ze sklepów marki TREG: apvsport.pl (bieżnie) i aquaholm.pl (wanny). Teksty bez zmian.'
     kw = kolej[0] if len(kolej) == 1 else 'apv'
     oceny = ''.join(f'<div class="r {k}"><b>5,0</b>{gwiazdki()}<span><span class="tg">Sklep marki TREG</span><small>Ocena sklepu {CENEO[k][0]} (marka TREG) na Ceneo</small></span></div>' for k in kolej)
     if len(kolej) == 2:
         przyc = ''.join(f'<a class="btn {k}" href="{CENEO[k][1]}" target="_blank" rel="noopener">Zobacz opinie {CENEO[k][0]} na Ceneo</a>' for k in kolej)
     else:
         przyc = f'<a class="btn {kolej[0]}" href="{CENEO[kolej[0]][1]}" target="_blank" rel="noopener">Zobacz opinie na Ceneo</a>'
-    nav = '<div class="nav" data-nav="opn-t"><button type="button" data-k="-1" aria-label="Poprzednie opinie"></button><button type="button" data-k="1" aria-label="Następne opinie"></button></div>'
+    nav = '<div class="opn-n"><span class="opn-l" data-licz="opn-t" aria-live="polite"></span><div class="nav" data-nav="opn-t"><button type="button" data-k="-1" aria-label="Poprzednie opinie"></button><button type="button" data-k="1" aria-label="Następne opinie"></button></div></div>'
     return (f'<section class="sek szary opn" id="opinie" aria-labelledby="h-opinie">\n  <div class="wrap">\n'
-            f'    <div class="sg"><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2>{nav}</div>\n'
+            f'    <div class="sg"><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2></div>\n'
             f'    <div class="opn-b"><div class="opn-oc">{oceny}</div><div class="opn-a">{przyc}</div><p class="opn-wk">{WKROTCE}</p></div>\n'
-            f'    <p class="lead">{E(lead)}</p>\n'
-            f'    <div class="tor" id="opn-t" data-tor>{"".join(karta(k) for k in klucze)}</div>\n  </div>\n{JS}\n</section>')
+            f'    <div class="opn-r"><p class="lead">{E(lead)}</p>{nav}</div>\n'
+            f'    <div class="tor" id="opn-t" data-tor data-auto="5000" aria-roledescription="karuzela" aria-label="Opinie klientów">{"".join(karta(k) for k in klucze)}</div>\n  </div>\n{JS}\n</section>')

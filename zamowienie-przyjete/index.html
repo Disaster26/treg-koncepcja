@@ -286,6 +286,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.firma .wrap{grid-template-columns:minmax(0,1fr)}.firma .fot{margin-left:14px}}
 @media (max-width:420px){.firma .dwie{grid-template-columns:minmax(0,1fr)}}
 
+/* karuzela opinii: licznik + strzalki, takze na telefonie (klient 30.11 21:40) */
+.opn-r{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:16px}.opn-r .lead{margin:0;flex:1 1 320px}.opn .tor{margin-top:16px}
+@media (max-width:900px){.opn-r .opn-n{width:100%;justify-content:space-between}.opn-n .nav button{width:46px;height:46px}.opn-n .nav button::before{left:15px;top:16px}}
+.opn-n{display:flex;align-items:center;gap:14px;flex:none}.opn-l{font-size:.9rem;color:#3b4550;font-weight:600;white-space:nowrap}
 /* opinie z Ceneo: belka oceny (ocena + marka TREG + Ceneo) i karty rownej wysokosci */
 .opn .sg{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:20px}.opn .sg h2{flex:1;min-width:0}.opn .sg .nav{flex:none}
 .opn h2{display:flex;align-items:center;gap:12px}
@@ -316,7 +320,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .opk figcaption .kw{width:12px;height:12px;margin:0;flex:none}
 .opk figcaption b{display:block;font-size:1rem}
 .opk figcaption small{display:block;color:#3b4550;font-size:.88rem;line-height:1.4}
-@media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn .sg .nav{display:none}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
+@media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
 /* opinie */
 .opinie .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,100px);align-items:center}
 .opinie p{color:var(--mut);margin-top:14px;max-width:58ch}
@@ -1308,8 +1312,8 @@ body{font-size:15px}
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button class="x" type="button" aria-label="Zamknij"></button><button class="p" type="button" aria-label="Poprzednie zdjęcie"></button><img alt=""><p></p><button class="n" type="button" aria-label="Następne zdjęcie"></button></div>
 <script>window.TREG_STARE={"20739": 199, "20530": 199, "20522": 800, "20189": 8990, "20187": 8990, "20185": 7290, "20183": 6790, "20181": 6790, "20179": 6790, "20177": 7290, "20175": 7290, "20145": 8990, "19555": 10900, "19552": 12900, "19550": 12900, "19105": 11900, "19103": 11900, "19101": 11900, "19099": 11900, "19097": 11900, "19095": 11900, "19093": 11250, "19091": 11250, "19089": 11250, "18306": 11250, "17918": 11900, "17916": 11900, "17913": 11900, "17908": 11900, "17905": 11900, "17899": 11900, "17880": 11900, "17871": 11900, "17827": 11250, "17695": 11250, "15845": 11900, "13835": 11250}</script>
-<script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011r" defer></script>
-<script src="../wa.js?v=3011r" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011t" defer></script>
+<script src="../koszyk.js?v=3011t" defer></script>
+<script src="../wa.js?v=3011t" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

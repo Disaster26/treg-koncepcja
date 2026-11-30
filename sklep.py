@@ -224,9 +224,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011r" defer></script>
-<script src="../wa.js?v=3011r" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011t" defer></script>
+<script src="../koszyk.js?v=3011t" defer></script>
+<script src="../wa.js?v=3011t" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -891,7 +891,7 @@ def strona_produktu(p):
     # 30.11: opinie kupujacych z Ceneo (bieznie: apvsport.pl, wanny: aquaholm.pl, ta sama firma)
     zest_op = 'wanna' if p['typ'] == 'wanna' else ('futura' if 'futura-prestige' in p['slug'] else 'bieznia')
     sek_op = opinie.sekcja(zest_op)
-    SPIS.append(('opinie', 'Opinie kupujących'))
+    SPIS.append(('opinie', 'Opinie klientów'))
     nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
              + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
     FK = fakty(p, o)
@@ -1078,10 +1078,10 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         </fieldset>
         <fieldset class="plf"><legend>Płatność</legend>
           <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0,00 zł</small></span></label>
-          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0,00 zł</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240,00 zł</span></small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0,00 zł</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240 zł</span></small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0 zł</small></span></label>
           <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>

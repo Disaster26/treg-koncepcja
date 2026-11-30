@@ -185,7 +185,7 @@ strona = f'''<!doctype html>
       <div class="zak" id="zakup">
         <span class="marka"><span class="kw apv"></span>APVsport</span>
         <h1 id="h1">{E(NAZWA)}</h1>
-        <a class="ocz" href="#opinie">Opinie kupujących z Opinii Zaufanych Ceneo</a>
+        <a class="ocz" href="#opinie">Opinie klientów</a>
         <p class="cena"><b>4 990 zł</b><s>7 290 zł</s><span class="oszcz">taniej o 2 300 zł</span><span class="gratis">Transport gratis</span></p>
         <p class="dost zam"><span class="b" aria-hidden="true"></span>Na zamówienie, realizacja 30 dni</p>
         <ul class="kl">
@@ -250,7 +250,7 @@ strona = f'''<!doctype html>
 <section class="sek opinie" id="opinie" aria-labelledby="h-opinie">
   <div class="wrap">
     <div>
-      <h2 id="h-opinie">Opinie kupujących</h2>
+      <h2 id="h-opinie">Opinie klientów</h2>
       <p>Opinie zbieramy w programie Opinie Zaufane Ceneo: po każdym zamówieniu kupujący dostaje krótką ankietę. Po uruchomieniu sklepu opinie o tej bieżni pokażą się w tym miejscu.</p>
       <a class="btn wa" href="{WA}" target="_blank" rel="noopener">Zapytaj o bieżnię na WhatsAppie</a>
     </div>
@@ -285,9 +285,9 @@ if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(e
 ['opis','parametry','filmy','dostawa','opinie','podobne'].forEach(function(id){{var s=d.getElementById(id);if(s)io.observe(s)}})}}
 }})();
 </script>
-<script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011r" defer></script>
-<script src="../wa.js?v=3011r" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011t" defer></script>
+<script src="../koszyk.js?v=3011t" defer></script>
+<script src="../wa.js?v=3011t" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
