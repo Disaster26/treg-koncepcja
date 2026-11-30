@@ -228,8 +228,9 @@ def bez_marginesow(n_d, n_m):
     from PIL import Image
     return (wy,) + Image.open('img/p/' + wy).size
 
+PODOBNE_ZDJ = {20187: 1}   # klient 30.11 12:08: w Podobnych TQ 6 KM komercyjna na zdjeciu rozlozonej biezni (jak pozostale), nie zlozonej
 def mini_karta(x):
-    z0 = x['zdjecia'][0]
+    z0 = x['zdjecia'][PODOBNE_ZDJ.get(x['id'], 0)]
     z = {'m': bez_marginesow(z0['d'][0], z0['m'][0])}
     st = f'<s>{zl(x["stara"])}</s>' if x['stara'] else ''
     cz = {'zam': x.get('czas', ''), 'brak': 'Brak w magazynie', 'jest': ''}[x['dost']]
@@ -258,17 +259,28 @@ function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
 function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=true})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
+/* opis: domyslnie zwiniety (ok. 9 linii, wygaszenie), "Rozwiń pełen opis" / "Zwiń opis" (klient 30.11) */
+var ot=d.getElementById('opis-t'),rz=d.getElementById('rozw');if(ot&&rz){var rzs=rz.querySelector('span');
+function ust(z){ot.classList.toggle('zw',z);rz.classList.toggle('up',!z);rz.setAttribute('aria-expanded',!z);rzs.textContent=z?'Rozwiń pełen opis':'Zwiń opis'}
+ot.classList.add('zw');if(ot.scrollHeight>ot.clientHeight+40){rz.hidden=false;ust(true)}else ot.classList.remove('zw');
+rz.addEventListener('click',function(){var z=!ot.classList.contains('zw');ust(z);if(z){var r=d.getElementById('opis').getBoundingClientRect().top;if(r<0)scrollBy({top:r-90,behavior:'instant'})}});
+function hs(){var h=location.hash&&d.getElementById(location.hash.slice(1));if(h&&ot.contains(h)&&ot.classList.contains('zw')){ust(false);setTimeout(function(){h.scrollIntoView()},30)}}addEventListener('hashchange',hs);hs();d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),h=a&&d.getElementById(a.getAttribute('href').slice(1));if(h&&ot.contains(h)&&ot.classList.contains('zw')){e.preventDefault();ust(false);history.replaceState(null,'',a.getAttribute('href'));setTimeout(function(){h.scrollIntoView({behavior:'smooth'})},30)}});
+ot.addEventListener('click',function(e){if(ot.classList.contains('zw')){e.preventDefault();e.stopPropagation();ust(false)}},true)}
 var rd=d.getElementById('raty-d');if(rd){var rn=d.getElementById('raty-n'),c=+rd.dataset.cena,f=function(x){return x.toFixed(2).replace('.',',').replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')+' zł'};
 function lic(){var o=rn.options[rn.selectedIndex],n=+o.value,w=+o.dataset.w,s=Math.round(c*w*100)/100;d.getElementById('raty-r').textContent=f(Math.round(s/n*100)/100);d.getElementById('raty-s').textContent=f(s);d.getElementById('raty-0').textContent=w===1?'Raty 0%, RRSO 0%':'Raty oprocentowane, koszt kredytu '+f(Math.round((s-c)*100)/100)}
 rn.addEventListener('change',lic);lic();d.querySelectorAll('[data-raty]').forEach(function(b){b.addEventListener('click',function(){if(rd.showModal)rd.showModal();else rd.setAttribute('open','')})});
 rd.querySelector('[data-zamknij]').addEventListener('click',function(){rd.close?rd.close():rd.removeAttribute('open')});rd.addEventListener('click',function(e){if(e.target===rd&&rd.close)rd.close()})}
 d.querySelectorAll('[data-wiecej]').forEach(function(b){var g=b.previousElementSibling,n=b.querySelector('span').outerHTML;b.addEventListener('click',function(){var z=g.classList.toggle('zw');b.setAttribute('aria-expanded',!z);b.innerHTML=z?b.dataset.wiecej+' '+n:'Zwiń';if(z){var r=g.getBoundingClientRect().top;if(r<0)scrollBy({top:r-140,behavior:'instant'})}})});
 /* podobne produkty: karuzela przesuwa sie sama od prawej do lewej, stop po najechaniu / dotyku */
-var t=d.getElementById('ptor');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var st=false,wid=true;
-['pointerenter','focusin','touchstart'].forEach(function(e){t.addEventListener(e,function(){st=true},{passive:true})});t.addEventListener('pointerleave',function(){st=false});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){wid=e[0].isIntersecting}).observe(t);
-setInterval(function(){if(st||!wid||d.hidden||t.scrollWidth<=t.clientWidth+4)return;var k=t.children[0].getBoundingClientRect().width+20;
-if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:k,behavior:'smooth'})},3000)}
+var t=d.getElementById('ptor');if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var st=false,wid=true,dt=0;
+t.addEventListener('mouseenter',function(){st=true});t.addEventListener('mouseleave',function(){st=false});
+t.addEventListener('touchstart',function(){dt=Date.now()},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){wid=e[0].isIntersecting},{threshold:.2}).observe(t);
+setInterval(function(){if(st||!wid||d.hidden||Date.now()-dt<6000||t.scrollWidth<=t.clientWidth+4)return;var k=t.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20);
+if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:k,behavior:'smooth'})},2200)}
+/* zdjecia z boku w opisie wsuwaja sie przy przewijaniu (klient 30.11, jak ircsklep.pl) */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var wj=[].slice.call(d.querySelectorAll('.opis .ob-f,.opis .siatka.jeden')).filter(function(x){return !(x.classList.contains('siatka')&&x.closest('.ob-f'))});
+wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('wjv');iw.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});wj.forEach(function(x){iw.observe(x)})}
 })();
 </script>'''
 
@@ -315,6 +327,20 @@ def fakty(p, o):
             wy += [('Waga bez opakowania', bez + ' kg'), ('Waga z opakowaniem', z + ' kg')]
         return wy
     return wy[:6]
+
+def warianty_serii(p):
+    """klient 30.11 12:08: kafelki wariantow tej samej serii APV8000 (komercyjna, 1 grupa, 2 grupa), przejscie do oferty wariantu"""
+    if p['typ'] != 'bieznia' or p.get('model') != 'APV8000': return []
+    def seria(x): m = re.search(r'SERIA ([A-Z ]+?) \dKM', x['nazwa_zrodlo']); return m.group(1) if m else None
+    s0 = seria(p)
+    if not s0: return []
+    w = [x for x in P if x['typ'] == 'bieznia' and x.get('model') == 'APV8000' and seria(x) == s0]
+    def kl(x): n = x['nazwa_zrodlo']; return 0 if n.startswith('WERSJA KOMERCYJNA') else 1 if n.startswith('1 grupa') else 2
+    return sorted(w, key=kl) if len(w) > 1 else []
+
+def etykieta_wariantu(x):
+    n = x['nazwa_zrodlo']; km = re.search(r'(\d)KM', n).group(1)
+    return ('Wersja komercyjna' if n.startswith('WERSJA KOMERCYJNA') else '1 grupa' if n.startswith('1 grupa') else '2 grupa'), f'{km} KM'
 
 def warianty(p):
     """ta sama wanna w drugim kolorze (bialy / czarny) - pary z oferty klienta"""
@@ -375,17 +401,18 @@ def siatka_wiecej(kom, tekst):
     return ('<div class="siatka zw">' + ''.join(kom) + '</div>'
             f'<button type="button" class="wiecej" data-wiecej="{tekst}" aria-expanded="false">{tekst} <span>(+{len(kom) - 2})</span></button>')
 
+MARK_F, MARK_G = '<h3 data-m="filmy"></h3>', '<h3 data-m="galeria"></h3>'
 def media_dol(S, FILMY, alt):
-    """filmy i "Galeria zdjec" klienta na dole oferty; galeria zdjec wyjeta z zakladki Zdjecia"""
-    wy = ''
+    """filmy i "Galeria zdjec" klienta: od 30.11 w opisie, w miejscu, gdzie stoja w ofercie klienta (znaczniki MARK_F / MARK_G)"""
+    wy = {}
     if FILMY:
         pr = [f[1] for f in FILMY if (f[1] or '').startswith('Prezentacja') and ' - ' not in f[1]]
         tyt = re.sub(r'\s*\(język [^)]*\)$', '', pr[0]) if pr else next((f[1] for f in FILMY if FILM_NAGL.search(f[1] or '')), 'Filmy')
         kom = [(f'<figure class="mk mf fm2"><button class="fa" type="button" data-yt="{f[0]}" aria-label="Odtwórz film: {E(f[1])}">'
                 f'<img src="../img/o/{f[2][0]}" width="{f[2][1]}" height="{f[2][2]}" style="position:absolute;inset:0;margin:auto;max-width:min(100%,{f[2][1]}px);max-height:min(100%,{f[2][2]}px);object-fit:contain" loading="lazy" decoding="async" alt="">'
                 f'<span class="od" aria-hidden="true"></span></button><figcaption>{E(f[1])}</figcaption></figure>') for f in FILMY]
-        wy += (f'<section class="media-s" id="filmy" aria-labelledby="h-filmy"><div class="wrap"><h2 id="h-filmy">{E(tyt)}</h2>'
-               + siatka_wiecej(kom, 'Zobacz więcej filmów') + '</div></section>')
+        wy['filmy'] = (f'<div class="media-s" id="filmy"><h3 id="h-filmy">{E(tyt)}</h3>'
+                       + siatka_wiecej(kom, 'Zobacz więcej filmów') + '</div>')
     # "Galeria zdjec" z opisu klienta
     med = S['media']; i = next((j for j, b in enumerate(med) if b.startswith('<h3') and 'galeria' in b.lower()), None)
     if i is not None:
@@ -396,10 +423,10 @@ def media_dol(S, FILMY, alt):
             if f: figs += [x.replace('<figure class="ukr ', '<figure class="') for x in f]
             else: reszta.append(b)
         if figs:
-            S['media'] = med[:i] + reszta + med[k:]
+            S['media'] = med[:i] + reszta + [MARK_G] + med[k:]
             if S['media'] and S['media'][0].startswith('<h3') and 'data-p' not in S['media'][0]: S['media'][0] = S['media'][0].replace('<h3', '<h3 data-p', 1)
-            wy += ('<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2>'
-                   + siatka_wiecej(figs, 'Zobacz więcej zdjęć') + '</div></section>')
+            wy['galeria'] = ('<div class="media-s" id="galeria"><h3 id="h-gal">Galeria zdjęć</h3>'
+                             + siatka_wiecej(figs, 'Zobacz więcej zdjęć') + '</div>')
     return wy
 
 def bez_blokow(bloki):
@@ -433,8 +460,13 @@ def obok(lista):
         m = len(cial)
         while m > 0 and cial[m - 1].startswith('<div class="siatka') and 'wiecej' not in cial[m - 1]: m -= 1
         tekst, zdj = cial[:m], cial[m:]
-        if tekst and zdj and not any(x.startswith('<div class="siatka') for x in tekst) and sum(z.count('<figure') for z in zdj) <= 4:
-            cial = ['<div class="obok"><div class="ob-t">' + '\n'.join(tekst) + '</div><div class="ob-f">' + '\n'.join(zdj) + '</div></div>']
+        if nag and zdj and 'pas piersiowy' == re.sub(r'<[^>]+>', '', nag[0]).strip().lower():
+            f1 = re.findall(r'<figure class="mk">.*?</figure>', '\n'.join(zdj), re.S)
+            if f1: zdj = ['<div class="siatka jeden">' + f1[0] + '</div>']
+        if not tekst and nag and zdj and 'data-m=' not in nag[0] and sum(z.count('<figure') for z in zdj) == 1:
+            cial = ['<div class="obok ob-n"><div class="ob-t">' + nag[0] + '</div><div class="ob-f ob1">' + '\n'.join(zdj) + '</div></div>']; nag = []
+        elif tekst and zdj and not any(x.startswith('<div class="siatka') for x in tekst) and sum(z.count('<figure') for z in zdj) <= 4:
+            cial = ['<div class="obok"><div class="ob-t">' + '\n'.join(tekst) + '</div><div class="ob-f' + (' ob1' if sum(z.count('<figure') for z in zdj) == 1 else '') + '">' + '\n'.join(zdj) + '</div></div>']
         wy += nag + cial
         i = k if k > i else i + 1
     return wy
@@ -501,7 +533,12 @@ def strona_produktu(p):
     marka = 'Aquaholm' if p['typ'] == 'wanna' else 'APVsport'
     alt = p['nazwa']
     # galeria: na poczatku glowny film produktu (plakat, YouTube po kliknieciu), potem wszystkie zdjecia z oferty klienta w jego kolejnosci
-    bloki, FILMY = wyjmij_filmy(oferty.opis_bloki(o, SL, alt))
+    bl0 = oferty.opis_bloki(o, SL, alt)
+    i_f = next((j for j, b in enumerate(bl0) if 'data-yt="' in b), None)
+    if i_f is not None:
+        while i_f > 0 and not bl0[i_f].startswith('<h3'): i_f -= 1
+        bl0 = bl0[:i_f] + [MARK_F] + bl0[i_f:]
+    bloki, FILMY = wyjmij_filmy(bl0)
     bloki, FILMY = filmy_podpis(bloki, FILMY)
     bloki = bez_blokow(bloki)
     G = [oferty.obraz(u) for u, w, h in o['galeria']]
@@ -557,9 +594,14 @@ def strona_produktu(p):
     ikony = any(b.startswith('<ul class="ikony"') for b in bloki)
     # opis w kolejnosci z oferty klienta (klient 28.11 22:17: sekcje schowane w zakladkach wygladaly na usuniete)
     S = {'media': [b for b in bloki if not b.startswith('<ul class="ikony"')]}
-    sek_dol = media_dol(S, FILMY, alt)               # filmy i Galeria zdjec na dol oferty
+    MED = media_dol(S, FILMY, alt)                   # filmy i Galeria zdjec w opisie, w miejscu z oferty klienta (30.11)
+    sek_dol = ''
     ciag = S['media']
     if p['typ'] != 'wanna': ciag = obok(ciag)
+    ciag = [MED.get('filmy', '') if b == MARK_F else MED.get('galeria', '') if b == MARK_G else b for b in ciag]
+    ciag = [b for b in ciag if b]
+    # klient 30.11 12:08: "Dotykowy ekran ..." pod tabela dopisany do tabeli (paski szary / bialy dalej na przemian)
+    ciag = [re.sub(r'</tbody></table><p>(Dotykowy ekran [^<:]{3,60})</p>', r'<tr><th scope="row">Ekran</th><td>\1</td></tr></tbody></table>', b) for b in ciag]
     if ciag and ciag[0].startswith('<h3') and 'data-p' not in ciag[0]: ciag[0] = ciag[0].replace('<h3', '<h3 data-p', 1)
     gwar = False                                # klient 28.11 21:42: bez gwarancji najnizszej ceny
     # dane produktu: Informacje dodatkowe klienta + krotki opis (EAN / nr katalogowy / producent) + SKU i kategoria
@@ -570,8 +612,10 @@ def strona_produktu(p):
     info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
     # klient 28.11 22:40: sekcja Informacje dodatkowe usunieta
     zakl = ''
-    szcz = ('<h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>\n'
-            + '\n'.join(ciag) + '\n</div></details>')
+    # klient 30.11 (WA, zrzut): "Opis produktu" z marka po prawej, opis zwiniety z wygaszeniem i przycisk "Rozwiń pełen opis" / "Zwiń opis"
+    CHV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2><span class="op-m">{marka}</span></div><div class="opz" id="s-opis"><div class="opis" id="opis-t" data-grupa>\n'
+            + '\n'.join(ciag) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div></div>')
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
@@ -581,6 +625,18 @@ def strona_produktu(p):
     war = ('<div class="war"><span class="war-t">Kolor wanny</span><div class="war-l">' + ''.join(
         (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
          f'<span><b>{"czarna" if x["kod"].endswith("C") else "biała"}</b> {E(x["kod"])}<small>{zl(x["cena"])}{" · brak w magazynie" if x["dost"] == "brak" else ""}</small></span></a>') for x in WR) + '</div></div>') if WR else ''
+    WS = warianty_serii(p)
+    if WS:
+        war = (f'<div class="war wser"><span class="war-t">Ten model dostępny jest w {len(WS)} wariantach</span><div class="war-l ws-l">' + ''.join(
+            (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{bez_marginesow(x["zdjecia"][PODOBNE_ZDJ.get(x["id"], 0)]["d"][0], x["zdjecia"][PODOBNE_ZDJ.get(x["id"], 0)]["m"][0])[0]}" width="120" height="90" loading="lazy" decoding="async" alt="">'
+             f'<span><b>{etykieta_wariantu(x)[0]}</b> {etykieta_wariantu(x)[1]}<small>{zl(x["cena"])}</small></span></a>') for x in WS) + '</div></div>')
+    # klient 30.11 12:08: przy koszyku "dokup do bieżni" (pas piersiowy, zestaw dodatkow) - tak samo jak sugestie w koszyku
+    dokup = ''
+    if p['typ'] == 'bieznia' and kupuj:
+        dokup = ('<div class="dokup" id="dokup"><span class="war-t">Dokup do bieżni</span><ul>' + ''.join(
+            f'<li><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="56" height="56" loading="lazy" decoding="async" alt=""><span><a href="../{x["slug"]}/">{E(x["nazwa"])}</a><b>{zl(x["cena"])}</b></span>'
+            f'<button type="button" class="dk" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{x["zdjecia"][0]["m"][0]}">Dodaj</button></li>'
+            for x in (PID[20530], PID[20522])) + '</ul></div>')
     url = BAZA + p['slug'] + '/'
     pelna = p['nazwa'] + (f', {p["podtytul"]}' if p['podtytul'] else '')
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -615,6 +671,7 @@ def strona_produktu(p):
         {war}
         {kup}
         {raty}
+        {dokup}
         {odz}
       </div>
     </div>
@@ -694,7 +751,7 @@ def karta_sug(x):
     return (f'<article class="sk2" data-sug="{x["id"]}"><a class="f" href="../{x["slug"]}/" tabindex="-1" aria-hidden="true">{promo}<img src="../img/p/{z["m"][0]}" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt=""></a>'
             f'<div class="in"><h3><a href="../{x["slug"]}/">{E(x["nazwa"])}</a>{pod}</h3><p class="c"><b>{zl(x["cena"])}</b>{st}</p>'
             f'<button type="button" class="dok" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" data-url="../{x["slug"]}/" data-img="../img/p/{z["m"][0]}">Dodaj do koszyka</button></div></article>')
-SUG = f'''<section class="sug" id="sug" aria-labelledby="h-sug" hidden><h2 id="h-sug">Zobacz inne równie interesujące...</h2><div class="sug-l">{karta_sug(PID[20522])}{karta_sug(PID[20530])}</div></section>'''
+SUG = f'''<section class="sug" id="sug" aria-labelledby="h-sug" hidden><h2 id="h-sug">Dokup do bieżni</h2><div class="sug-l">{karta_sug(PID[20522])}{karta_sug(PID[20530])}</div></section>'''
 
 kosz = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
