@@ -685,6 +685,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kg .poz{grid-template-columns:120px minmax(0,1fr) auto}.kg .poz img{width:120px;height:120px}
 .kg .dokup li{grid-template-columns:96px minmax(0,1fr) auto}.kg .dokup img{width:96px;height:96px}
 @media (max-width:480px){.kg .poz{grid-template-columns:96px minmax(0,1fr) auto}.kg .poz img{width:96px;height:96px}.kg .dokup li{grid-template-columns:76px minmax(0,1fr) auto}.kg .dokup img{width:76px;height:76px}}
+/* klient 30.11 22:13: ciemniejsze tlo paneli, biale pola i kafle (porownanie: biale 1,22:1 vs blekitne 1,07:1 do tla - biale czytelniejsze) */
+.kg .zamf,.kg .zamf.dost-b,.potw2 .p-r{background:#e4e9ef;border-color:#d3dae2}
+.kg .zamf .op,.kg .zamf .dokr label,.kg .zamf input[type=text],.kg .zamf input[type=email],.kg .zamf input[type=tel],.kg .zamf input[type=password],.kg .uwg textarea{background:#fff;border-color:#fff}
+.kg .kodr input{background:#fff;border-color:var(--line)}
+.kg .zamf .op:has(input:checked),.kg .zamf .dokr label:has(input:checked){background:#f0f5fc;border-color:var(--ink)}
+.kg .zamf input[type=text]:focus,.kg .zamf input[type=email]:focus,.kg .zamf input[type=tel]:focus,.kg .zamf input[type=password]:focus,.kg .uwg textarea:focus,.kg .kodr input:focus{background:#fff}
+.kg .zamf .fv{background:#edf1f5;border-color:#d3dae2}
 /* paragon / faktura (klient 30.11 21:09) */
 .kg .zamf .dokr{display:flex;flex-wrap:wrap;gap:6px 22px}.kg .zamf .dokr label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;font-weight:500;cursor:pointer}.kg .zamf .dokr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .kg .zamf .fv{margin-top:6px;padding:4px 12px 12px;background:#fff;border:1px solid #e3e8ec}.kg .zamf .fv[hidden],.kg .zamf #fv-adr[hidden],.kg .zamf .fs[hidden]{display:none}
@@ -1425,8 +1432,8 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('wjv');iw.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});wj.forEach(function(x){iw.observe(x)})}
 })();
 </script>
-<script src="../app.js?v=3011x" defer></script>
-<script src="../koszyk.js?v=3011x" defer></script>
-<script src="../wa.js?v=3011x" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011y" defer></script>
+<script src="../koszyk.js?v=3011y" defer></script>
+<script src="../wa.js?v=3011y" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
