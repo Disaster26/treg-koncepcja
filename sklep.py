@@ -250,9 +250,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js?v=3011y" defer></script>
-<script src="../koszyk.js?v=3011y" defer></script>
-<script src="../wa.js?v=3011y" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011z" defer></script>
+<script src="../koszyk.js?v=3011z" defer></script>
+<script src="../wa.js?v=3011z" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -1068,7 +1068,6 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <div class="zamf dost-b"><fieldset form="zamowienie"><legend>Dostawa</legend>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
-          <p class="odb" id="odb-info" hidden>Odbiór w sklepie: <b>{PRZELEW["adres"]}</b>, poniedziałek-piątek 9:00-18:00. Zadzwonimy, gdy zamówienie będzie gotowe do odbioru.</p>
         </fieldset>
         <label class="uwg">Uwagi do zamówienia <small>(opcjonalnie)</small><textarea name="uw" form="zamowienie" rows="2" maxlength="500" placeholder="Napisz swoje uwagi dotyczące zamówienia"></textarea></label></div>
         <p class="razem"><span>Razem za produkty</span><span class="rz-c"><s id="suma-st" hidden></s><b id="suma">0 zł</b></span></p>
