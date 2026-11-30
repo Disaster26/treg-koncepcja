@@ -215,6 +215,38 @@ STYL_S = STYL_P.replace('</style>', '''
 .kg .zamf .op:has(input:checked),.kg .zamf .dokr label:has(input:checked){background:#f0f5fc;border-color:var(--ink)}
 .kg .zamf input[type=text]:focus,.kg .zamf input[type=email]:focus,.kg .zamf input[type=tel]:focus,.kg .zamf input[type=password]:focus,.kg .uwg textarea:focus,.kg .kodr input:focus{background:#fff}
 .kg .zamf .fv{background:#edf1f5;border-color:#d3dae2}
+/* pasek krokow jak w Media Expert (klient 30.11 22:40), akcent TREG */
+.kroki2{list-style:none;display:flex;align-items:center;gap:0;margin:12px 0 0;padding:10px 0 12px;border-bottom:1px solid var(--line);counter-reset:none}
+.kroki2 li{display:flex;align-items:center;flex:1 1 0;min-width:0}.kroki2 li:last-child{flex:0 0 auto}
+.kroki2 li:not(:last-child)::after{content:"";flex:1;height:1px;background:#cfd6dd;margin:0 14px}
+.kroki2 li.ok:not(:last-child)::after{background:var(--ink)}
+.kroki2 a,.kroki2 .kw2{display:inline-flex;align-items:center;gap:8px;color:#5c6670;text-decoration:none;font-size:.86rem;font-weight:500;white-space:nowrap}
+.kroki2 a:hover .tx{text-decoration:underline;text-underline-offset:3px}
+.kroki2 .nr{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e4e8ec;color:#5c6670;font-size:.78rem;font-weight:600;flex:none;transition:background-color .15s,color .15s}
+.kroki2 li.on .nr{background:var(--apv);color:#fff}.kroki2 li.on a,.kroki2 li.on .kw2{color:var(--ink);font-weight:600}
+.kroki2 li.ok .nr{background:var(--ink);color:#fff;font-size:0}.kroki2 li.ok .nr::before{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.kroki2 li.ok a,.kroki2 li.ok .kw2{color:var(--ink)}
+@media (max-width:600px){.kroki2 li:not(:last-child)::after{margin:0 6px}.kroki2 a,.kroki2 .kw2{gap:5px;font-size:.72rem}.kroki2 .nr{width:20px;height:20px;font-size:.7rem}}
+@media (max-width:600px){.kroki2 li:not([aria-current]) .tx{display:none}.kroki2 li[aria-current]{flex:0 0 auto}.kroki2 li[aria-current]:not(:last-child)::after{width:24px;flex:0 0 24px}}
+#k-dost,#k-pl,#k-dane{scroll-margin-top:calc(var(--hh) + 16px)}
+.kg .zamf .plf:first-child{margin-top:0}.kg .zamf .plf:first-child::before{display:none}
+.kg .zamf .konto{position:relative;margin-top:30px}.kg .zamf .konto::before{content:"";position:absolute;left:0;right:0;top:-15px;height:1px;background:var(--line)}
+/* czerwony krzyzyk usuwania pozycji (klient 30.11 22:40) */
+.kg .poz{position:relative}.kg .poz .op{padding-right:44px}
+.kg .poz .us{grid-area:auto;position:absolute;top:6px;right:-6px;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--apv);background:transparent;text-decoration:none;transition:background-color .15s}
+.kg .poz .us:hover{background:rgba(215,20,15,.1)}.kg .poz .us:focus-visible{outline:2px solid var(--apv);outline-offset:1px}
+.kg .poz .wr{align-self:end}
+/* podsumowanie (klient 30.11 22:36) */
+.kroki li a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.psum .ps-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px}.psum .ps-h h2,.psum .ps-s h3{font-size:1rem;font-weight:600;margin:0}
+.psum .zm{font-size:.86rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.psum #ps-lista{list-style:none;margin:0;padding:0 16px;border:1px solid #e3e8ec;background:#fff}
+.psum #ps-lista .poz{grid-template-columns:96px minmax(0,1fr) auto;grid-template-areas:"f o w";padding:12px 0}.psum #ps-lista img{width:96px;height:96px}.psum #ps-lista .nz{display:block;font-weight:600;font-size:.92rem;line-height:1.3}
+.psum .ps-s{background:#fff;padding:12px 14px;margin-top:10px}.psum .ps-s:first-child{margin-top:0}.psum .ps-s .ps-h{margin-bottom:4px}
+.psum .ps-s p{margin:2px 0 0;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}.psum .ps-s small{color:var(--mut);font-size:.84rem}
+.psum .zg{margin-top:14px}.psum .ps-wr{margin-top:10px;text-align:center;font-size:.9rem}.psum .ps-wr a{color:var(--ink)}
+@media (max-width:480px){.psum #ps-lista .poz{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"f o" "f w"}.psum #ps-lista img{width:72px;height:72px;grid-area:f}.psum #ps-lista .wr{justify-self:start;text-align:left}.psum #ps-lista .wr s{display:inline;margin-left:6px}}
+.poz s,.rz-c s{white-space:nowrap}
 /* paragon / faktura (klient 30.11 21:09) */
 .kg .zamf .dokr{display:flex;flex-wrap:wrap;gap:6px 22px}.kg .zamf .dokr label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;font-weight:500;cursor:pointer}.kg .zamf .dokr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .kg .zamf .fv{margin-top:6px;padding:4px 12px 12px;background:#fff;border:1px solid #e3e8ec}.kg .zamf .fv[hidden],.kg .zamf #fv-adr[hidden],.kg .zamf .fs[hidden]{display:none}
@@ -250,9 +282,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js?v=3012a" defer></script>
-<script src="../koszyk.js?v=3012a" defer></script>
-<script src="../wa.js?v=3012a" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3012f" defer></script>
+<script src="../koszyk.js?v=3012f" defer></script>
+<script src="../wa.js?v=3012f" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -492,7 +524,7 @@ mb.forEach(function(b,i){b.addEventListener('click',function(){pokaz(i)})});
 var gp=d.querySelector('.gl2 .gp'),gn=d.querySelector('.gl2 .gn');if(gp){gp.addEventListener('click',function(){pokaz(cur-1)});gn.addEventListener('click',function(){pokaz(cur+1)})}
 var lz=[].slice.call(d.querySelectorAll('.gl2 .lbz'));bd.addEventListener('click',function(){if(lz[cur-off])lz[cur-off].click()});
 var tx=0;[bd,gf].forEach(function(el){if(!el)return;el.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',function(e){var dd=e.changedTouches[0].clientX-tx;if(Math.abs(dd)>45){pokaz(cur+(dd<0?1:-1))}})});
-var il=d.getElementById('il');if(il)d.querySelectorAll('[data-il]').forEach(function(b){b.addEventListener('click',function(){il.value=Math.max(1,(+il.value||1)+(+b.dataset.il))})});
+var il=d.getElementById('il');if(il)d.querySelectorAll('[data-il]').forEach(function(b){b.addEventListener('click',function(){il.value=Math.max(1,(+il.value||1)+(+b.dataset.il))})});if(il)il.addEventListener('change',function(){il.value=Math.max(1,Math.floor(Number(String(il.value).replace(',','.')))||1)});
 var p=d.getElementById('pasek'),z=d.querySelector('.zak .kup');
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on)}).observe(z);
 var zn=d.querySelector('.zakl2');function zh(){if(zn)d.documentElement.style.setProperty('--zh',zn.offsetHeight+'px')}zh();addEventListener('resize',zh);var za=[].slice.call(d.querySelectorAll('.zakl2 a'));za.forEach(function(a){new MutationObserver(function(){}).observe(a,{attributes:true,attributeFilter:['class']})});if(za.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)za.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});za.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}
@@ -834,7 +866,7 @@ def strona_produktu(p):
     z0 = p['zdjecia'][0]
     kupuj = o['koszyk'] and p['dost'] != 'brak'
     if kupuj:
-        kup = (f'<div class="kup kupt"><div class="ilosc"><button type="button" data-il="-1" aria-label="Mniej">-</button><input id="il" type="number" min="1" value="1" aria-label="Ilość"><button type="button" data-il="1" aria-label="Więcej">+</button></div>'
+        kup = (f'<div class="kup kupt"><div class="ilosc"><button type="button" data-il="-1" aria-label="Mniej">-</button><input id="il" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="Ilość"><button type="button" data-il="1" aria-label="Więcej">+</button></div>'
                f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}">Dodaj do koszyka</button><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>')
     else:
         kup = f'<div class="kup kupw"><a class="dok pyt" href="{WA}" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>'
@@ -1044,10 +1076,16 @@ kategoria('bieznie-elektryczne', 'Bieżnie elektryczne', 'Bieżnie elektryczne A
           B, [('', 'Wszystkie'), ('model:apv8000', 'APV8000'), ('model:inne', 'Pozostałe modele'), ('typ:akcesorium', 'Akcesoria'), ('dost:zam', 'Dostępne do zamówienia')])
 
 # --- koszyk
-def kroki(n):
-    t = ['Koszyk', 'Dane i dostawa', 'Płatność', 'Potwierdzenie']
-    li = ''.join(f'<li class="ok">{x}</li>' if i + 1 < n else (f'<li aria-current="step">{x}</li>' if i + 1 == n else f'<li>{x}</li>') for i, x in enumerate(t))
-    return f'<ol class="kroki" aria-label="Etapy zamówienia">{li}</ol>'
+def kroki(stany, linki):
+    # stany: 'ok' (zrobione, ptaszek), 'on' (aktywny, czerwony), '' (dalej); linki: adresy lub None
+    t = ['Dostawa', 'Płatność', 'Dane klienta', 'Podsumowanie']
+    li = ''
+    for i, (x, st, h) in enumerate(zip(t, stany, linki)):
+        cur = ' aria-current="step"' if st == 'on' else ''
+        w = f'<span class="nr" aria-hidden="true">{i + 1}</span><span class="tx">{x}</span>'
+        w = f'<a href="{h}">{w}</a>' if h else f'<span class="kw2">{w}</span>'
+        li += f'<li class="{st}" data-krok="{i + 1}"{cur}>{w}</li>'
+    return f'<ol class="kroki2" id="kroki2" aria-label="Etapy zamówienia">{li}</ol>'
 
 def karta_sug(x):
     z = x['zdjecia'][0]
@@ -1060,13 +1098,13 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / Koszyk</nav>
     <h1 id="h1">Koszyk</h1>
-    {kroki(1)}
+    {kroki(['', '', 'on', ''], ['#k-dost', '#k-pl', '#k-dane', None])}
     <div class="pusty" id="pusty" hidden><p>Koszyk jest pusty.</p><div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div></div>
     <div class="kg" data-pelny hidden>
       <div>
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         {SUG}
-        <div class="zamf dost-b"><fieldset form="zamowienie"><legend>Dostawa</legend>
+        <div class="zamf dost-b" id="k-dost"><fieldset form="zamowienie"><legend>Dostawa</legend>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
         </fieldset>
@@ -1080,13 +1118,21 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> <span style="white-space:nowrap">(pon.-pt. 9:00-18:00)</span></p>
       </div>
       <form class="zamf" id="zamowienie" novalidate>
-        <div class="konto">
+        <fieldset class="plf" id="k-pl"><legend>Płatność</legend>
+          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" value="przelew" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="pobranie" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" value="online" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="raty" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240 zł</span></small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl" value="paypo" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0 zł</small></span></label>
+          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" value="sklep" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
+        </fieldset>
+        <div class="konto" id="k-dane">
           <div class="dokr" role="radiogroup" aria-label="Sposób zakupu"><label><input type="radio" name="konto" value="gosc" checked>Zakupy bez rejestracji</label><label><input type="radio" name="konto" value="rej">Zarejestruj się i załóż konto</label></div>
           <div class="fv" id="rej" hidden><div class="r2"><label>Hasło<input type="password" name="h1" autocomplete="new-password"></label><label>Powtórz hasło<input type="password" name="h2" autocomplete="new-password"></label></div><small class="pod">Co najmniej 8 znaków. Loginem do konta będzie podany niżej e-mail.</small></div>
           <button type="button" class="lnk" id="log-t" aria-expanded="false">Masz już konto? Zaloguj się</button>
           <div class="fv" id="log" hidden><div class="r2"><label>E-mail<input type="email" name="le" autocomplete="username"></label><label>Hasło<input type="password" name="lh" autocomplete="current-password"></label></div><button type="button" class="dk" id="log-b">Zaloguj się</button><small class="pod" id="log-k" hidden>To podgląd sklepu: logowanie zadziała w docelowym sklepie.</small></div>
         </div>
-        <h2>Dane do zamówienia</h2>
+        <h2>Dane klienta</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
         <div data-adres><label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
@@ -1100,19 +1146,8 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
             <div class="r2"><label>Kod pocztowy<input type="text" name="fk" autocomplete="off"></label><label>Miejscowość<input type="text" name="fm" autocomplete="off"></label></div></div>
           </div>
         </fieldset>
-        <fieldset class="plf"><legend>Płatność</legend>
-          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240 zł</span></small></span></label>
-          <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0 zł</small></span></label>
-          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
-        </fieldset>
-        <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <p class="dz-f">Do zapłaty <b id="dozap-f">0 zł</b></p>
-        <button class="btn ciem" type="submit">Zamawiam i płacę</button>
-        <ul class="ufn"><li>Dostawa 0 zł</li><li>14 dni na zwrot</li><li>Gwarancja i serwis w całej Polsce</li><li>BLIK, karta, raty, PayPo</li></ul>
-        <p class="komunikat">To podgląd sklepu: po kliknięciu zobaczysz stronę potwierdzenia, ale zamówienie nigdzie nie zostanie wysłane.</p>
+        <button class="btn ciem" type="submit">Przejdź do podsumowania</button>
       </form>
     </div>
   </div>
@@ -1120,12 +1155,40 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
 STARE_JS = '<script>window.TREG_STARE=' + json.dumps({str(x['id']): x['stara'] for x in P if x.get('stara')}) + '</script>'   # klient 30.11 20:43: przekreslona cena regularna w koszyku
 zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz, None, STARE_JS))
 
+# --- podsumowanie zamowienia (klient 30.11 22:36): wszystko przed zlozeniem zamowienia, zgoda i przycisk z obowiazkiem zaplaty
+pods = f'''<section class="kosz-s" aria-labelledby="h1">
+  <div class="wrap">
+    <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../koszyk/">Koszyk</a> / Podsumowanie</nav>
+    <h1 id="h1">Podsumowanie zamówienia</h1>
+    {kroki(['ok', 'ok', 'ok', 'on'], ['../koszyk/#k-dost', '../koszyk/#k-pl', '../koszyk/#k-dane', None])}
+    <div class="pusty" id="ps-pusty" hidden><p>Brak danych zamówienia. Wróć do koszyka i uzupełnij dane.</p><div class="akc"><a class="btn ciem" href="../koszyk/">Wróć do koszyka</a></div></div>
+    <div class="kg psum" id="ps" hidden>
+      <div>
+        <div class="ps-h"><h2>Produkty</h2><a class="zm" href="../koszyk/">Zmień</a></div>
+        <ul id="ps-lista" aria-label="Produkty w zamówieniu"></ul>
+        <p class="razem"><span>Razem za produkty</span><span class="rz-c"><s id="ps-suma-st" hidden></s><b id="ps-suma">0 zł</b></span></p>
+        <p class="razem"><span id="ps-dost-n">Dostawa</span><b>0 zł</b></p>
+        <p class="razem" id="ps-prow-w" hidden><span id="ps-prow-n">Opłata za płatność</span><b id="ps-prow">0 zł</b></p>
+        <p class="razem dz"><span>Do zapłaty</span><b id="ps-dozap">0 zł</b></p>
+      </div>
+      <form class="zamf" id="ps-f" novalidate>
+        <div id="ps-dane"></div>
+        <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
+        <p class="dz-f">Do zapłaty <b id="ps-dozap-f">0 zł</b></p>
+        <button class="btn ciem" type="submit">Zamawiam i płacę</button>
+        <p class="ps-wr"><a href="../koszyk/#zamowienie">Wróć do koszyka</a></p>
+      </form>
+    </div>
+  </div>
+</section>'''
+zapisz('podsumowanie', podstrona('Podsumowanie zamówienia | TREG', 'Podsumowanie zamówienia w sklepie TREG przed jego złożeniem.', 'podsumowanie/', pods, None, STARE_JS))
+
 # --- potwierdzenie zamowienia (podglad: dane z koszyka w sessionStorage, nic nie jest wysylane)
 potw = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../koszyk/">Koszyk</a> / Potwierdzenie</nav>
     <h1 id="h1">Dziękujemy, zamówienie przyjęte</h1>
-    {kroki(4)}
+    {kroki(['ok', 'ok', 'ok', 'ok'], [None, None, None, None])}
     <div class="potw potw2">
       <div class="p-l">
         <h2 class="p-h">Podsumowanie zamówienia</h2>
@@ -1148,7 +1211,6 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>
           <dt id="p-uw-t" hidden>Uwagi</dt><dd id="p-uw" hidden>-</dd>
         </dl>
-        <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane, numer zamówienia jest przykładowy.</p>
       </div>
     </div>
     <div class="przel przel-w" id="p-przel" hidden><h3>Dane do przelewu</h3><div class="pw">
@@ -1218,7 +1280,7 @@ zapisz('o-firmie', podstrona('O firmie TREG z Bielska Podlaskiego: Aquaholm i AP
 
 # --- mapa strony
 sm = open('sitemap.xml', encoding='utf-8').read()
-for s in [x for x in STRONY if x not in ("zamowienie-przyjete/", "koszyk/")]:
+for s in [x for x in STRONY if x not in ("zamowienie-przyjete/", "koszyk/", "podsumowanie/")]:
     if BAZA + s not in sm: sm = sm.replace('</urlset>', f'<url><loc>{BAZA}{s}</loc></url>\n</urlset>')
 open('sitemap.xml', 'w', encoding='utf-8').write(sm)
 print('sklep ok', len(STRONY))

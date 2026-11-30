@@ -38,11 +38,11 @@
   var lista=d.getElementById('lista'),suma=d.getElementById('suma'),pusty=d.getElementById('pusty'),zam=d.getElementById('zamowienie');
   function rysuj(){if(!lista)return;var k=czytaj(),s=0,sr=0;lista.innerHTML='';
     k.forEach(function(p,i){s+=p.cena*p.il;var li=d.createElement('li');li.className='poz';
-      li.innerHTML='<a class="fz" href=""><img alt="" width="120" height="120" loading="lazy"></a><div class="op"><a class="nz" href=""></a><span class="cj"></span></div><div class="ilosc"><button type="button" data-z="-1" aria-label="Mniej">-</button><input type="number" min="1" aria-label="Ilość"><button type="button" data-z="1" aria-label="Więcej">+</button></div><b class="wr"></b><button type="button" class="us" aria-label="Usuń z koszyka">Usuń</button>';
+      li.innerHTML='<a class="fz" href=""><img alt="" width="120" height="120" loading="lazy"></a><div class="op"><a class="nz" href=""></a><span class="cj"></span></div><div class="ilosc"><button type="button" data-z="-1" aria-label="Mniej">-</button><input type="number" min="0" step="1" inputmode="numeric" aria-label="Ilość"><button type="button" data-z="1" aria-label="Więcej">+</button></div><b class="wr"></b><button type="button" class="us" aria-label="Usuń produkt" title="Usuń"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
       li.querySelector('.fz').href=p.url;li.querySelector('img').src=p.img;li.querySelector('.nz').href=p.url;li.querySelector('.nz').textContent=p.nazwa;
       var st=stara(p);li.querySelector('.cj').innerHTML=zl(p.cena)+(st?'<s>'+zl(st)+'</s>':'')+' / szt.';li.querySelector('input').value=p.il;li.querySelector('.wr').innerHTML=zl(p.cena*p.il)+(st?'<s>'+zl(st*p.il)+'</s>':'');sr+=(st||p.cena)*p.il;
-      li.querySelectorAll('[data-z]').forEach(function(z){z.onclick=function(){var k2=czytaj();k2[i].il=Math.max(1,k2[i].il+(+z.dataset.z));zapisz(k2);rysuj()}});
-      li.querySelector('input').onchange=function(){var k2=czytaj();k2[i].il=Math.max(1,parseInt(this.value,10)||1);zapisz(k2);rysuj()};
+      li.querySelectorAll('[data-z]').forEach(function(z){z.onclick=function(){var k2=czytaj();k2[i].il+=(+z.dataset.z);if(k2[i].il<1)k2.splice(i,1);zapisz(k2);rysuj()}});
+      li.querySelector('input').onchange=function(){var k2=czytaj(),v=Math.floor(Number(String(this.value).replace(',','.')));if(isNaN(v))v=k2[i].il;if(v<1)k2.splice(i,1);else k2[i].il=v;zapisz(k2);rysuj()};   /* klient 30.11 22:42: 0 (lub minus przy 1) usuwa pozycje */
       li.querySelector('.us').onclick=function(){var k2=czytaj();k2.splice(i,1);zapisz(k2);rysuj()};
       lista.appendChild(li)});
     suma.textContent=zl(s);var ss=d.getElementById('suma-st');if(ss){ss.hidden=!(sr>s);ss.textContent=zl(sr)}var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);var pz=zam&&zam.querySelector('input[name=pl]:checked');if(pz&&pz.dataset.prowN)d.getElementById('prow-n').textContent=etyk(pz);d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s);var df=d.getElementById('dozap-f');if(df)df.textContent=d.getElementById('dozap').textContent}
@@ -87,8 +87,56 @@
     var pr=prow(s,zam),dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};var o={nr:'TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000)),przelew:!!(pl&&pl.hasAttribute('data-przelew')),poz:k,suma:s,prow:pr,prown:etyk(pl),pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',odb:!!d.querySelector('input[name=dost][value=odbior]:checked')};
     o.konto=!!(f.konto&&zam.querySelector('input[name=konto]:checked').value==='rej');o.uw=(zam.elements.uw&&zam.elements.uw.value.trim())||'';
     if(f.dok){o.fv=zam.querySelector('input[name=dok]:checked').value==='faktura';if(o.fv){var fa=(!o.odb&&f.fsame.checked)?[f.u.value,(f.k.value+' '+f.m.value).trim()]:[f.fu.value,(f.fk.value+' '+f.fm.value).trim()];o.fvd=[f.fn.value,'NIP '+f.nip.value.replace(/[\s-]/g,'')].concat(fa).join(', ')}}o.adr=o.odb?'Sklep TREG, ul. 30 Lipca 2, 17-100 Bielsk Podlaski':[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ');
-    try{sessionStorage.setItem('treg-zam',JSON.stringify(o))}catch(x){}
-    zapisz([]);location.href=BAZA+'zamowienie-przyjete/'});
+    o.plv=pl?pl.value:'';o.plProw=pl&&pl.dataset.prow?pl.dataset.prow:'';o.plStala=pl&&pl.dataset.stala?pl.dataset.stala:'';
+    o.n=f.n.value;o.t=f.t.value;o.e=f.e.value;o.fn=f.fn?f.fn.value:'';o.nip=f.nip?f.nip.value.replace(/[\s-]/g,''):'';
+    /* klient 30.11 22:36: najpierw podsumowanie; dane formularza zachowane (bez hasel) do powrotu przyciskiem Zmien */
+    var stan={};[].forEach.call(zam.elements,function(i){if(!i.name||i.type==='password')return;if(i.type==='radio'){if(i.checked)stan[i.name]=i.value}else if(i.type==='checkbox')stan[i.name]=i.checked;else if(i.type!=='submit'&&i.type!=='button')stan[i.name]=i.value});
+    try{sessionStorage.setItem('treg-dane',JSON.stringify({o:o,stan:stan}))}catch(x){}
+    location.href=BAZA+'podsumowanie/'});
+  /* pasek krokow w koszyku (klient 30.11 22:40): Dostawa / Platnosc / Dane klienta odhaczane w miare wypelniania */
+  function postep(){var kr=d.getElementById('kroki2');if(!kr||!zam)return;
+    var ok=[!!d.querySelector('input[name=dost]:checked'),!!zam.querySelector('input[name=pl]:checked'),true];
+    if(typeof nipOk==='function')nipOk();if(typeof hasla==='function')hasla();
+    zam.querySelectorAll('#k-dane input[required],[data-adres] input[required],#fv input[required]').forEach(function(i){if(!i.closest('[hidden]')&&!i.checkValidity())ok[2]=false});
+    var akt=ok.indexOf(false);
+    kr.querySelectorAll('li').forEach(function(li,j){if(j>2)return;var st=ok[j]?'ok':(j===akt?'on':'');li.className=st;if(st==='on')li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}
+  if(zam){zam.addEventListener('input',postep);zam.addEventListener('change',postep);d.addEventListener('change',function(e){if(e.target.name==='dost')postep()})}
+  /* odtworzenie danych po powrocie z podsumowania */
+  if(zam){var dn=null;try{dn=JSON.parse(sessionStorage.getItem('treg-dane')||'null')}catch(x){}
+    if(dn&&dn.stan){var st=dn.stan;[].forEach.call(zam.elements,function(i){if(!i.name||!(i.name in st))return;if(i.type==='radio')i.checked=(i.value===st[i.name]);else if(i.type==='checkbox')i.checked=!!st[i.name];else if(i.type!=='password')i.value=st[i.name]});
+      dostawa();if(st.pl){var pr2=zam.querySelector('input[name=pl][value="'+st.pl+'"]');if(pr2&&!pr2.closest('[hidden]'))pr2.checked=true}dokument();konto();rysuj()}postep()}
+  var ps=d.getElementById('ps');
+  if(ps){var dn2=null;try{dn2=JSON.parse(sessionStorage.getItem('treg-dane')||'null')}catch(x){}
+    var kk=czytaj();
+    if(!dn2||!dn2.o||!kk.length){d.getElementById('ps-pusty').hidden=false}
+    else{ps.hidden=false;var o2=dn2.o,s2=0,sr2=0,ul=d.getElementById('ps-lista');
+      kk.forEach(function(p){s2+=p.cena*p.il;var st=stara(p);sr2+=(st||p.cena)*p.il;var li=d.createElement('li');li.className='poz';
+        li.innerHTML='<img alt="" width="96" height="96"><div class="op"><span class="nz"></span><span class="cj"></span></div><b class="wr"></b>';
+        li.querySelector('img').src=p.img;li.querySelector('.nz').textContent=p.nazwa;li.querySelector('.cj').innerHTML=p.il+' szt. x '+zl(p.cena)+(st?'<s>'+zl(st)+'</s>':'');li.querySelector('.wr').innerHTML=zl(p.cena*p.il)+(st?'<s>'+zl(st*p.il)+'</s>':'');ul.appendChild(li)});
+      var pr3=o2.plStala?+o2.plStala:(o2.plProw?Math.ceil(Math.round(s2*parseFloat(o2.plProw)*1000)/1000/100):0);
+      d.getElementById('ps-suma').textContent=zl(s2);var pss=d.getElementById('ps-suma-st');pss.hidden=!(sr2>s2);pss.textContent=zl(sr2);
+      d.getElementById('ps-dost-n').textContent=o2.odb?'Odbiór osobisty':'Dostawa: kurier (przesyłka paletowa)';
+      if(pr3){d.getElementById('ps-prow-w').hidden=false;d.getElementById('ps-prow-n').textContent=o2.prown;d.getElementById('ps-prow').textContent=zl(pr3)}
+      d.getElementById('ps-dozap').textContent=d.getElementById('ps-dozap-f').textContent=zl(s2+pr3);
+      var box=d.getElementById('ps-dane');
+      function sek(tyt,linie,href){var s=d.createElement('section');s.className='ps-s';var h=d.createElement('div');h.className='ps-h';var h3=d.createElement('h3');h3.textContent=tyt;var a=d.createElement('a');a.className='zm';a.href=href;a.textContent='Zmień';a.setAttribute('aria-label','Zmień: '+tyt);h.appendChild(h3);h.appendChild(a);s.appendChild(h);
+        linie.forEach(function(l){if(!l)return;var pp=d.createElement('p');if(typeof l==='object'){var sm=d.createElement('small');sm.textContent=l.m;pp.appendChild(sm)}else pp.textContent=l;s.appendChild(pp)});box.appendChild(s)}
+      var K='../koszyk/#zamowienie';
+      sek('Dane do zamówienia',[o2.n,o2.t,o2.e],K);
+      sek('Dostawa',o2.odb?['Odbiór osobisty: 0 zł','Sklep TREG, ul. 30 Lipca 2, 17-100 Bielsk Podlaski']:['Kurier: 0 zł, przesyłka paletowa',o2.adr],'../koszyk/');
+      sek('Płatność',[o2.pl,{m:pr3?'+ '+zl(pr3)+' ('+o2.prown.toLowerCase()+')':'Bez dodatkowych opłat'}],K);
+      sek('Dokument sprzedaży',o2.fv?['Faktura na firmę',o2.fvd]:['Paragon'],K);
+      sek('Konto',[o2.konto?'Zakładasz konto (login: '+o2.e+')':'Zakupy bez rejestracji'],K);
+      if(o2.uw)sek('Uwagi do zamówienia',[o2.uw],'../koszyk/');
+      var pf=d.getElementById('ps-f');
+      pf.addEventListener('change',function(e){if(e.target.type==='checkbox'&&e.target.checked)blad(e.target,false)});
+      pf.addEventListener('submit',function(e){e.preventDefault();var zg=pf.querySelector('.zg input');
+        if(!zg.checked){blad(zg,true);var lz=zg.closest('label'),er=pf.querySelector('.zg-err');if(!er){er=d.createElement('small');er.className='err zg-err';er.textContent='Zaakceptuj regulamin, aby złożyć zamówienie.';lz.insertAdjacentElement('afterend',er)}zg.focus();return}
+        var er2=pf.querySelector('.zg-err');if(er2)er2.remove();
+        var dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};o2.nr='TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000));
+        o2.poz=kk;o2.suma=s2;o2.prow=pr3;
+        try{sessionStorage.setItem('treg-zam',JSON.stringify(o2));sessionStorage.removeItem('treg-dane')}catch(x){}
+        zapisz([]);location.href=BAZA+'zamowienie-przyjete/'})}}
   var lp=d.getElementById('lista-p');
   if(lp){var o=null;try{o=JSON.parse(sessionStorage.getItem('treg-zam')||'null')}catch(x){}
     if(o&&o.poz&&o.poz.length){o.poz.forEach(function(p){var li=d.createElement('li');li.className='poz';li.style.gridTemplateColumns='64px minmax(0,1fr) auto';
