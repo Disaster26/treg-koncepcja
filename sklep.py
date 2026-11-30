@@ -334,8 +334,10 @@ def karty_opisu(ciag, p):
         if b.startswith('<h3') and 'class="red"' in b and nx.startswith('<div class="obok"') and re.search(r'^pas piersiowy|^zestaw promocyjny', t):
             zrzuc(); wy.append(karta_oferty(b, nx, PID[20530])); i += 2; continue
         if b.startswith('<div class="obok ob-n"') and re.search(r'łatwa do złożenia', _txt(b), re.I):
-            h3 = re.search(r'<h3.*?</h3>', b, re.S).group(0)
-            info.append(karta_info(h3, '', _figury(b)[:1], 'skladanie')); i += 1; continue
+            h3 = re.search(r'<h3(.*?)>(.*?)</h3>', b, re.S)
+            zd = re.sub(r'\s+', ' ', _txt(h3.group(2))).strip().rstrip('.') + '.'
+            # klient 30.11: karty wyrownane - krotki naglowek jak w pasku przejsc, zdanie klienta jako tekst
+            info.append(karta_info(f'<h3{h3.group(1)}>Składanie</h3>', f'<p>{E(zd)}</p>', _figury(b)[:1], 'skladanie')); i += 1; continue
         if b.startswith('<h3') and t.startswith('pakowanie'):
             j = i + 1; cial = []
             while j < len(ciag) and not ciag[j].startswith(('<h3', '<div class="media-s', '<div class="kk', '<div class="obok ob-n')):
