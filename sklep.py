@@ -729,9 +729,9 @@ def strona_produktu(p):
     </div>
   </div>
 </section>
+{nav_s}
 {sek_pod}
 {pas_ikon}
-{nav_s}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     {zakl}
