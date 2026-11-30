@@ -26,7 +26,7 @@ STYL_S = STYL_P.replace('</style>', '''
 .ile{margin:18px 0 0;color:var(--mut)}
 .siat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(16px,1.6vw,28px)}
 .kt{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
-.kt .f{display:block;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line)}
+.kt .f{display:block;aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
 .kt .f img{width:100%;height:100%;object-fit:contain}
 .kt .in{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .kt h2,.kt h3{font-size:1.12rem;line-height:1.3;font-weight:700;font-stretch:100%;letter-spacing:0;display:flex;gap:10px;align-items:baseline}.kt h2 .kw,.kt h3 .kw{flex:none}.kt h2 a,.kt h3 a{text-decoration:none;color:var(--ink);min-width:0}.kt h2 a:hover,.kt h3 a:hover{text-decoration:underline}
