@@ -159,6 +159,11 @@ STYL_S = STYL_P.replace('</style>', '''
 .kg .zamf input.bl{border-color:#b3261e;background:#fff8f7}.kg .zamf .zg.bl span{color:#b3261e}
 .kg .zamf .dz-f{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.kg .zamf .dz-f b{font-size:1.15rem}
 @media (min-width:1001px){.kg>div:first-child{position:sticky;top:calc(var(--hh) + 12px)}}
+@media (min-width:1001px){.kg .zamf .plf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px;align-items:stretch}.kg .zamf .plf .op-z{grid-column:1/-1}}
+/* paragon / faktura (klient 30.11 21:09) */
+.kg .zamf .dokr{display:flex;flex-wrap:wrap;gap:6px 22px}.kg .zamf .dokr label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;font-weight:500;cursor:pointer}.kg .zamf .dokr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.kg .zamf .fv{margin-top:6px;padding:4px 12px 12px;background:#fff;border:1px solid #e3e8ec}.kg .zamf .fv[hidden],.kg .zamf #fv-adr[hidden],.kg .zamf .fs[hidden]{display:none}
+.kg .zamf .fs{display:flex;gap:8px;align-items:center;font-size:.86rem;margin-top:10px}.kg .zamf .fs input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--ink)}
 @media (max-width:700px){.kosz-s .kroki{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kosz-s .kroki li{font-size:.68rem;gap:4px;padding-right:0;min-width:0;overflow-wrap:anywhere;min-height:34px;line-height:1.15}.kosz-s .kroki li::before{width:18px;height:18px;font-size:.68rem}}
 @media (max-width:480px){.kg .dokup li{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.kg .dokup img{width:56px;height:56px}}
 </style>''')
@@ -192,7 +197,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011l" defer></script>
+<script src="../koszyk.js?v=3011m" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -1025,7 +1030,16 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
         <div data-adres><label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
         <div class="r2"><label>Kod pocztowy<input type="text" name="k" autocomplete="postal-code" required></label><label>Miejscowość<input type="text" name="m" autocomplete="address-level2" required></label></div></div>
-        <fieldset><legend>Płatność</legend>
+        <fieldset class="dokf"><legend>Dokument sprzedaży</legend>
+          <div class="dokr"><label><input type="radio" name="dok" value="paragon" checked>Paragon</label><label><input type="radio" name="dok" value="faktura">Faktura na firmę</label></div>
+          <div class="fv" id="fv" hidden>
+            <div class="r2"><label>Nazwa firmy<input type="text" name="fn" autocomplete="organization"></label><label>NIP<input type="text" name="nip" inputmode="numeric" autocomplete="off" placeholder="10 cyfr"></label></div>
+            <label class="fs" id="fv-same-w"><input type="checkbox" name="fsame" checked><span>Adres firmy taki sam jak adres dostawy</span></label>
+            <div id="fv-adr" hidden><label>Adres firmy: ulica i numer<input type="text" name="fu" autocomplete="off"></label>
+            <div class="r2"><label>Kod pocztowy<input type="text" name="fk" autocomplete="off"></label><label>Miejscowość<input type="text" name="fm" autocomplete="off"></label></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="plf"><legend>Płatność</legend>
           <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew tradycyjny<small>Bez dodatkowych opłat. Dane do przelewu zostaną wysłane w wiadomości e-mail potwierdzającej zamówienie.</small></span></label>
           <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze<small data-kw>+ 0,00 zł</small></span></label>
           <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0,00 zł</small></span></label>
@@ -1059,6 +1073,8 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
+          <dt>Dokument</dt><dd id="p-dok">Paragon</dd>
+          <dt id="p-fv-t" hidden>Dane do faktury</dt><dd id="p-fv" hidden>-</dd>
           <dt id="p-prow-t" hidden>Opłata za płatność</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>

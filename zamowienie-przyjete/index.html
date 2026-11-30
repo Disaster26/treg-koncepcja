@@ -632,6 +632,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kg .zamf input.bl{border-color:#b3261e;background:#fff8f7}.kg .zamf .zg.bl span{color:#b3261e}
 .kg .zamf .dz-f{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.kg .zamf .dz-f b{font-size:1.15rem}
 @media (min-width:1001px){.kg>div:first-child{position:sticky;top:calc(var(--hh) + 12px)}}
+@media (min-width:1001px){.kg .zamf .plf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px;align-items:stretch}.kg .zamf .plf .op-z{grid-column:1/-1}}
+/* paragon / faktura (klient 30.11 21:09) */
+.kg .zamf .dokr{display:flex;flex-wrap:wrap;gap:6px 22px}.kg .zamf .dokr label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;font-weight:500;cursor:pointer}.kg .zamf .dokr input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.kg .zamf .fv{margin-top:6px;padding:4px 12px 12px;background:#fff;border:1px solid #e3e8ec}.kg .zamf .fv[hidden],.kg .zamf #fv-adr[hidden],.kg .zamf .fs[hidden]{display:none}
+.kg .zamf .fs{display:flex;gap:8px;align-items:center;font-size:.86rem;margin-top:10px}.kg .zamf .fs input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--ink)}
 @media (max-width:700px){.kosz-s .kroki{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kosz-s .kroki li{font-size:.68rem;gap:4px;padding-right:0;min-width:0;overflow-wrap:anywhere;min-height:34px;line-height:1.15}.kosz-s .kroki li::before{width:18px;height:18px;font-size:.68rem}}
 @media (max-width:480px){.kg .dokup li{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.kg .dokup img{width:56px;height:56px}}
 
@@ -1233,6 +1238,8 @@ body{font-size:15px}
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
+          <dt>Dokument</dt><dd id="p-dok">Paragon</dd>
+          <dt id="p-fv-t" hidden>Dane do faktury</dt><dd id="p-fv" hidden>-</dd>
           <dt id="p-prow-t" hidden>Opłata za płatność</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>
@@ -1275,7 +1282,7 @@ body{font-size:15px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button class="x" type="button" aria-label="Zamknij"></button><button class="p" type="button" aria-label="Poprzednie zdjęcie"></button><img alt=""><p></p><button class="n" type="button" aria-label="Następne zdjęcie"></button></div>
 <script>window.TREG_STARE={"20739": 199, "20530": 199, "20522": 800, "20189": 8990, "20187": 8990, "20185": 7290, "20183": 6790, "20181": 6790, "20179": 6790, "20177": 7290, "20175": 7290, "20145": 8990, "19555": 10900, "19552": 12900, "19550": 12900, "19105": 11900, "19103": 11900, "19101": 11900, "19099": 11900, "19097": 11900, "19095": 11900, "19093": 11250, "19091": 11250, "19089": 11250, "18306": 11250, "17918": 11900, "17916": 11900, "17913": 11900, "17908": 11900, "17905": 11900, "17899": 11900, "17880": 11900, "17871": 11900, "17827": 11250, "17695": 11250, "15845": 11900, "13835": 11250}</script>
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011l" defer></script>
+<script src="../koszyk.js?v=3011m" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
