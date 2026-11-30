@@ -282,9 +282,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js?v=3012f" defer></script>
-<script src="../koszyk.js?v=3012f" defer></script>
-<script src="../wa.js?v=3012f" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3012j" defer></script>
+<script src="../koszyk.js?v=3012j" defer></script>
+<script src="../wa.js?v=3012j" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -1152,6 +1152,9 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
     </div>
   </div>
 </section>'''
+_kj = open('koszyk.js', encoding='utf-8').read()
+_kj = re.sub(r'/\*STARE\*/var STARE0=.*?;/\*KONIEC\*/', lambda m: '/*STARE*/var STARE0=' + json.dumps({str(x['id']): x['stara'] for x in P if x.get('stara')}) + ';/*KONIEC*/', _kj, count=1)
+open('koszyk.js', 'w', encoding='utf-8', newline='\n').write(_kj)
 STARE_JS = '<script>window.TREG_STARE=' + json.dumps({str(x['id']): x['stara'] for x in P if x.get('stara')}) + '</script>'   # klient 30.11 20:43: przekreslona cena regularna w koszyku
 zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz, None, STARE_JS))
 

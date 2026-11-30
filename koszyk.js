@@ -11,26 +11,60 @@
   function opl(s,p){if(!p)return 0;if(p.dataset.stala)return +p.dataset.stala;return p.dataset.prow?Math.ceil(Math.round(s*parseFloat(p.dataset.prow)*1000)/1000/100):0}   /* klient 30.11 21:47: pelne zl, zaokraglenie w gore */
   function prow(s,f){return opl(s,f&&f.querySelector('input[name=pl]:checked'))}
   function etyk(p){return p&&p.dataset.prowN||''}   /* klient 30.11 20:46: bez procentu, tylko wyliczona kwota */
-  var STARE=window.TREG_STARE||{};function stara(p){var x=STARE[p.id];return x&&x>p.cena?x:0}
+  /*STARE*/var STARE0={"20739": 199, "20530": 199, "20522": 800, "20189": 8990, "20187": 8990, "20185": 7290, "20183": 6790, "20181": 6790, "20179": 6790, "20177": 7290, "20175": 7290, "20145": 8990, "19555": 10900, "19552": 12900, "19550": 12900, "19105": 11900, "19103": 11900, "19101": 11900, "19099": 11900, "19097": 11900, "19095": 11900, "19093": 11250, "19091": 11250, "19089": 11250, "18306": 11250, "17918": 11900, "17916": 11900, "17913": 11900, "17908": 11900, "17905": 11900, "17899": 11900, "17880": 11900, "17871": 11900, "17827": 11250, "17695": 11250, "15845": 11900, "13835": 11250};/*KONIEC*/
+  var STARE=window.TREG_STARE||STARE0;function stara(p){var x=STARE[p.id];return x&&x>p.cena?x:0}
   function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
   function licznik(k){var n=0;(k||czytaj()).forEach(function(p){n+=p.il});
     d.querySelectorAll('[data-licznik]').forEach(function(e){e.textContent=n;e.hidden=!n});
     d.querySelectorAll('.kosz').forEach(function(a){a.setAttribute('aria-label','Koszyk, produktów: '+n)})}
   function dodaj(p,il){var k=czytaj(),j=-1;k.forEach(function(x,i){if(x.id==p.id)j=i});
     if(j>=0)k[j].il+=il;else{p.il=il;k.push(p)}zapisz(k)}
-  var tost;
-  function pokaz(nazwa){
-    if(!tost){tost=d.createElement('div');tost.className='tost';tost.setAttribute('role','status');d.body.appendChild(tost);
-      var st=d.createElement('style');st.textContent='.tost{position:fixed;left:50%;bottom:22px;z-index:90;transform:translate(-50%,140%);width:min(560px,calc(100vw - 24px));background:#1e2124;color:#fff;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:transform .25s}.tost.on{transform:translate(-50%,0)}.tost p{flex:1 1 100%;margin:0;font-weight:600;line-height:1.35}.tost a,.tost button{font:700 .98rem Archivo,Arial,sans-serif;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;border:0;cursor:pointer;text-decoration:none}.tost a{background:#d7140f;color:#fff}.tost button{background:transparent;color:#fff;border:2px solid #5b636b}@media (prefers-reduced-motion:reduce){.tost{transition:none}}';d.head.appendChild(st)}
-    tost.innerHTML='';var p=d.createElement('p');p.textContent='Dodano do koszyka: '+nazwa;tost.appendChild(p);
-    var a=d.createElement('a');a.href=BAZA+'koszyk/';a.textContent='Przejdź do koszyka';tost.appendChild(a);
-    var b=d.createElement('button');b.type='button';b.textContent='Kupuj dalej';b.onclick=function(){tost.classList.remove('on')};tost.appendChild(b);
-    requestAnimationFrame(function(){tost.classList.add('on')});clearTimeout(tost._t);tost._t=setTimeout(function(){tost.classList.remove('on')},7000)}
+  /* okno "Dodano do koszyka" (klient 30.11 22:50-22:57): jasne, wieksze, ze zdjeciem, wartoscia koszyka i dokupem do biezni */
+  var DOK=[{id:20530,nazwa:'Pas piersiowy telemetryczny do pomiaru tętna',cena:125,slug:'pas-piersiowy-do-pomiaru-tetna',img:'img/p/20530-1-600.webp'},{id:20522,nazwa:'Zestaw dodatków do bieżni APV8000',cena:499,slug:'zestaw-dodatkow-do-biezni-apv8000',img:'img/p/20522-1-600.webp'}];
+  var okno,ost;
+  function zamknij(){if(!okno||okno.hidden)return;okno.classList.remove('on');okno.hidden=true;d.documentElement.style.overflow='';if(ost&&ost.focus)ost.focus()}
+  function pokaz(prod,il){
+    if(d.getElementById('lista'))return;   /* na stronie koszyka lista sama sie przelicza */
+    if(!okno){okno=d.createElement('div');okno.className='dod';okno.hidden=true;okno.innerHTML='<div class="dod-t" data-zamknij></div><div class="dod-o" role="dialog" aria-modal="true" aria-labelledby="dod-h" tabindex="-1"></div>';d.body.appendChild(okno);
+      var st=d.createElement('style');st.textContent='.dod{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}.dod[hidden]{display:none}.dod-t{position:absolute;inset:0;background:rgba(20,26,32,.5);opacity:0;transition:opacity .2s}.dod.on .dod-t{opacity:1}'+
+        '.dod-o{position:relative;display:flex;flex-direction:column;width:min(680px,100%);max-height:85vh;background:#fff;color:#1e2124;border:1px solid #d8dee4;box-shadow:0 18px 50px rgba(16,40,70,.22);transform:translateY(12px);opacity:0;transition:transform .2s,opacity .2s;font-family:Archivo,Arial,sans-serif}.dod.on .dod-o{transform:none;opacity:1}.dod-o:focus{outline:0}'+
+        '.dod-g{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-bottom:1px solid #e3e8ec}.dod-h{margin:0;font-size:.95rem;font-weight:700}'+
+        '.dod-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#1e2124;cursor:pointer;display:grid;place-items:center}.dod-x:hover{background:#eef1f4}'+
+        '.dod-p{flex:none;display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:center;padding:14px 18px}.dod-p img{width:160px;height:130px;object-fit:contain;background:#fff}'+
+        '.dod-p .nz{display:block;font-size:.98rem;font-weight:700;line-height:1.3}.dod-p .c{margin:4px 0 8px;color:#d7140f;font-size:1.1rem;font-weight:700}.dod-p .c s{color:#4d5862;font-weight:400;font-size:.8em;margin-left:8px}'+
+        '.dod-p dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem;line-height:1.4}.dod-p dt{color:#4d5862}.dod-p dd{margin:0}.dod-p .rz{font-weight:700;font-size:.95rem;color:#1e2124}'+
+        '.dod-a{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 16px}.dod-a a,.dod-a button{min-height:46px;display:flex;align-items:center;justify-content:center;font:700 .95rem Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}'+
+        '.dod-a button{background:#fff;color:#1e2124;border:2px solid #1e2124}.dod-a button:hover{background:#eef1f4}.dod-a a{background:#1e2124;color:#fff;border:2px solid #1e2124}.dod-a a:hover{background:#000}'+
+        '.dod-d{flex:0 1 auto;min-height:0;overflow:auto;padding:12px 18px 16px;border-top:1px solid #e3e8ec;background:#f6f8fa}.dod-d h3{margin:0 0 8px;font-size:.9rem;font-weight:700}.dod-d ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
+        '.dod-d li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"f n" "f c" "b b";gap:2px 10px;align-items:center;padding:8px;background:#fff;border:1px solid #e3e8ec}.dod-d img{grid-area:f;width:56px;height:56px;object-fit:contain}.dod-d .pr{position:absolute;top:4px;left:4px;background:#1e2124;color:#fff;font-size:.62rem;font-weight:700;padding:1px 4px}'+
+        '.dod-d .nz{grid-area:n;font-size:.8rem;line-height:1.25}.dod-d .cn{grid-area:c;font-size:.86rem;font-weight:700;color:#d7140f}.dod-d .cn s{color:#4d5862;font-weight:400;margin-left:5px;font-size:.85em}.dod-d button{grid-area:b;margin-top:6px;min-height:34px;border:1px solid #1e2124;background:#fff;font:600 .82rem Archivo,Arial,sans-serif;cursor:pointer}.dod-d button:hover{background:#1e2124;color:#fff}.dod-d button[disabled]{border-color:#2e7d32;color:#2e7d32;background:#fff;cursor:default}'+
+        '@media (max-width:600px){.dod{align-items:flex-end;padding:0}.dod-o{width:100%;max-height:92vh;transform:translateY(100%)}.dod-g{padding:6px 6px 6px 14px}.dod-h{font-size:.9rem}.dod-p{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px 14px}.dod-p img{width:100px;height:90px}.dod-p dl{font-size:.82rem}.dod-a{grid-template-columns:1fr;gap:8px;padding:0 14px 12px}.dod-a a{order:-1}.dod-d{padding:10px 14px 12px}.dod-d ul{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.dod-d li{flex:0 0 82%;scroll-snap-align:start}.dod-p .nz{font-size:.92rem}.dod-p dl{grid-template-columns:minmax(0,1fr) auto}.dod-p dd{white-space:nowrap;text-align:right}}'+
+        '@media (max-height:620px){.dod-d{display:none}}@media (max-height:520px){.dod-p img{display:none}.dod-p{grid-template-columns:1fr}}'+
+        '@media (prefers-reduced-motion:reduce){.dod-t,.dod-o{transition:none}}';d.head.appendChild(st);
+      okno.addEventListener('click',function(e){if(e.target.closest('[data-zamknij]'))zamknij()});
+      d.addEventListener('keydown',function(e){if(okno.hidden)return;if(e.key==='Escape'){zamknij();return}
+        if(e.key==='Tab'){var f=[].filter.call(okno.querySelectorAll('a,button:not([disabled])'),function(x){return x.offsetParent});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}})}
+    var o=okno.querySelector('.dod-o'),k=czytaj();
+    var stp=STARE[prod.id];stp=stp&&stp>prod.cena?stp:0;
+    o.innerHTML='<div class="dod-g"><p class="dod-h" id="dod-h">Produkt dodany poprawnie do Twojego koszyka</p><button type="button" class="dod-x" data-zamknij aria-label="Zamknij"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'+
+      '<div class="dod-p"><img alt="" width="160" height="130"><div><span class="nz"></span><p class="c"></p><dl><dt>Ilość produktów w Twoim koszyku:</dt><dd class="d-n"></dd><dt>Suma produktów:</dt><dd class="d-s"></dd><dt>Wysyłka:</dt><dd>Za darmo</dd><dt class="rz">Razem:</dt><dd class="rz d-r"></dd></dl></div></div>'+
+      '<div class="dod-a"><button type="button" data-zamknij>Kontynuuj zakupy</button><a href="'+BAZA+'koszyk/">Realizuj zamówienie</a></div>';
+    o.querySelector('.dod-p img').src=prod.img;o.querySelector('.dod-p .nz').textContent=prod.nazwa+(il>1?' ('+il+' szt.)':'');
+    o.querySelector('.dod-p .c').innerHTML=zl(prod.cena)+(stp?'<s>'+zl(stp)+'</s>':'');
+    function sumy(){var k2=czytaj(),n2=0,s2=0;k2.forEach(function(y){n2+=y.il;s2+=y.cena*y.il});o.querySelector('.d-n').textContent=n2;o.querySelector('.d-s').textContent=zl(s2);o.querySelector('.d-r').textContent=zl(s2)}
+    sumy();
+    if(/\/bieznia-/.test(prod.url||'')){var pr=DOK.filter(function(x){return !k.some(function(y){return y.id==x.id})});
+      if(pr.length){var dd=d.createElement('div');dd.className='dod-d';dd.innerHTML='<h3>Kupowane razem</h3><ul></ul>';var ul=dd.querySelector('ul');
+        pr.forEach(function(x){var li=d.createElement('li'),sx=STARE[x.id];li.innerHTML=(sx?'<span class="pr">Promocja</span>':'')+'<img alt="" width="56" height="56"><span class="nz"></span><span class="cn"></span><button type="button">Dodaj do koszyka</button>';
+          li.querySelector('img').src=BAZA+x.img;li.querySelector('.nz').textContent=x.nazwa;li.querySelector('.cn').innerHTML=zl(x.cena)+(sx?'<s>'+zl(sx)+'</s>':'');
+          li.querySelector('button').onclick=function(){dodaj({id:x.id,nazwa:x.nazwa,cena:x.cena,url:BAZA+x.slug+'/',img:BAZA+x.img},1);this.disabled=true;this.textContent='Dodano';sumy()};
+          ul.appendChild(li)});o.appendChild(dd)}}
+    ost=d.activeElement;okno.hidden=false;d.documentElement.style.overflow='hidden';requestAnimationFrame(function(){okno.classList.add('on');o.querySelector('.dod-a a').focus()})}
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kosz]');if(!b||!b.dataset.id)return;e.preventDefault();
     var il=1,pole=b.closest('.kup')&&d.getElementById('il');if(pole)il=Math.max(1,parseInt(pole.value,10)||1);
     dodaj({id:+b.dataset.id,nazwa:b.dataset.nazwa,cena:+b.dataset.cena,url:abs(b.dataset.url||location.href),img:abs(b.dataset.img||'')},il);
     var op=d.getElementById('pas');if(op&&op.checked&&b.closest('.kup')){dodaj({id:PAS.id,nazwa:PAS.nazwa,cena:PAS.cena,url:BAZA+'pas-piersiowy-do-pomiaru-tetna/',img:BAZA+'img/p/20530-1-600.webp'},1)}
-    pokaz(b.dataset.nazwa);if(lista)rysuj()});
+    pokaz({id:+b.dataset.id,nazwa:b.dataset.nazwa,cena:+b.dataset.cena,url:abs(b.dataset.url||location.href),img:abs(b.dataset.img||'')},il);if(lista)rysuj()});
   licznik();
   window.addEventListener('storage',function(e){if(e.key===KL){licznik();rysuj()}});
 
