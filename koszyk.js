@@ -41,8 +41,8 @@
       li.querySelector('input').onchange=function(){var k2=czytaj();k2[i].il=Math.max(1,parseInt(this.value,10)||1);zapisz(k2);rysuj()};
       li.querySelector('.us').onclick=function(){var k2=czytaj();k2.splice(i,1);zapisz(k2);rysuj()};
       lista.appendChild(li)});
-    suma.textContent=zl(s);var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);var pz=zam&&zam.querySelector('input[name=pl]:checked');if(pz&&pz.dataset.prowN)d.getElementById('prow-n').textContent=pz.dataset.prowN+' (1,4835%)';d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s)}
-    d.querySelectorAll('[data-prow-kw]').forEach(function(e){e.textContent=s?': '+zl2(Math.round(s*1.4835)/100):''});pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
+    suma.textContent=zl(s);var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);var pz=zam&&zam.querySelector('input[name=pl]:checked');if(pz&&pz.dataset.prowN)d.getElementById('prow-n').textContent=pz.dataset.prowN+' (1,55%)';d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s)}
+    d.querySelectorAll('[data-prow-kw]').forEach(function(e){e.textContent=s?': '+zl2(Math.round(s*1.55)/100):''});pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
     /* sugerowane do biezni: zestaw dodatkow i pas piersiowy (jak w koszyku aquaholm.pl) */
     var sg=d.getElementById('sug');if(sg){var bz=k.some(function(p){return /\/bieznia-/.test(p.url||'')}),n=0;
       sg.querySelectorAll('[data-sug]').forEach(function(a){var jest=k.some(function(p){return p.id==a.dataset.sug});a.hidden=jest;if(!jest)n++});sg.hidden=!(bz&&n)}}
@@ -60,6 +60,6 @@
     if(o&&o.poz&&o.poz.length){o.poz.forEach(function(p){var li=d.createElement('li');li.className='poz';li.style.gridTemplateColumns='84px minmax(0,1fr) auto';
         li.innerHTML='<img alt="" width="84" height="68" style="width:84px;height:68px"><div class="op"><span class="nz"></span><span class="cj"></span></div><b class="wr"></b>';
         li.querySelector('img').src=p.img;li.querySelector('.nz').textContent=p.nazwa;li.querySelector('.cj').textContent=p.il+' szt. x '+zl(p.cena);li.querySelector('.wr').textContent=zl(p.cena*p.il);lp.appendChild(li)});
-      d.getElementById('p-suma').textContent=zl(o.suma);if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,4835%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
+      d.getElementById('p-suma').textContent=zl(o.suma);if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,55%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
     else{var li=d.createElement('li');li.style.padding='14px 0';li.textContent='Tu pojawi się lista zamówionych produktów. Dodaj produkt do koszyka i złóż zamówienie, żeby zobaczyć przykład.';lp.appendChild(li)}}
 })();
