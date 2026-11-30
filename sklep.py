@@ -259,9 +259,9 @@ function tab(i,f){sk.forEach(function(x,j){x.open=j===i});tb.forEach(function(b,
 tb.forEach(function(b,i){b.addEventListener('click',function(){tab(i)});b.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tb.length)%tb.length,1)}})});
 function tryb(){if(mq.matches){var o=-1;sk.forEach(function(x,j){if(o<0&&x.open)o=j});tab(o<0?0:o)}else sk.forEach(function(x){x.open=true})}
 if(mq.addEventListener)mq.addEventListener('change',tryb);tryb()}
-/* opis: domyslnie zwiniety (ok. 9 linii, wygaszenie), "Rozwiń pełen opis" / "Zwiń opis" (klient 30.11) */
+/* opis: domyslnie zwiniety (ok. 9 linii, wygaszenie), "Zobacz pełny opis" / "Zwiń opis" (klient 30.11) */
 var ot=d.getElementById('opis-t'),rz=d.getElementById('rozw');if(ot&&rz){var rzs=rz.querySelector('span');
-function ust(z){ot.classList.toggle('zw',z);rz.classList.toggle('up',!z);rz.setAttribute('aria-expanded',!z);rzs.textContent=z?'Rozwiń pełen opis':'Zwiń opis'}
+function ust(z){ot.classList.toggle('zw',z);rz.classList.toggle('up',!z);rz.setAttribute('aria-expanded',!z);rzs.textContent=z?'Zobacz pełny opis':'Zwiń opis'}
 ot.classList.add('zw');if(ot.scrollHeight>ot.clientHeight+40){rz.hidden=false;ust(true)}else ot.classList.remove('zw');
 rz.addEventListener('click',function(){var z=!ot.classList.contains('zw');ust(z);if(z){var r=d.getElementById('opis').getBoundingClientRect().top;if(r<0)scrollBy({top:r-90,behavior:'instant'})}});
 function hs(){var h=location.hash&&d.getElementById(location.hash.slice(1));if(h&&ot.contains(h)&&ot.classList.contains('zw')){ust(false);setTimeout(function(){h.scrollIntoView()},30)}}addEventListener('hashchange',hs);hs();d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),h=a&&d.getElementById(a.getAttribute('href').slice(1));if(h&&ot.contains(h)&&ot.classList.contains('zw')){e.preventDefault();ust(false);history.replaceState(null,'',a.getAttribute('href'));setTimeout(function(){h.scrollIntoView({behavior:'smooth'})},30)}});
@@ -612,7 +612,7 @@ def strona_produktu(p):
     info.append(('Kategoria', f'<a href="../{kat[0]}/">{kat[1]}</a>'))
     # klient 28.11 22:40: sekcja Informacje dodatkowe usunieta
     zakl = ''
-    # klient 30.11 (WA, zrzut): "Opis produktu" z marka po prawej, opis zwiniety z wygaszeniem i przycisk "Rozwiń pełen opis" / "Zwiń opis"
+    # klient 30.11 (WA, zrzut): "Opis produktu" z marka po prawej, opis zwiniety z wygaszeniem i przycisk "Zobacz pełny opis" / "Zwiń opis"
     CHV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
     # 30.11 (koordynacja): zwiniety tylko TEKST opisu; tabela na gorze zawsze widoczna, a sekcje pod tekstem
     # (ramki promocji, Pas piersiowy, Filmy, Galeria, Prezentowana bieżnia, Pakowanie / w wannach od filmow) zawsze widoczne
