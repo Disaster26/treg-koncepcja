@@ -36,6 +36,9 @@ STYL_S = STYL_P.replace('</style>', '''
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.zamf .op-z>span{font-weight:800}
+.kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
+@media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
 .gl .duze{aspect-ratio:auto;min-height:clamp(260px,34vw,620px);display:flex;align-items:center;justify-content:center}
 .gl .duze img{width:auto;max-width:100%;height:auto;max-height:min(70vh,760px);object-fit:contain}
@@ -60,8 +63,8 @@ STYL_S = STYL_P.replace('</style>', '''
 .kosz-s h1{font-size:clamp(32px,3vw,54px);font-stretch:92%}
 .kg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:26px}
 #lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.poz{display:grid;grid-template-columns:120px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.poz img{width:120px;height:96px;object-fit:contain;background:#fff}
+.poz{display:grid;grid-template-columns:160px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.poz img{width:160px;height:128px;object-fit:contain;background:#fff}
 .poz .nz{font-weight:700;color:var(--ink);text-decoration:none}.poz .nz:hover{text-decoration:underline}
 .poz .cj{display:block;color:var(--mut);font-size:.93rem;margin-top:4px}
 .poz .ilosc{display:flex;border:2px solid var(--ink)}.poz .ilosc button{width:40px;border:0;background:#fff;font-size:1.2rem;cursor:pointer}
@@ -401,8 +404,8 @@ var t=d.getElementById('ptor');if(t&&!matchMedia('(prefers-reduced-motion: reduc
 t.addEventListener('mouseenter',function(){st=true});t.addEventListener('mouseleave',function(){st=false});
 t.addEventListener('touchstart',function(){dt=Date.now()},{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){wid=e[0].isIntersecting},{threshold:.2}).observe(t);
-setInterval(function(){if(st||!wid||d.hidden||Date.now()-dt<6000||t.scrollWidth<=t.clientWidth+4)return;var k=t.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20);
-if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:k,behavior:'smooth'})},2200)}
+var krok=function(){if(st||!wid||d.hidden||Date.now()-dt<6000||t.scrollWidth<=t.clientWidth+4)return;var k=t.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20);
+if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:k,behavior:'smooth'})};setTimeout(krok,1200);setInterval(krok,2200)}
 /* klient 30.11 13:33: wyrazne powiekszenie zdjec po najechaniu (komputer): warstwa nad trescia ok. 1,7x, z cieniem, w granicach ekranu i rozdzielczosci pliku; klik = lightbox */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){d.documentElement.classList.add('js-zoom');var zw=null,zt=null;
 function zdejmij(){clearTimeout(zt);if(zw){var x=zw;zw=null;x.style.opacity='0';x.style.transform='scale(.75)';setTimeout(function(){x.remove()},180)}}
@@ -862,9 +865,9 @@ def strona_produktu(p):
     </div>
   </div>
 </section>
-{nav_s}
 {sek_pod}
 {pas_ikon}
+{nav_s}
 <section class="opis-s{bz}" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     {zakl}
@@ -951,8 +954,9 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
         <p class="razem"><span>Dostawa kurierem</span><b>0 zł, transport gratis</b></p>
-        <p class="razem" id="prow-w" hidden><span>Prowizja za płatność (1,4835%)</span><b id="prow">0 zł</b></p>
+        <p class="razem" id="prow-w" hidden><span id="prow-n">Opłata za płatność (1,4835%)</span><b id="prow">0 zł</b></p>
         <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
+        {SUG}
         <p class="uw">Transport gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
       <form class="zamf" id="zamowienie">
@@ -965,18 +969,17 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
         </fieldset>
         <fieldset><legend>Płatność</legend>
-          <label class="op"><input type="radio" name="pl" checked data-prow="1.4835"><span>Płatność online: BLIK, przelew, karta<small>Prowizja 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
+          <label class="op op-z"><input type="radio" name="pl" checked><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat.</small></span></label>
+          <label class="op op-z"><input type="radio" name="pl" data-prow="1.4835" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
+          <label class="op"><input type="radio" name="pl" data-prow="1.4835" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
           <label class="op"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
-          <label class="op"><input type="radio" name="pl"><span>Przelew tradycyjny</span></label>
-          <label class="op"><input type="radio" name="pl" data-prow="1.4835"><span>Płatność przy odbiorze (za pobraniem)<small>Prowizja 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
         <p class="komunikat">To podgląd sklepu: po kliknięciu zobaczysz stronę potwierdzenia, ale zamówienie nigdzie nie zostanie wysłane.</p>
       </form>
     </div>
-    {SUG}
   </div>
 </section>'''
 zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz))
@@ -995,7 +998,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
-          <dt id="p-prow-t" hidden>Prowizja za płatność (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
+          <dt id="p-prow-t" hidden>Opłata za płatność (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
@@ -1046,7 +1049,7 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Płatność online: BLIK, przelew, karta: prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li><li>Przelew bankowy.</li><li>Płatność przy odbiorze gotówką (przy dostawie kurierem, za pobraniem): prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li></ul>
+<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,4835% wartości zamówienia, doliczana w koszyku.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,4835% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li></ul>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>

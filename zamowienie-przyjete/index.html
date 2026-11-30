@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tel{font-weight:800;white-space:nowrap;text-decoration:none;font-size:1.08rem;line-height:1.15}
 .tel span{display:block;font-size:.74rem;font-weight:600;color:var(--mut)}
 .burger,.mtel{display:none}
-.kosz{position:relative;display:inline-grid;place-items:center;width:46px;height:46px;color:var(--ink);flex:none}.kosz svg{width:26px;height:26px}
+.kosz{position:relative;display:inline-grid;place-items:center;width:54px;height:54px;color:var(--ink);flex:none}.kosz svg{width:34px;height:34px}
 .lk{position:absolute;top:1px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--apv);color:#fff;font:700 .74rem/20px Archivo,Arial,sans-serif;text-align:center}.lk[hidden]{display:none}
 @media (max-width:1500px){.menu a.mx{display:none}}
 @media (max-width:1240px){.tel span{display:none}}
@@ -512,6 +512,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.zamf .op-z>span{font-weight:800}
+.kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
+@media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
 .gl .duze{aspect-ratio:auto;min-height:clamp(260px,34vw,620px);display:flex;align-items:center;justify-content:center}
 .gl .duze img{width:auto;max-width:100%;height:auto;max-height:min(70vh,760px);object-fit:contain}
@@ -536,8 +539,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kosz-s h1{font-size:clamp(32px,3vw,54px);font-stretch:92%}
 .kg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:26px}
 #lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.poz{display:grid;grid-template-columns:120px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.poz img{width:120px;height:96px;object-fit:contain;background:#fff}
+.poz{display:grid;grid-template-columns:160px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.poz img{width:160px;height:128px;object-fit:contain;background:#fff}
 .poz .nz{font-weight:700;color:var(--ink);text-decoration:none}.poz .nz:hover{text-decoration:underline}
 .poz .cj{display:block;color:var(--mut);font-size:.93rem;margin-top:4px}
 .poz .ilosc{display:flex;border:2px solid var(--ink)}.poz .ilosc button{width:40px;border:0;background:#fff;font-size:1.2rem;cursor:pointer}
@@ -1072,6 +1075,11 @@ body{font-size:15px}
 .ikony .ik,.ikony li:nth-child(even) .ik{background:none;color:var(--aq)}
 .bz .ikony .ik,.ikony-w.bz .ikony .ik,.ikony-w.bz .ikony li:nth-child(even) .ik{color:var(--apv)}
 .ikony .ik::before{display:none}
+/* Podobne produkty: wyrazne podswietlenie kafla po najechaniu (klient 30.11 16:09) */
+.pk{transition:border-color .2s,box-shadow .2s}
+.pk:hover,.pk:focus-within{border-color:var(--ink);box-shadow:0 8px 22px rgba(16,24,32,.14)}
+.pk:hover h3 a{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
 /* karty sekcji opisu: Gratisy, Pas piersiowy / Zestaw promocyjny */
 .kk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(32px,3vw,48px);background:#fff;border:1px solid var(--line)}
 .kk-t{padding:32px;min-width:0}
@@ -1169,7 +1177,7 @@ body{font-size:15px}
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
-          <dt id="p-prow-t" hidden>Prowizja za płatność (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
+          <dt id="p-prow-t" hidden>Opłata za płatność (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>

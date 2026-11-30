@@ -896,6 +896,11 @@ body{font-size:15px}
 .ikony .ik,.ikony li:nth-child(even) .ik{background:none;color:var(--aq)}
 .bz .ikony .ik,.ikony-w.bz .ikony .ik,.ikony-w.bz .ikony li:nth-child(even) .ik{color:var(--apv)}
 .ikony .ik::before{display:none}
+/* Podobne produkty: wyrazne podswietlenie kafla po najechaniu (klient 30.11 16:09) */
+.pk{transition:border-color .2s,box-shadow .2s}
+.pk:hover,.pk:focus-within{border-color:var(--ink);box-shadow:0 8px 22px rgba(16,24,32,.14)}
+.pk:hover h3 a{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
 /* karty sekcji opisu: Gratisy, Pas piersiowy / Zestaw promocyjny */
 .kk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(32px,3vw,48px);background:#fff;border:1px solid var(--line)}
 .kk-t{padding:32px;min-width:0}
