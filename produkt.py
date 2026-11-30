@@ -285,9 +285,9 @@ if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(e
 ['opis','parametry','filmy','dostawa','opinie','podobne'].forEach(function(id){{var s=d.getElementById(id);if(s)io.observe(s)}})}}
 }})();
 </script>
-<script src="../app.js?v=3011t" defer></script>
-<script src="../koszyk.js?v=3011t" defer></script>
-<script src="../wa.js?v=3011t" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3011u" defer></script>
+<script src="../koszyk.js?v=3011u" defer></script>
+<script src="../wa.js?v=3011u" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
