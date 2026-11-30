@@ -126,10 +126,10 @@ def tokeny(el, fmt, out):
         n = c.name
         if n == 'br': out.append(('br',)); continue
         if n == 'img':
-            out.append(('img', c.get('src', ''), c.get('width'), ' '.join(c.get('class') or []))); continue
+            out.append(('img', c.get('src', ''), c.get('width'))); continue
         if n == 'iframe':
             m = re.search(r'embed/([\w-]{11})', c.get('src', ''))
-            if m: out.append(('yt', m.group(1), c.get('title', ''), c.get('width'), c.get('height'))); continue
+            if m: out.append(('yt', m.group(1), c.get('title', ''))); continue
         if n in ('p', 'div') and out: out.append(('br',))
         f = set(fmt)
         if n in ('strong', 'b'): f.add('b')
@@ -242,10 +242,10 @@ def opis_bloki(o, sl_url, alt):
             if 'promocja-2-' in src: zamknij_img(); out.append(('ikony',)); pusty = 0; continue
             if 'texland.pl' in src and 'promocja' in src: zamknij_img(); out.append(('promo',)); pusty = 0; continue
             if src not in MAPA: continue
-            img_rzad.append((src, w[2], w[3] if len(w) > 3 else '')); pusty = 0; nr_l = 0; continue
+            img_rzad.append((src, w[2])); pusty = 0; nr_l = 0; continue
         zamknij_img()
         if w[0] == 'yt':
-            out.append(('yt', w[1], w[2], w[3], w[4])); pusty = 0; nr_l = 0; continue
+            out.append(('yt', w[1], w[2])); pusty = 0; nr_l = 0; continue
         h, t, cb, red = linia_html(w[1], sl_url)
         if not t: continue
         if pusty >= 2 or poprz is None: nr_l = 0
@@ -313,24 +313,30 @@ def opis_bloki(o, sl_url, alt):
             html.append(f'<h3{" class=\"red\"" if x[2] else ""}>{nowosc(x[1])}</h3>'); i += 1; continue
         if x[0] == 'ikony': html.append(pasek_ikon()); i += 1; continue
         if x[0] == 'promo': html.append('<p class="promo">Promocja</p>'); i += 1; continue
-        if x[0] == 'yt':
-            # film w miejscu i rozmiarze jak na aquaholm.pl (plakat, YouTube po kliknieciu)
-            yid, tyt = x[1], (zdanie(x[2]) if caps(x[2]) else x[2])
-            fw = int(re.sub(r'\D', '', str(x[3] or '')) or 600); fh = int(re.sub(r'\D', '', str(x[4] or '')) or 450)
-            pz = obraz_yt(yid)
-            html.append(f'<figure class="of-v" style="max-width:{fw}px"><button class="fa" type="button" data-yt="{yid}" aria-label="Odtwórz film: {E(tyt)}" style="aspect-ratio:{fw}/{fh};--fh:{fh}px">'
-                        f'<img src="../img/o/{pz[0]}" width="{pz[1]}" height="{pz[2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button></figure>')
-            i += 1; continue
-        if x[0] == 'img':
-            fig = ''
-            for src, w, kl in x[1]:
-                n, sw, sh = obraz(src)
-                W = int(re.sub(r'\D', '', str(w or '')) or 0) or sw
-                W = min(W, sw)
-                fig += (f'<button type="button" class="oi of-i" data-lb="../img/o/{n}" aria-label="Powiększ zdjęcie" style="width:{W}px{';display:block;margin:0 auto' if 'aligncenter' in kl else ''}">'
-                        f'<img src="../img/o/{n}" width="{sw}" height="{sh}" loading="lazy" decoding="async" alt="{E(alt)}"></button>')
-            html.append(f'<p class="of-r">{fig}</p>')
-            i += 1; continue
+        if x[0] in ('yt', 'img'):
+            # zdjecia, rysunki i filmy stojace obok siebie -> rowna siatka po 2 w rzedzie
+            kom = []
+            while i < len(el) and el[i][0] in ('yt', 'img'):
+                y = el[i]
+                if y[0] == 'yt':
+                    yid, tyt = y[1], (zdanie(y[2]) if caps(y[2]) else y[2])
+                    p = obraz_yt(yid)
+                    kom.append(f'<figure class="mk mf"><button class="fa" type="button" data-yt="{yid}" aria-label="Odtwórz film: {E(tyt)}">'
+                               f'<img src="../img/o/{p[0]}" width="{p[1]}" height="{p[2]}" loading="lazy" decoding="async" alt=""><span class="od" aria-hidden="true"></span></button></figure>')
+                else:
+                    for src, w in y[1]:
+                        n, sw, sh = obraz(src)
+                        kom.append(f'<figure class="mk"><button type="button" class="oi" data-lb="../img/o/{n}" aria-label="Powiększ zdjęcie">'
+                                   f'<img src="../img/o/{n}" width="{sw}" height="{sh}" style="max-width:min(100%,{sw}px);max-height:min(100%,{sh}px)" loading="lazy" decoding="async" alt="{E(alt)}"></button></figure>')
+                i += 1
+            if len(kom) > 2:
+                # pierwszy rzad widoczny, reszta po kliknieciu (bez "tasiemca")
+                filmy = all('class="mk mf"' in x for x in kom[2:])
+                kom = kom[:2] + [x.replace('<figure class="mk', '<figure class="ukr mk', 1) for x in kom[2:]]
+                tekst = 'Zobacz więcej filmów' if filmy else 'Zobacz więcej zdjęć'
+                html.append('<div class="siatka zw">' + ''.join(kom) + '</div>'
+                            f'<button type="button" class="wiecej" data-wiecej="{tekst}" aria-expanded="false">{tekst} <span>(+{len(kom) - 2})</span></button>'); continue
+            html.append(f'<div class="siatka{" jeden" if len(kom) == 1 else ""}">' + ''.join(kom) + '</div>'); continue
         i += 1
     return bez_powtorzen(scal_tabele(html))
 
@@ -716,56 +722,6 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .fa .od::after,.siatka .fa .od::after{width:30px;height:30px;left:-9px;top:-9px}
 @media (max-width:640px){.media-s .fa .od,.siatka .fa .od{width:64px;height:64px}}
 
-/* opis 1:1 jak na aquaholm.pl: kontener 1140, z lewej pozycja "Opis" (200 px), kolumna opisu 600 px */
-.opis-s>.wrap{width:min(var(--w),1140px)}
-@media (min-width:901px){
-.opis-s>.wrap{display:grid;grid-template-columns:200px minmax(0,600px);column-gap:22px;align-items:start}
-.op-nav{display:block;padding-top:6px}
-.op-nav span{display:block;padding:12px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1rem}
-.op-h{font-size:28px;font-weight:500;margin:0 0 18px}
-}
-@media (max-width:900px){.op-nav{display:none}}
-.opis{font-size:1rem}
-.opis p,.opis li{text-align:left;hyphens:manual;-webkit-hyphens:manual;line-height:1.6}
-.opis p{margin-top:0;margin-bottom:0}
-.opis .of-r,.opis .of-v,.opis .ikony,.opis table.par,.opis .ol,.opis .wyr,.opis > p{margin-top:22px}
-.opis h3,.opis h3[data-p]{font-size:1rem!important;font-weight:700;margin-top:22px;padding-top:0;border-top:0;line-height:1.5}
-.opis h3 + p,.opis h3 + .ol,.opis h3 + table.par,.opis h3 + .wyr,.opis h3 + .of-r{margin-top:2px}
-.opis h3:first-child{margin-top:0}
-.opis .wyr{background:none;border-left:0;padding:0;color:#d7140f}
-.opis .wyr p:first-child{margin-top:0}
-.opis h3.red{color:#d7140f}
-.opis .of-r{line-height:0;font-size:0}
-.opis .of-i{display:inline-block;vertical-align:bottom;max-width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.opis .of-i img{display:block;width:100%;height:auto}
-.opis .of-v{width:100%;margin-left:0;margin-right:0}
-.opis .of-v .fa{position:relative;display:block;width:100%;height:auto;background:#000;overflow:hidden}
-.opis .of-v .fa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
-.opis .of-v .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.opis .of-v .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:72px;height:72px}
-.opis .of-v .od::before{border-width:13px 0 13px 20px;margin-left:6px}
-.opis .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.opis .ikony li{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:6px;font-size:.74rem;line-height:1.2;border-top-width:3px}
-.opis .ikony .ik{width:40px;height:40px}.opis .ikony .ik svg{width:22px;height:22px}.opis .ikony .ik::before{display:none}
-@media (max-width:560px){.opis .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.opis .promo{margin-top:22px;margin-bottom:0}
-.opis .par th{width:46%}
-
-@media (min-width:901px){.opis .of-v .fa{aspect-ratio:auto!important;height:var(--fh)}}
-.opis .of-v .fa img{object-fit:contain;opacity:1}
-
-/* tekst opisu zwarty jak na aquaholm.pl (15 px, linie bez duzych odstepow) */
-.opis,.opis p,.opis li,.opis .par th,.opis .par td,.opis .wyr{font-size:15px;line-height:1.5}
-.opis > p,.opis .wyr p{margin-top:6px}
-.opis h3 + p{margin-top:2px}
-.opis .ol{margin-top:6px}
-.opis .ol li{padding:0 0 0 16px;border-bottom:0}
-.opis ul.ol li::before{content:"–";background:none;width:auto;height:auto;left:0;top:0}
-.opis table.par{margin-top:8px}
-.opis .par th,.opis .par td{padding:3px 10px}
-
-@media (max-width:900px){.opis .of-i{width:100%!important;margin:0!important}}
-
 /* przycisk odtwarzania: zawsze na srodku miniatury filmu, bez dodatkowego kwadratu w rogu */
 .fa .od,.ft .fr .fa .od,.fl .reszta .fa .od{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
 .fa .od::after{display:none}
@@ -783,4 +739,9 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .zak .war{order:6;margin-top:14px}
 .war-t{font-size:1rem}
 .war-l a[aria-current]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* klient 28.11 22:38: zdjecia opisu jednego rozmiaru - pojedyncze zdjecie jak kafel siatki po 2 w rzedzie */
+.opis .siatka.jeden{max-width:calc((100% - 32px) * .4);margin-left:0;margin-right:auto}
+@media (max-width:640px){.opis .siatka.jeden{max-width:none}}
+@media (hover:hover){.obok .ob-f .mk:hover .oi img{transform:scale(1.12)}.obok .ob-f .oi img{transition:transform .3s}}
 '''

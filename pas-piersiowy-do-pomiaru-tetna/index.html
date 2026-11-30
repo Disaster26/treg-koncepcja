@@ -879,56 +879,6 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .fa .od::after,.siatka .fa .od::after{width:30px;height:30px;left:-9px;top:-9px}
 @media (max-width:640px){.media-s .fa .od,.siatka .fa .od{width:64px;height:64px}}
 
-/* opis 1:1 jak na aquaholm.pl: kontener 1140, z lewej pozycja "Opis" (200 px), kolumna opisu 600 px */
-.opis-s>.wrap{width:min(var(--w),1140px)}
-@media (min-width:901px){
-.opis-s>.wrap{display:grid;grid-template-columns:200px minmax(0,600px);column-gap:22px;align-items:start}
-.op-nav{display:block;padding-top:6px}
-.op-nav span{display:block;padding:12px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1rem}
-.op-h{font-size:28px;font-weight:500;margin:0 0 18px}
-}
-@media (max-width:900px){.op-nav{display:none}}
-.opis{font-size:1rem}
-.opis p,.opis li{text-align:left;hyphens:manual;-webkit-hyphens:manual;line-height:1.6}
-.opis p{margin-top:0;margin-bottom:0}
-.opis .of-r,.opis .of-v,.opis .ikony,.opis table.par,.opis .ol,.opis .wyr,.opis > p{margin-top:22px}
-.opis h3,.opis h3[data-p]{font-size:1rem!important;font-weight:700;margin-top:22px;padding-top:0;border-top:0;line-height:1.5}
-.opis h3 + p,.opis h3 + .ol,.opis h3 + table.par,.opis h3 + .wyr,.opis h3 + .of-r{margin-top:2px}
-.opis h3:first-child{margin-top:0}
-.opis .wyr{background:none;border-left:0;padding:0;color:#d7140f}
-.opis .wyr p:first-child{margin-top:0}
-.opis h3.red{color:#d7140f}
-.opis .of-r{line-height:0;font-size:0}
-.opis .of-i{display:inline-block;vertical-align:bottom;max-width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.opis .of-i img{display:block;width:100%;height:auto}
-.opis .of-v{width:100%;margin-left:0;margin-right:0}
-.opis .of-v .fa{position:relative;display:block;width:100%;height:auto;background:#000;overflow:hidden}
-.opis .of-v .fa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
-.opis .of-v .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.opis .of-v .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:72px;height:72px}
-.opis .of-v .od::before{border-width:13px 0 13px 20px;margin-left:6px}
-.opis .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.opis .ikony li{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:6px;font-size:.74rem;line-height:1.2;border-top-width:3px}
-.opis .ikony .ik{width:40px;height:40px}.opis .ikony .ik svg{width:22px;height:22px}.opis .ikony .ik::before{display:none}
-@media (max-width:560px){.opis .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.opis .promo{margin-top:22px;margin-bottom:0}
-.opis .par th{width:46%}
-
-@media (min-width:901px){.opis .of-v .fa{aspect-ratio:auto!important;height:var(--fh)}}
-.opis .of-v .fa img{object-fit:contain;opacity:1}
-
-/* tekst opisu zwarty jak na aquaholm.pl (15 px, linie bez duzych odstepow) */
-.opis,.opis p,.opis li,.opis .par th,.opis .par td,.opis .wyr{font-size:15px;line-height:1.5}
-.opis > p,.opis .wyr p{margin-top:6px}
-.opis h3 + p{margin-top:2px}
-.opis .ol{margin-top:6px}
-.opis .ol li{padding:0 0 0 16px;border-bottom:0}
-.opis ul.ol li::before{content:"–";background:none;width:auto;height:auto;left:0;top:0}
-.opis table.par{margin-top:8px}
-.opis .par th,.opis .par td{padding:3px 10px}
-
-@media (max-width:900px){.opis .of-i{width:100%!important;margin:0!important}}
-
 /* przycisk odtwarzania: zawsze na srodku miniatury filmu, bez dodatkowego kwadratu w rogu */
 .fa .od,.ft .fr .fa .od,.fl .reszta .fa .od{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
 .fa .od::after{display:none}
@@ -946,6 +896,11 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .zak .war{order:6;margin-top:14px}
 .war-t{font-size:1rem}
 .war-l a[aria-current]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* klient 28.11 22:38: zdjecia opisu jednego rozmiaru - pojedyncze zdjecie jak kafel siatki po 2 w rzedzie */
+.opis .siatka.jeden{max-width:calc((100% - 32px) * .4);margin-left:0;margin-right:auto}
+@media (max-width:640px){.opis .siatka.jeden{max-width:none}}
+@media (hover:hover){.obok .ob-f .mk:hover .oi img{transform:scale(1.12)}.obok .ob-f .oi img{transition:transform .3s}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznie-elektryczne/"}, {"@type": "ListItem", "position": 3, "name": "Pas piersiowy telemetryczny do pomiaru tętna", "item": "https://wylinka-podglad.pl/treg-koncepcja/pas-piersiowy-do-pomiaru-tetna/"}]}, {"@type": "Product", "name": "Pas piersiowy telemetryczny do pomiaru tętna", "sku": "20530", "brand": {"@type": "Brand", "name": "APVsport"}, "image": ["https://wylinka-podglad.pl/treg-koncepcja/img/o/6f6fda165bcf.webp", "https://wylinka-podglad.pl/treg-koncepcja/img/o/45694cbaeb91.webp"], "offers": {"@type": "Offer", "url": "https://wylinka-podglad.pl/treg-koncepcja/pas-piersiowy-do-pomiaru-tetna/", "priceCurrency": "PLN", "price": "125.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TREG Łukasz Pawluczuk"}}}]}</script>
 </head>
@@ -991,17 +946,17 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
   </div>
 </section>
 <section class="pods" aria-labelledby="h-pod"><div class="wrap"><div class="sg"><h2 id="h-pod">Podobne produkty</h2><div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button><button type="button" data-k="1" aria-label="Następne produkty"></button></div></div><div class="ptor" id="ptor" data-tor><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-6km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20185-1-600-k.webp" width="600" height="504" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-6km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Futura Prestige 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20145-1-600-k.webp" width="600" height="624" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000 SERIA FUTURA PRESTIGE 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-6-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20177-1-600-k.webp" width="600" height="531" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-6-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Top Quality 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20187-1-600-k.webp" width="600" height="603" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000, SERIA TOP QUALITY 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-6-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20175-1-600-k.webp" width="600" height="493" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-6-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Premium Line 6 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 990 zł<s>7 290 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-6-km-komercyjna/" tabindex="-1" aria-hidden="true"><img src="../img/p/20189-1-600-k.webp" width="600" height="520" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-6-km-komercyjna/">WERSJA KOMERCYJNA Elektryczna bieżnia do biegania i chodzenia, model APV8000, SERIA PREMIUM LINE 6KM, pas biegowy 145x58cm</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">5 590 zł<s>8 990 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-futura-prestige-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20179-1-600-k.webp" width="600" height="504" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-futura-prestige-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Futura Prestige 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-top-quality-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20183-1-600-k.webp" width="600" height="531" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-top-quality-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Top Quality 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article><article class="pk"><a class="f" href="../bieznia-apv8000-premium-line-5-km/" tabindex="-1" aria-hidden="true"><img src="../img/p/20181-1-600-k.webp" width="600" height="493" loading="lazy" decoding="async" alt=""></a><div class="in"><h3><a href="../bieznia-apv8000-premium-line-5-km/">Elektryczna bieżnia do biegania i chodzenia APV8000 Premium Line 5 KM</a></h3><span class="cz">Czas realizacji: 3 dni</span><span class="c">4 790 zł<s>6 790 zł</s></span></div></article></div></div></section>
+<div class="ikony-w bz"><div class="wrap"><ul class="ikony" aria-label="Korzyści zakupu"><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M8 16 16 8"/><rect x="6" y="6.5" width="3.5" height="3.5"/><rect x="14.5" y="14" width="3.5" height="3.5"/></svg></span><span>Promocja</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="M3.5 9.5h17"/><path d="M7 15h4"/><text x="16.4" y="16.4" text-anchor="middle" font-size="5.6" font-weight="800" fill="currentColor" stroke="none" font-family="Archivo,Arial,sans-serif">0%</text></svg></span><span>Zakupy na raty 0%, RRSO 0%</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><rect x="4.5" y="15.5" width="3" height="3"/><rect x="15.5" y="15.5" width="3" height="3"/></svg></span><span>Darmowa dostawa</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5v9L12 23l-8-4.5z" transform="translate(0 -2)"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><span>Wygodna dostawa</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><text x="12" y="18.3" text-anchor="middle" font-size="6.6" font-weight="800" fill="currentColor" stroke="none" font-family="Archivo,Arial,sans-serif">30</text></svg></span><span>Kup teraz, zapłać za 30 dni z PayPo</span></li></ul></div></div>
 <section class="opis-s bz" id="opis" aria-label="Szczegóły oferty">
   <div class="wrap">
     
-    <div class="op-nav" aria-hidden="true"><span>Opis</span></div><div class="op-k"><h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
-<ul class="ikony" aria-label="Korzyści zakupu"><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M8 16 16 8"/><rect x="6" y="6.5" width="3.5" height="3.5"/><rect x="14.5" y="14" width="3.5" height="3.5"/></svg></span><span>Promocja</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="M3.5 9.5h17"/><path d="M7 15h4"/><text x="16.4" y="16.4" text-anchor="middle" font-size="5.6" font-weight="800" fill="currentColor" stroke="none" font-family="Archivo,Arial,sans-serif">0%</text></svg></span><span>Zakupy na raty 0%, RRSO 0%</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><rect x="4.5" y="15.5" width="3" height="3"/><rect x="15.5" y="15.5" width="3" height="3"/></svg></span><span>Darmowa dostawa</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5v9L12 23l-8-4.5z" transform="translate(0 -2)"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><span>Wygodna dostawa</span></li><li><span class="ik"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><text x="12" y="18.3" text-anchor="middle" font-size="6.6" font-weight="800" fill="currentColor" stroke="none" font-family="Archivo,Arial,sans-serif">30</text></svg></span><span>Kup teraz, zapłać za 30 dni z PayPo</span></li></ul>
-<h3>Pas piersiowy do pomiaru tętna</h3>
+    <h2 class="op-h">Opis</h2><details class="sk" id="s-opis" open><summary><span>Opis, promocje, specyfikacja i dostawa</span></summary><div class="opis" data-grupa>
+<h3 data-p>Pas piersiowy do pomiaru tętna</h3>
 <p>Prezentujemy pas piersiowy do monitorowania pulsu, stworzony z myślą o efektywnych i bezpiecznych treningach.</p><p>To akcesorium współpracuje z bieżniami, orbitrekami, wioślarzami magnetycznymi itp.</p><p>Precyzyjny pomiar tętna bez konieczności odrywania rąk od sensorów. Pełna swoboda ruchu i komfort podczas ćwiczeń. Ekonomiczne i sprawdzone rozwiązanie, polecane zarówno dla początkujących, jak i zaawansowanych sportowców.</p><p><strong>Uwaga!</strong> Prezentowany pas kompatybilny jest tylko z urządzeniami pracującymi na tej samej częstotliwości.</p>
-</div></details></div>
+</div></details>
   </div>
 </section>
-<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2><div class="siatka"><figure class="mk"><button type="button" class="oi" data-lb="../img/o/2ae854f40237.webp" aria-label="Powiększ zdjęcie"><img style="max-width:min(100%,900px);max-height:min(100%,601px)" src="../img/o/2ae854f40237.webp" width="900" height="601" loading="lazy" decoding="async" alt="Pas piersiowy telemetryczny do pomiaru tętna"></button></figure><figure class="mk"><button type="button" class="oi" data-lb="../img/o/efeeea3dbfba.webp" aria-label="Powiększ zdjęcie"><img style="max-width:min(100%,900px);max-height:min(100%,588px)" src="../img/o/efeeea3dbfba.webp" width="900" height="588" loading="lazy" decoding="async" alt="Pas piersiowy telemetryczny do pomiaru tętna"></button></figure></div></div></section>
+<section class="media-s" id="galeria" aria-labelledby="h-gal"><div class="wrap" data-grupa><h2 id="h-gal">Galeria zdjęć</h2><div class="siatka"><figure class="mk"><button type="button" class="oi" data-lb="../img/o/2ae854f40237.webp" aria-label="Powiększ zdjęcie"><img src="../img/o/2ae854f40237.webp" width="900" height="601" style="max-width:min(100%,900px);max-height:min(100%,601px)" loading="lazy" decoding="async" alt="Pas piersiowy telemetryczny do pomiaru tętna"></button></figure><figure class="mk"><button type="button" class="oi" data-lb="../img/o/efeeea3dbfba.webp" aria-label="Powiększ zdjęcie"><img src="../img/o/efeeea3dbfba.webp" width="900" height="588" style="max-width:min(100%,900px);max-height:min(100%,588px)" loading="lazy" decoding="async" alt="Pas piersiowy telemetryczny do pomiaru tętna"></button></figure></div></div></section>
 <div class="pas" id="pasek" aria-hidden="true"><div class="wrap"><span class="n">Pas piersiowy telemetryczny do pomiaru tętna</span><b>125 zł</b><button type="button" class="dok" data-kosz data-id="20530" data-nazwa="Pas piersiowy telemetryczny do pomiaru tętna" data-cena="125" data-url="./" data-img="../img/p/20530-1-600.webp" tabindex="-1">Dodaj do koszyka</button></div></div>
 </main>
 <footer class="stopka">

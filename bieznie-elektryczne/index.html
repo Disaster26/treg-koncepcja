@@ -879,56 +879,6 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .media-s .fa .od::after,.siatka .fa .od::after{width:30px;height:30px;left:-9px;top:-9px}
 @media (max-width:640px){.media-s .fa .od,.siatka .fa .od{width:64px;height:64px}}
 
-/* opis 1:1 jak na aquaholm.pl: kontener 1140, z lewej pozycja "Opis" (200 px), kolumna opisu 600 px */
-.opis-s>.wrap{width:min(var(--w),1140px)}
-@media (min-width:901px){
-.opis-s>.wrap{display:grid;grid-template-columns:200px minmax(0,600px);column-gap:22px;align-items:start}
-.op-nav{display:block;padding-top:6px}
-.op-nav span{display:block;padding:12px 10px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1rem}
-.op-h{font-size:28px;font-weight:500;margin:0 0 18px}
-}
-@media (max-width:900px){.op-nav{display:none}}
-.opis{font-size:1rem}
-.opis p,.opis li{text-align:left;hyphens:manual;-webkit-hyphens:manual;line-height:1.6}
-.opis p{margin-top:0;margin-bottom:0}
-.opis .of-r,.opis .of-v,.opis .ikony,.opis table.par,.opis .ol,.opis .wyr,.opis > p{margin-top:22px}
-.opis h3,.opis h3[data-p]{font-size:1rem!important;font-weight:700;margin-top:22px;padding-top:0;border-top:0;line-height:1.5}
-.opis h3 + p,.opis h3 + .ol,.opis h3 + table.par,.opis h3 + .wyr,.opis h3 + .of-r{margin-top:2px}
-.opis h3:first-child{margin-top:0}
-.opis .wyr{background:none;border-left:0;padding:0;color:#d7140f}
-.opis .wyr p:first-child{margin-top:0}
-.opis h3.red{color:#d7140f}
-.opis .of-r{line-height:0;font-size:0}
-.opis .of-i{display:inline-block;vertical-align:bottom;max-width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.opis .of-i img{display:block;width:100%;height:auto}
-.opis .of-v{width:100%;margin-left:0;margin-right:0}
-.opis .of-v .fa{position:relative;display:block;width:100%;height:auto;background:#000;overflow:hidden}
-.opis .of-v .fa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
-.opis .of-v .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.opis .of-v .od{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:72px;height:72px}
-.opis .of-v .od::before{border-width:13px 0 13px 20px;margin-left:6px}
-.opis .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.opis .ikony li{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:6px;font-size:.74rem;line-height:1.2;border-top-width:3px}
-.opis .ikony .ik{width:40px;height:40px}.opis .ikony .ik svg{width:22px;height:22px}.opis .ikony .ik::before{display:none}
-@media (max-width:560px){.opis .ikony{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.opis .promo{margin-top:22px;margin-bottom:0}
-.opis .par th{width:46%}
-
-@media (min-width:901px){.opis .of-v .fa{aspect-ratio:auto!important;height:var(--fh)}}
-.opis .of-v .fa img{object-fit:contain;opacity:1}
-
-/* tekst opisu zwarty jak na aquaholm.pl (15 px, linie bez duzych odstepow) */
-.opis,.opis p,.opis li,.opis .par th,.opis .par td,.opis .wyr{font-size:15px;line-height:1.5}
-.opis > p,.opis .wyr p{margin-top:6px}
-.opis h3 + p{margin-top:2px}
-.opis .ol{margin-top:6px}
-.opis .ol li{padding:0 0 0 16px;border-bottom:0}
-.opis ul.ol li::before{content:"–";background:none;width:auto;height:auto;left:0;top:0}
-.opis table.par{margin-top:8px}
-.opis .par th,.opis .par td{padding:3px 10px}
-
-@media (max-width:900px){.opis .of-i{width:100%!important;margin:0!important}}
-
 /* przycisk odtwarzania: zawsze na srodku miniatury filmu, bez dodatkowego kwadratu w rogu */
 .fa .od,.ft .fr .fa .od,.fl .reszta .fa .od{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
 .fa .od::after{display:none}
@@ -946,6 +896,11 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .zak .war{order:6;margin-top:14px}
 .war-t{font-size:1rem}
 .war-l a[aria-current]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* klient 28.11 22:38: zdjecia opisu jednego rozmiaru - pojedyncze zdjecie jak kafel siatki po 2 w rzedzie */
+.opis .siatka.jeden{max-width:calc((100% - 32px) * .4);margin-left:0;margin-right:auto}
+@media (max-width:640px){.opis .siatka.jeden{max-width:none}}
+@media (hover:hover){.obok .ob-f .mk:hover .oi img{transform:scale(1.12)}.obok .ob-f .oi img{transition:transform .3s}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://wylinka-podglad.pl/treg-koncepcja/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://wylinka-podglad.pl/treg-koncepcja/bieznie-elektryczne/"}]}, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-6km/"}, {"@type": "ListItem", "position": 2, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-6-km-komercyjna/"}, {"@type": "ListItem", "position": 3, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-6-km/"}, {"@type": "ListItem", "position": 4, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-6-km-komercyjna/"}, {"@type": "ListItem", "position": 5, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-6-km/"}, {"@type": "ListItem", "position": 6, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-6-km-komercyjna/"}, {"@type": "ListItem", "position": 7, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-futura-prestige-5-km/"}, {"@type": "ListItem", "position": 8, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-top-quality-5-km/"}, {"@type": "ListItem", "position": 9, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv8000-premium-line-5-km/"}, {"@type": "ListItem", "position": 10, "url": "https://wylinka-podglad.pl/treg-koncepcja/pas-piersiowy-do-pomiaru-tetna/"}, {"@type": "ListItem", "position": 11, "url": "https://wylinka-podglad.pl/treg-koncepcja/zestaw-dodatkow-do-biezni-apv8000/"}, {"@type": "ListItem", "position": 12, "url": "https://wylinka-podglad.pl/treg-koncepcja/mata-wygluszajaca-apvsport-pod-bieznie-175-x-75-cm/"}, {"@type": "ListItem", "position": 13, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-s/"}, {"@type": "ListItem", "position": 14, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv5000-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 15, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 16, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv900-s/"}, {"@type": "ListItem", "position": 17, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv600-s/"}, {"@type": "ListItem", "position": 18, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv900-z-zestawem-dodatkow/"}, {"@type": "ListItem", "position": 19, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv6000-s/"}, {"@type": "ListItem", "position": 20, "url": "https://wylinka-podglad.pl/treg-koncepcja/bieznia-apv6000-z-zestawem-dodatkow/"}]}]}</script>
 </head>
