@@ -512,6 +512,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
+.przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
@@ -1190,7 +1192,7 @@ body{font-size:15px}
           <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
         </fieldset>
         <fieldset><legend>Płatność</legend>
-          <label class="op op-z"><input type="radio" name="pl" checked><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat.</small></span></label>
+          <label class="op op-z"><input type="radio" name="pl" checked data-przelew><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat. Dane do przelewu: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, nr konta <b class="nk">83 1870 1045 2078 1075 7170 0001</b>. W tytule numer zamówienia (pokażemy go po złożeniu zamówienia).</small></span></label>
           <label class="op op-z"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>

@@ -9,6 +9,9 @@ E = H.escape
 P = json.load(open('produkty.json', encoding='utf-8'))
 PID = {p['id']: p for p in P}
 
+# dane do zwyklego przelewu (klient WA 30.11 18:14, wspolne dla wszystkich sklepow)
+PRZELEW = {'konto': '83 1870 1045 2078 1075 7170 0001', 'odbiorca': 'TREG Łukasz Pawluczuk', 'adres': 'ul. 30 Lipca 2, 17-100 Bielsk Podlaski'}
+
 def zl(n): return f'{n:,}'.replace(',', ' ') + ' zł'
 
 STYL_S = STYL_P.replace('</style>', '''
@@ -36,6 +39,8 @@ STYL_S = STYL_P.replace('</style>', '''
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
+.przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
@@ -969,7 +974,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
         </fieldset>
         <fieldset><legend>Płatność</legend>
-          <label class="op op-z"><input type="radio" name="pl" checked><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat.</small></span></label>
+          <label class="op op-z"><input type="radio" name="pl" checked data-przelew><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, nr konta <b class="nk">{PRZELEW["konto"]}</b>. W tytule numer zamówienia (pokażemy go po złożeniu zamówienia).</small></span></label>
           <label class="op op-z"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
@@ -995,6 +1000,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
         <h2 class="ok-h">Podsumowanie zamówienia</h2>
         <ul id="lista-p" aria-label="Zamówione produkty" style="list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)"></ul>
         <dl>
+          <dt>Numer zamówienia</dt><dd id="p-nr">-</dd>
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
@@ -1002,7 +1008,14 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
-        <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane. W uruchomionym sklepie w tym miejscu klient zobaczy numer zamówienia.</p>
+        <div class="przel" id="p-przel" hidden><h3>Dane do przelewu</h3><dl>
+          <dt>Odbiorca</dt><dd>{PRZELEW["odbiorca"]}</dd>
+          <dt>Adres</dt><dd>{PRZELEW["adres"]}</dd>
+          <dt>Numer konta</dt><dd class="nk">{PRZELEW["konto"]}</dd>
+          <dt>Tytuł przelewu</dt><dd id="p-tyt">-</dd>
+          <dt>Kwota</dt><dd id="p-kw">-</dd>
+        </dl></div>
+        <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane, numer zamówienia jest przykładowy.</p>
       </div>
       <aside class="bok" aria-labelledby="h-co">
         <h2 id="h-co">Co dalej?</h2>
@@ -1049,7 +1062,7 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li></ul>
+<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}, w tytule numer zamówienia.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li></ul>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>

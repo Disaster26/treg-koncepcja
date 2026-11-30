@@ -512,6 +512,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
+.przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
@@ -1174,6 +1176,7 @@ body{font-size:15px}
         <h2 class="ok-h">Podsumowanie zamówienia</h2>
         <ul id="lista-p" aria-label="Zamówione produkty" style="list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)"></ul>
         <dl>
+          <dt>Numer zamówienia</dt><dd id="p-nr">-</dd>
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
@@ -1181,7 +1184,14 @@ body{font-size:15px}
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
-        <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane. W uruchomionym sklepie w tym miejscu klient zobaczy numer zamówienia.</p>
+        <div class="przel" id="p-przel" hidden><h3>Dane do przelewu</h3><dl>
+          <dt>Odbiorca</dt><dd>TREG Łukasz Pawluczuk</dd>
+          <dt>Adres</dt><dd>ul. 30 Lipca 2, 17-100 Bielsk Podlaski</dd>
+          <dt>Numer konta</dt><dd class="nk">83 1870 1045 2078 1075 7170 0001</dd>
+          <dt>Tytuł przelewu</dt><dd id="p-tyt">-</dd>
+          <dt>Kwota</dt><dd id="p-kw">-</dd>
+        </dl></div>
+        <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane, numer zamówienia jest przykładowy.</p>
       </div>
       <aside class="bok" aria-labelledby="h-co">
         <h2 id="h-co">Co dalej?</h2>

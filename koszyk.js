@@ -52,7 +52,7 @@
   if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!zam.checkValidity()){zam.reportValidity();return}
     var k=czytaj(),s=0;k.forEach(function(p){s+=p.cena*p.il});
     var pl=zam.querySelector('input[name=pl]:checked'),f=zam.elements;
-    var pr=prow(s,zam);var o={poz:k,suma:s,prow:pr,prown:pl&&pl.dataset.prowN||'',pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',adr:[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ')};
+    var pr=prow(s,zam),dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};var o={nr:'TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000)),przelew:!!(pl&&pl.hasAttribute('data-przelew')),poz:k,suma:s,prow:pr,prown:pl&&pl.dataset.prowN||'',pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',adr:[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ')};
     try{sessionStorage.setItem('treg-zam',JSON.stringify(o))}catch(x){}
     zapisz([]);location.href=BAZA+'zamowienie-przyjete/'});
   var lp=d.getElementById('lista-p');
@@ -60,6 +60,6 @@
     if(o&&o.poz&&o.poz.length){o.poz.forEach(function(p){var li=d.createElement('li');li.className='poz';li.style.gridTemplateColumns='84px minmax(0,1fr) auto';
         li.innerHTML='<img alt="" width="84" height="68" style="width:84px;height:68px"><div class="op"><span class="nz"></span><span class="cj"></span></div><b class="wr"></b>';
         li.querySelector('img').src=p.img;li.querySelector('.nz').textContent=p.nazwa;li.querySelector('.cj').textContent=p.il+' szt. x '+zl(p.cena);li.querySelector('.wr').textContent=zl(p.cena*p.il);lp.appendChild(li)});
-      d.getElementById('p-suma').textContent=zl(o.suma);if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,55%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
+      d.getElementById('p-suma').textContent=zl(o.suma);var pn=d.getElementById('p-nr');if(pn&&o.nr)pn.textContent=o.nr;var px=d.getElementById('p-przel');if(px&&o.przelew){px.hidden=false;d.getElementById('p-tyt').textContent='Zamówienie nr '+o.nr;d.getElementById('p-kw').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma)}if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,55%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
     else{var li=d.createElement('li');li.style.padding='14px 0';li.textContent='Tu pojawi się lista zamówionych produktów. Dodaj produkt do koszyka i złóż zamówienie, żeby zobaczyć przykład.';lp.appendChild(li)}}
 })();

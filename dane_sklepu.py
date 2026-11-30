@@ -2,6 +2,9 @@
 # Wg klienta (20.11.2026) obowiazuja nazwy i ceny z aquaholm.pl. Uzycie: python dane_sklepu.py <aquaholm.pl.json> <zdjecia.json>
 import json, re, sys, html, unicodedata
 
+# dane do zwyklego przelewu (klient WA 30.11 18:14, wspolne dla wszystkich sklepow); na stronach z sklep.py PRZELEW
+PRZELEW = {'konto': '83 1870 1045 2078 1075 7170 0001', 'odbiorca': 'TREG Łukasz Pawluczuk', 'adres': 'ul. 30 Lipca 2, 17-100 Bielsk Podlaski'}
+
 src = json.load(open(sys.argv[1], encoding='utf-8'))
 zdj = json.load(open(sys.argv[2], encoding='utf-8'))
 
