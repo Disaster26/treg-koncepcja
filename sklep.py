@@ -478,11 +478,15 @@ def wyjmij_filmy(bloki):
 def dol_wiecej(ciag, FILMY):
     """klient 30.11 11:15 (ustalenia z soboty 28.11 21:17): filmy i "Galeria zdjęć" z opisu na dole oferty,
     duze kafle, na start 2, reszta pod rozwijanym "Zobacz więcej filmów" / "Zobacz więcej zdjęć"; opis bez tych blokow"""
-    wy, figs, w_gal = [], [], False
+    wy, figs, w_gal, w_fil, fil_txt = [], [], False, False, []
     for b in ciag:
         if b.startswith('<h3'):
             w_gal = 'galeria' in b.lower()
-            if w_gal: continue
+            w_fil = re.sub(r'<[^>]+>', '', b).strip().lower() == 'filmy'
+            if w_gal or w_fil: continue
+        if w_fil and b.startswith('<p') and not b.startswith('<p class="of-r"'):      # tekst spod naglowka "Filmy" = podpis pierwszego filmu
+            fil_txt += [x for x in (re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', t))).strip() for t in re.findall(r'<p[^>]*>.*?</p>', b)) if x]
+            continue
         if w_gal and b.startswith('<p class="of-r"'):
             for btn in re.findall(r'<button type="button" class="oi of-i".*?</button>', b):
                 btn = re.sub(r' style="[^"]*"', '', btn, count=1).replace('class="oi of-i"', 'class="oi"')
@@ -497,6 +501,8 @@ def dol_wiecej(ciag, FILMY):
         if b.startswith('<h3') and FILM_NAGL.search(re.sub(r'<[^>]+>', '', b)) and (i + 1 == len(wy) or wy[i + 1].startswith('<h3')): continue
         out.append(b)
     dol = ''
+    if FILMY and fil_txt and FILMY[0][1].strip().lower() == 'filmy':
+        FILMY = [(FILMY[0][0], ' - '.join(fil_txt), FILMY[0][2])] + list(FILMY[1:])
     if FILMY:
         pr = [f[1] for f in FILMY if (f[1] or '').startswith('Prezentacja')]
         tyt = re.sub(r'\s*\(język [^)]*\)$', '', pr[0]) if pr else 'Filmy'
