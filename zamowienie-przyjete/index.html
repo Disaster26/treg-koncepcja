@@ -515,6 +515,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
 .przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
+.zamf .op[hidden],.zamf [data-adres][hidden]{display:none}
+.zamf .odb{background:#fff;border-left:4px solid var(--ink);padding:12px 14px;margin-top:8px;font-weight:400}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
@@ -1180,11 +1182,11 @@ body{font-size:15px}
         <dl>
           <dt>Numer zamówienia</dt><dd id="p-nr">-</dd>
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
-          <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
+          <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
           <dt id="p-prow-t" hidden>Opłata za płatność (1,55%)</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
-          <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
+          <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
         <div class="przel" id="p-przel" hidden><h3>Dane do przelewu</h3><dl>
           <dt>Odbiorca</dt><dd>TREG Łukasz Pawluczuk</dd>
@@ -1201,7 +1203,7 @@ body{font-size:15px}
           <li>Na podany adres e-mail przyjdzie potwierdzenie zamówienia z listą produktów.</li>
           <li>Przy płatności online od razu przechodzisz do bezpiecznej płatności (BLIK, przelew, karta). Raty 0% i PayPo wybierasz w tym samym miejscu.</li>
           <li>Przy wannie albo bieżni na zamówienie przed wysyłką potwierdzimy termin realizacji.</li>
-          <li>Kurier dostarcza paczkę pod wskazany adres. Transport gratis, także przesyłki nadwymiarowe.</li>
+          <li>Dostawa 0 zł: kurier przywozi zamówienie przesyłką paletową pod wskazany adres, a przy odbiorze osobistym zadzwonimy, gdy będzie gotowe do odbioru w sklepie w Bielsku Podlaskim.</li>
         </ol>
         <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>660 489 335</b></a> albo napisz na WhatsAppie.</p>
         <div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div>
@@ -1224,7 +1226,7 @@ body{font-size:15px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button class="x" type="button" aria-label="Zamknij"></button><button class="p" type="button" aria-label="Poprzednie zdjęcie"></button><img alt=""><p></p><button class="n" type="button" aria-label="Następne zdjęcie"></button></div>
 
 <script src="../app.js" defer></script>
-<script src="../koszyk.js" defer></script>
+<script src="../koszyk.js?v=3011d" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

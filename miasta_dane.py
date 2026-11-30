@@ -127,9 +127,9 @@ M = [
 # Pytania: (pytanie, odpowiedź); {w} = w + miejscownik, {d} = dopełniacz
 FAQ = [
  ('Ile trwa dostawa do {d}?', 'Wysyłamy kurierem. Firma kurierska deklaruje dostawę na terenie Polski w 1 dzień roboczy od nadania. Modele oznaczone jako dostępne na zamówienie wysyłamy po 30 dniach realizacji.'),
- ('Ile kosztuje dostawa do {d}?', 'Nic. Transport jest gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe.'),
+ ('Ile kosztuje dostawa do {d}?', 'Nic. Kurier: 0 zł, wanny i bieżnie jadą przesyłką paletową. Odbiór osobisty w sklepie w Bielsku Podlaskim też kosztuje 0 zł, a zapłacić można wtedy online lub w sklepie.'),
  ('Jak odebrać przesyłkę z wanną lub bieżnią?', 'Opakowanie i zawartość najlepiej sprawdzić w obecności kuriera. Jeśli coś jest uszkodzone, trzeba spisać przy nim protokół szkody, bo na jego podstawie rozpatrujemy reklamacje transportowe.'),
- ('Jak można zapłacić?', 'W sklepie są raty 0%, PayPo (zapłata po 30 dniach), BLIK, przelew i płatność gotówką przy odbiorze u kuriera. Zwykły przelew z góry jest bez opłat, a przy płatności przy odbiorze i przelewie online / BLIK doliczana jest opłata 1,55% wartości zamówienia.'),
+ ('Jak można zapłacić?', 'W sklepie są raty 0%, PayPo (zapłata po 30 dniach), BLIK, przelew i płatność gotówką przy odbiorze u kuriera, a przy odbiorze osobistym także płatność w sklepie. Zwykły przelew z góry jest bez opłat, a przy płatności przy odbiorze i przelewie online / BLIK doliczana jest opłata 1,55% wartości zamówienia.'),
  ('Czy mogę zwrócić zakupiony sprzęt?', 'Tak, przy zakupie przez internet jest 14 dni na odstąpienie od umowy. Towar musi być nieużywany, w oryginalnym opakowaniu i w komplecie. Pieniądze oddajemy w ciągu 7 dni roboczych, koszt odesłania pokrywa kupujący.'),
  ('Co jest w komplecie z wanną?', 'Dokument gwarancyjny, instrukcja montażu i obsługi oraz druk reklamacyjny. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym. Serwis działa na terenie całego kraju, w 33 punktach.'),
  ('Jakie wymiary mają wanny?', 'Wanny prostokątne mają od 170 x 78 cm do 180 x 120 cm, narożne 140 x 140 cm albo 150 x 150 cm. Dokładne wymiary, także wysokość, są przy każdym modelu.'),

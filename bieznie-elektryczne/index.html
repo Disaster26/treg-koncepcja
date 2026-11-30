@@ -515,6 +515,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
 .przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
+.zamf .op[hidden],.zamf [data-adres][hidden]{display:none}
+.zamf .odb{background:#fff;border-left:4px solid var(--ink);padding:12px 14px;margin-top:8px;font-weight:400}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
@@ -1184,8 +1186,8 @@ body{font-size:15px}
   <div class="wrap">
     <div class="sg"><div><h2 id="h-dostawa">Dostawa, płatności i serwis</h2><p class="lead">Więcej na stronie <a href="../dostawa-i-platnosci/">Dostawa i płatności</a>.</p></div></div>
     <div class="info4">
-      <div><h3><span class="kw aq"></span>Dostawa</h3><ul><li>Kurierem, także przesyłki nadwymiarowe i bardzo ciężkie</li><li>Każda bieżnia solidnie zapakowana i ubezpieczona</li><li><b>Transport gratis na wszystkie produkty</b></li></ul></div>
-      <div><h3><span class="kw apv"></span>Płatności</h3><ul><li>Raty 0%</li><li>PayPo: zapłata po 30 dniach</li><li>BLIK i przelew</li><li>Gotówką przy odbiorze</li></ul></div>
+      <div><h3><span class="kw aq"></span>Dostawa</h3><ul><li><b>Kurier: 0 zł</b>, przesyłka paletowa</li><li><b>Odbiór osobisty: 0 zł</b> w sklepie w Bielsku Podlaskim, płatność online lub w sklepie</li><li>Każda bieżnia solidnie zapakowana i ubezpieczona</li></ul></div>
+      <div><h3><span class="kw apv"></span>Płatności</h3><ul><li>Raty 0%</li><li>PayPo: zapłata po 30 dniach</li><li>BLIK i przelew</li><li>Gotówką przy odbiorze</li><li>W sklepie przy odbiorze osobistym</li></ul></div>
       <div><h3><span class="kw aq"></span>Gwarancja i serwis</h3><ul><li>Dokument gwarancyjny i instrukcja w komplecie</li><li>Serwis gwarancyjny i pogwarancyjny w całym kraju</li><li>Własny magazyn części zamiennych</li></ul></div>
       <div><h3><span class="kw apv"></span>Zwroty</h3><ul><li>14 dni na odstąpienie od umowy</li><li>Zwrot pieniędzy w ciągu 7 dni roboczych</li><li>Przesyłkę sprawdza się przy kurierze</li></ul></div>
     </div>
@@ -1212,7 +1214,7 @@ var v=so.value,l=k.slice();if(v)l.sort(function(a,b){return v==='r'?a.dataset.ce
 bt.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;bt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});rob()})});so.addEventListener('change',rob);rob()})();
 </script>
 <script src="../app.js" defer></script>
-<script src="../koszyk.js" defer></script>
+<script src="../koszyk.js?v=3011d" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

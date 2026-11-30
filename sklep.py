@@ -42,6 +42,8 @@ STYL_S = STYL_P.replace('</style>', '''
 .nk{white-space:nowrap;font-weight:800;letter-spacing:.02em}
 .przel{margin-top:20px;padding:16px 20px;border:1px solid var(--line);background:#f4f6f8}.przel h3{font-size:1.15rem}.przel dl{margin-top:8px}.przel[hidden]{display:none}
 .zamf .op-z>span{font-weight:800}
+.zamf .op[hidden],.zamf [data-adres][hidden]{display:none}
+.zamf .odb{background:#fff;border-left:4px solid var(--ink);padding:12px 14px;margin-top:8px;font-weight:400}
 .kg .sug{margin-top:20px;padding-top:20px}.kg .sug h2{font-size:1.3rem}.kg .sug-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.kg .sk2{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.kg .sk2 .f{aspect-ratio:4/3}
 @media (max-width:480px){.kg .sug-l{grid-template-columns:minmax(0,1fr)}}
 .razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
@@ -144,7 +146,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js" defer></script>
+<script src="../koszyk.js?v=3011d" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -962,27 +964,30 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
       <div>
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
-        <p class="razem"><span>Dostawa kurierem</span><b>0 zł, transport gratis</b></p>
+        <p class="razem"><span id="dost-n">Dostawa: kurier (przesyłka paletowa)</span><b>0 zł</b></p>
         <p class="razem" id="prow-w" hidden><span id="prow-n">Opłata za płatność (1,55%)</span><b id="prow">0 zł</b></p>
         <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         {SUG}
-        <p class="uw">Transport gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
+        <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
       <form class="zamf" id="zamowienie">
         <h2>Dane do zamówienia</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
-        <label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
-        <div class="r2"><label>Kod pocztowy<input type="text" name="k" autocomplete="postal-code" required></label><label>Miejscowość<input type="text" name="m" autocomplete="address-level2" required></label></div>
         <fieldset><legend>Dostawa</legend>
-          <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
+          <label class="op"><input type="radio" name="dost" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
+          <label class="op"><input type="radio" name="dost" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
+          <p class="odb" id="odb-info" hidden>Odbiór w sklepie: <b>{PRZELEW["adres"]}</b>, poniedziałek-piątek 9:00-18:00. Zadzwonimy, gdy zamówienie będzie gotowe do odbioru.</p>
         </fieldset>
+        <div data-adres><label>Ulica i numer<input type="text" name="u" autocomplete="street-address" required></label>
+        <div class="r2"><label>Kod pocztowy<input type="text" name="k" autocomplete="postal-code" required></label><label>Miejscowość<input type="text" name="m" autocomplete="address-level2" required></label></div></div>
         <fieldset><legend>Płatność</legend>
-          <label class="op op-z"><input type="radio" name="pl" checked data-przelew><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, nr konta <b class="nk">{PRZELEW["konto"]}</b>. W tytule numer zamówienia (pokażemy go po złożeniu zamówienia).</small></span></label>
-          <label class="op op-z"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
-          <label class="op"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
-          <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
-          <label class="op"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
+          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" checked data-przelew><span>Przelew bankowy - płatność z góry<small>Zwykły przelew tradycyjny, bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, nr konta <b class="nk">{PRZELEW["konto"]}</b>. W tytule numer zamówienia (pokażemy go po złożeniu zamówienia).</small></span></label>
+          <label class="op op-z" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za pobranie"><span>Płatność przy odbiorze (za pobraniem)<small>Opłata za pobranie: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
+          <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK"><span>Przelew online / BLIK / karta<small>Opłata za przelew online / BLIK: 1,55% wartości zamówienia<span data-prow-kw></span></small></span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl"><span>Raty 0%</span></label>
+          <label class="op" data-dost="kurier"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
+          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie przy odbiorze<small>Gotówką lub kartą w sklepie, bez dodatkowych opłat.</small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
@@ -1006,11 +1011,11 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
         <dl>
           <dt>Numer zamówienia</dt><dd id="p-nr">-</dd>
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
-          <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
+          <dt>Dostawa</dt><dd id="p-dost">Kurier: 0 zł (przesyłka paletowa)</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
           <dt id="p-prow-t" hidden>Opłata za płatność (1,55%)</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
-          <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
+          <dt id="p-adr-t">Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
         <div class="przel" id="p-przel" hidden><h3>Dane do przelewu</h3><dl>
           <dt>Odbiorca</dt><dd>{PRZELEW["odbiorca"]}</dd>
@@ -1027,7 +1032,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <li>Na podany adres e-mail przyjdzie potwierdzenie zamówienia z listą produktów.</li>
           <li>Przy płatności online od razu przechodzisz do bezpiecznej płatności (BLIK, przelew, karta). Raty 0% i PayPo wybierasz w tym samym miejscu.</li>
           <li>Przy wannie albo bieżni na zamówienie przed wysyłką potwierdzimy termin realizacji.</li>
-          <li>Kurier dostarcza paczkę pod wskazany adres. Transport gratis, także przesyłki nadwymiarowe.</li>
+          <li>Dostawa 0 zł: kurier przywozi zamówienie przesyłką paletową pod wskazany adres, a przy odbiorze osobistym zadzwonimy, gdy będzie gotowe do odbioru w sklepie w Bielsku Podlaskim.</li>
         </ol>
         <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>660 489 335</b></a> albo napisz na WhatsAppie.</p>
         <div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div>
@@ -1060,19 +1065,20 @@ tekst('regulamin', 'Regulamin sklepu', 'Regulamin sklepu internetowego treg.pl |
 pol = czysty_html(wczytaj('polityka.json'))
 tekst('polityka-prywatnosci', 'Polityka prywatności', 'Polityka prywatności | TREG', 'Polityka prywatności serwisu treg.pl: administrator danych TREG Łukasz Pawluczuk, cele i podstawy przetwarzania, prawa użytkowników, pliki cookies.', pol)
 
-dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podlaskiego. Wanny i bieżnie wysyłamy kurierem w całej Polsce, każdą przesyłkę solidnie pakujemy i ubezpieczamy.</p>
+dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podlaskiego. Wanny i bieżnie wysyłamy kurierem w całej Polsce jako przesyłki paletowe, każdą solidnie pakujemy i ubezpieczamy. Zamówienie można też odebrać osobiście w sklepie w Bielsku Podlaskim.</p>
 <h2>Dostawa</h2>
-<ul><li>Kurierem: przedmioty o standardowych wymiarach, paczka do 25 kg.</li><li>Kurierem: przedmioty nadwymiarowe i bardzo ciężkie, czyli wanny i bieżnie.</li><li><b>Transport gratis na wszystkie produkty</b>: koszt wysyłki pokrywamy my, nie doliczamy go do zamówienia.</li>
+<ul><li><b>Kurier: 0 zł</b>, przesyłka paletowa (wanny i bieżnie jadą na palecie, solidnie zapakowane i ubezpieczone).</li><li><b>Odbiór osobisty: 0 zł</b> w sklepie: {PRZELEW["adres"]}, poniedziałek-piątek 9:00-18:00. Płatność online lub w sklepie.</li><li>Koszt transportu pokrywamy my, nie doliczamy go do zamówienia.</li>
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}, w tytule numer zamówienia.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li></ul>
+<ul><li>Przelew bankowy - płatność z góry (zwykły przelew tradycyjny), bez dodatkowych opłat. Dane do przelewu: {PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}, w tytule numer zamówienia.</li><li>Płatność przy odbiorze gotówką (za pobraniem, przy dostawie kurierem): opłata za pobranie 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Płatność w sklepie przy odbiorze osobistym (gotówką lub kartą), bez dodatkowych opłat.</li><li>Przelew online / BLIK / karta: opłata za przelew online / BLIK 1,55% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0% i PayPo: zapłać za 30 dni (przy dostawie kurierem).</li></ul>
+<p>Przy odbiorze osobistym do wyboru: płatność online (przelew online / BLIK / karta, opłata 1,55%) lub płatność w sklepie.</p>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>
 <p>Mamy profesjonalny serwis gwarancyjny i pogwarancyjny na terenie całego kraju oraz magazyn części zamiennych do naszych produktów. Do każdego produktu dołączamy dokument gwarancyjny z dowodem zakupu, instrukcją montażu i obsługi oraz drukiem reklamacyjnym. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym.</p>
 <p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">660 489 335</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
-tekst('dostawa-i-platnosci', 'Dostawa i płatności', 'Dostawa, płatności, zwroty i serwis | TREG', 'Dostawa wanien i bieżni kurierem w całej Polsce, płatność BLIK, raty 0%, PayPo, przelew lub przy odbiorze. Zwroty 14 dni, serwis i części.', dost_html)
+tekst('dostawa-i-platnosci', 'Dostawa i płatności', 'Dostawa, płatności, zwroty i serwis | TREG', 'Dostawa wanien i bieżni 0 zł: kurier (przesyłka paletowa) lub odbiór osobisty w Bielsku Podlaskim. Płatność BLIK, raty 0%, PayPo, przelew lub przy odbiorze. Zwroty 14 dni, serwis i części.', dost_html)
 
 kon = popraw_linki(wytnij('<section class="sek kontakt" id="kontakt"', '</section>') + '</section>')
 kon = kon.replace('<h2 id="h-kontakt">Zadzwoń albo napisz</h2>', '<h1 id="h-kontakt">Kontakt</h1><p class="lead" style="margin-top:12px">TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, NIP 543-200-95-88, REGON 200140166.</p>')

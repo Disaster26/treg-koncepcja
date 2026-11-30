@@ -46,13 +46,20 @@
     /* sugerowane do biezni: zestaw dodatkow i pas piersiowy (jak w koszyku aquaholm.pl) */
     var sg=d.getElementById('sug');if(sg){var bz=k.some(function(p){return /\/bieznia-/.test(p.url||'')}),n=0;
       sg.querySelectorAll('[data-sug]').forEach(function(a){var jest=k.some(function(p){return p.id==a.dataset.sug});a.hidden=jest;if(!jest)n++});sg.hidden=!(bz&&n)}}
+  /* dostawa (klient 30.11 20:23): Kurier 0 zl (przesylka paletowa) albo Odbior osobisty 0 zl (platnosc online lub w sklepie) */
+  function dostawa(){if(!zam)return;var r=zam.querySelector('input[name=dost]:checked'),w=r?r.value:'kurier',odb=w==='odbior';
+    zam.querySelectorAll('[data-dost]').forEach(function(l){var ok=l.dataset.dost.split(' ').indexOf(w)>=0;l.hidden=!ok;if(!ok)l.querySelector('input').checked=false});
+    if(!zam.querySelector('input[name=pl]:checked')){var pv=zam.querySelector('[data-dost]:not([hidden]) input');if(pv)pv.checked=true}
+    var ad=zam.querySelector('[data-adres]');if(ad){ad.hidden=odb;ad.querySelectorAll('input').forEach(function(i){i.required=!odb})}
+    var oi=d.getElementById('odb-info');if(oi)oi.hidden=!odb;var dn=d.getElementById('dost-n');if(dn)dn.textContent=odb?'Odbiór osobisty':'Dostawa: kurier (przesyłka paletowa)';rysuj()}
   rysuj();
   if(zam)zam.querySelectorAll('input[name=pl]').forEach(function(r){r.addEventListener('change',rysuj)});
+  if(zam){zam.querySelectorAll('input[name=dost]').forEach(function(r){r.addEventListener('change',dostawa)});dostawa()}
   /* zamowienie: w podgladzie tylko zapis w sessionStorage i strona potwierdzenia, nic nie jest wysylane */
   if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!zam.checkValidity()){zam.reportValidity();return}
     var k=czytaj(),s=0;k.forEach(function(p){s+=p.cena*p.il});
     var pl=zam.querySelector('input[name=pl]:checked'),f=zam.elements;
-    var pr=prow(s,zam),dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};var o={nr:'TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000)),przelew:!!(pl&&pl.hasAttribute('data-przelew')),poz:k,suma:s,prow:pr,prown:pl&&pl.dataset.prowN||'',pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',adr:[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ')};
+    var pr=prow(s,zam),dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};var o={nr:'TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000)),przelew:!!(pl&&pl.hasAttribute('data-przelew')),poz:k,suma:s,prow:pr,prown:pl&&pl.dataset.prowN||'',pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',odb:!!zam.querySelector('input[name=dost][value=odbior]:checked')};o.adr=o.odb?'Sklep TREG, ul. 30 Lipca 2, 17-100 Bielsk Podlaski':[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ');
     try{sessionStorage.setItem('treg-zam',JSON.stringify(o))}catch(x){}
     zapisz([]);location.href=BAZA+'zamowienie-przyjete/'});
   var lp=d.getElementById('lista-p');
@@ -60,6 +67,6 @@
     if(o&&o.poz&&o.poz.length){o.poz.forEach(function(p){var li=d.createElement('li');li.className='poz';li.style.gridTemplateColumns='84px minmax(0,1fr) auto';
         li.innerHTML='<img alt="" width="84" height="68" style="width:84px;height:68px"><div class="op"><span class="nz"></span><span class="cj"></span></div><b class="wr"></b>';
         li.querySelector('img').src=p.img;li.querySelector('.nz').textContent=p.nazwa;li.querySelector('.cj').textContent=p.il+' szt. x '+zl(p.cena);li.querySelector('.wr').textContent=zl(p.cena*p.il);lp.appendChild(li)});
-      d.getElementById('p-suma').textContent=zl(o.suma);var pn=d.getElementById('p-nr');if(pn&&o.nr)pn.textContent=o.nr;var px=d.getElementById('p-przel');if(px&&o.przelew){px.hidden=false;d.getElementById('p-tyt').textContent='Zamówienie nr '+o.nr;d.getElementById('p-kw').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma)}if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,55%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
+      d.getElementById('p-suma').textContent=zl(o.suma);var pn=d.getElementById('p-nr');if(pn&&o.nr)pn.textContent=o.nr;var px=d.getElementById('p-przel');if(px&&o.przelew){px.hidden=false;d.getElementById('p-tyt').textContent='Zamówienie nr '+o.nr;d.getElementById('p-kw').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma)}if(o.prow){var pt=d.getElementById('p-prow-t');pt.hidden=false;if(o.prown)pt.textContent=o.prown+' (1,55%)';var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-';if(o.odb){d.getElementById('p-dost').textContent='Odbiór osobisty: 0 zł';var at=d.getElementById('p-adr-t');if(at)at.textContent='Miejsce odbioru'}}
     else{var li=d.createElement('li');li.style.padding='14px 0';li.textContent='Tu pojawi się lista zamówionych produktów. Dodaj produkt do koszyka i złóż zamówienie, żeby zobaczyć przykład.';lp.appendChild(li)}}
 })();
