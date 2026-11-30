@@ -5,6 +5,9 @@
   function czytaj(){try{var k=JSON.parse(localStorage.getItem(KL)||'[]');return Array.isArray(k)?k:[]}catch(e){return []}}
   function zapisz(k){try{localStorage.setItem(KL,JSON.stringify(k))}catch(e){}licznik(k)}
   function zl(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł'}
+  function zl2(n){var t=n.toFixed(2).split('.');return t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+t[1]+' zł'}
+  /* prowizja za pobraniem (klient 30.11 16:53): procent od wartosci zamowienia, jawnie przy metodzie i w podsumowaniu */
+  function prow(s,f){var p=f&&f.querySelector('input[name=pl]:checked'),r=p&&p.dataset.prow?Math.round(s*parseFloat(p.dataset.prow))/100:0;return r}
   function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
   function licznik(k){var n=0;(k||czytaj()).forEach(function(p){n+=p.il});
     d.querySelectorAll('[data-licznik]').forEach(function(e){e.textContent=n;e.hidden=!n});
@@ -38,16 +41,18 @@
       li.querySelector('input').onchange=function(){var k2=czytaj();k2[i].il=Math.max(1,parseInt(this.value,10)||1);zapisz(k2);rysuj()};
       li.querySelector('.us').onclick=function(){var k2=czytaj();k2.splice(i,1);zapisz(k2);rysuj()};
       lista.appendChild(li)});
-    suma.textContent=zl(s);pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
+    suma.textContent=zl(s);var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s)}
+    d.querySelectorAll('[data-prow-kw]').forEach(function(e){e.textContent=s?': '+zl2(Math.round(s*1.4835)/100):''});pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
     /* sugerowane do biezni: zestaw dodatkow i pas piersiowy (jak w koszyku aquaholm.pl) */
     var sg=d.getElementById('sug');if(sg){var bz=k.some(function(p){return /\/bieznia-/.test(p.url||'')}),n=0;
       sg.querySelectorAll('[data-sug]').forEach(function(a){var jest=k.some(function(p){return p.id==a.dataset.sug});a.hidden=jest;if(!jest)n++});sg.hidden=!(bz&&n)}}
   rysuj();
+  if(zam)zam.querySelectorAll('input[name=pl]').forEach(function(r){r.addEventListener('change',rysuj)});
   /* zamowienie: w podgladzie tylko zapis w sessionStorage i strona potwierdzenia, nic nie jest wysylane */
   if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!zam.checkValidity()){zam.reportValidity();return}
     var k=czytaj(),s=0;k.forEach(function(p){s+=p.cena*p.il});
     var pl=zam.querySelector('input[name=pl]:checked'),f=zam.elements;
-    var o={poz:k,suma:s,pl:pl?pl.parentNode.querySelector('span').textContent:'',adr:[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ')};
+    var pr=prow(s,zam);var o={poz:k,suma:s,prow:pr,pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',adr:[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ')};
     try{sessionStorage.setItem('treg-zam',JSON.stringify(o))}catch(x){}
     zapisz([]);location.href=BAZA+'zamowienie-przyjete/'});
   var lp=d.getElementById('lista-p');
@@ -55,6 +60,6 @@
     if(o&&o.poz&&o.poz.length){o.poz.forEach(function(p){var li=d.createElement('li');li.className='poz';li.style.gridTemplateColumns='84px minmax(0,1fr) auto';
         li.innerHTML='<img alt="" width="84" height="68" style="width:84px;height:68px"><div class="op"><span class="nz"></span><span class="cj"></span></div><b class="wr"></b>';
         li.querySelector('img').src=p.img;li.querySelector('.nz').textContent=p.nazwa;li.querySelector('.cj').textContent=p.il+' szt. x '+zl(p.cena);li.querySelector('.wr').textContent=zl(p.cena*p.il);lp.appendChild(li)});
-      d.getElementById('p-suma').textContent=zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
+      d.getElementById('p-suma').textContent=zl(o.suma);if(o.prow){d.getElementById('p-prow-t').hidden=false;var pp=d.getElementById('p-prow');pp.hidden=false;pp.textContent=zl2(o.prow)}d.getElementById('p-dozap').textContent=o.prow?zl2(o.suma+o.prow):zl(o.suma);d.getElementById('p-pl').textContent=o.pl||'-';d.getElementById('p-adr').textContent=o.adr||'-'}
     else{var li=d.createElement('li');li.style.padding='14px 0';li.textContent='Tu pojawi się lista zamówionych produktów. Dodaj produkt do koszyka i złóż zamówienie, żeby zobaczyć przykład.';lp.appendChild(li)}}
 })();

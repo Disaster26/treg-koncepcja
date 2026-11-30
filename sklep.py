@@ -36,6 +36,7 @@ STYL_S = STYL_P.replace('</style>', '''
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
+.razem[hidden],.potw dt[hidden],.potw dd[hidden]{display:none}
 .gl .duze{aspect-ratio:auto;min-height:clamp(260px,34vw,620px);display:flex;align-items:center;justify-content:center}
 .gl .duze img{width:auto;max-width:100%;height:auto;max-height:min(70vh,760px);object-fit:contain}
 .mini{grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -214,6 +215,130 @@ IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygo
           'Dostępne Płatności Blik': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'}
 ODZ_TXT = {}   # tresc kafelkow 1:1 jak na aquaholm.pl
 
+# --- 30.11 (tip-top): wlasne znaki w stylu logo TREG (kwadratowe zakonczenia linii), atuty pod galeria, karty sekcji opisu
+def znak(d, w=28):
+    return (f'<svg width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
+            f'stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{d}</svg>')
+ZN = {
+    'wysylka': '<path d="M2 6h12v10H2z"/><path d="M14 9h4.5l3.5 3.5V16h-8"/><rect x="4.5" y="16.5" width="4" height="4"/><rect x="15.5" y="16.5" width="4" height="4"/>',
+    'raty': '<path d="M3 3h18v18H3z"/><path d="M8 16 16 8"/><rect x="7" y="7" width="2.6" height="2.6"/><rect x="14.4" y="14.4" width="2.6" height="2.6"/>',
+    'paypo': '<path d="M3 5h18v16H3z"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="13" y="13.5" width="4" height="4"/>',
+    'blik': '<path d="M6 2h12v20H6z"/><path d="M10 18.5h4"/><rect x="8.6" y="9" width="1.8" height="1.8"/><rect x="11.1" y="9" width="1.8" height="1.8"/><rect x="13.6" y="9" width="1.8" height="1.8"/>',
+    'gratis': '<path d="M3 8h18v5H3z"/><path d="M5 13v8h14v-8M12 8v13"/><path d="M12 8 8.5 4.5 6 7l2 1zM12 8l3.5-3.5L18 7l-2 1z"/>',
+    'tetno': '<path d="M2 12h4.5l2-5 4 10 2.5-6 1.5 1H22"/>',
+    'skladanie': '<path d="M4 20h16"/><path d="M6 20 14 6l3 1.5"/><path d="M10 13.5 15 16v4"/><rect x="15.5" y="3.5" width="4" height="4"/>',
+    'paczka': '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/><path d="M7.5 5.2 16.5 9.8"/>',
+}
+ATUTY = {'Darmowa wysyłka': ('wysylka', 'Dostawa w cenie produktu'),
+         'Dostępne Raty 0%': ('raty', 'RRSO 0%, kalkulator rat przy cenie'),
+         'Zapłać za 30 dni PayPo': ('paypo', 'Kup teraz, zapłać później'),
+         'Dostępne Płatności Blik': ('blik', 'Szybka płatność kodem z telefonu')}
+def atuty_html(odznaki):
+    li = [(ATUTY.get(x, ('raty', ''))[0], ODZ_TXT.get(x, x), ATUTY.get(x, ('', ''))[1]) for x in odznaki]
+    if not li: return ''
+    out = []
+    for z, t, s in li:
+        sm = f'<small>{E(s)}</small>' if s else ''
+        out.append(f'<li>{znak(ZN[z])}<span><b>{E(t)}</b>{sm}</span></li>')
+    return '<ul class="atuty" aria-label="Zakupy w TREG">' + ''.join(out) + '</ul>'
+
+def _txt(b): return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', b))).strip()
+def _figury(b): return re.findall(r'<figure class="(?:ukr )?mk">.*?</figure>', b, re.S)
+def _fig_kk(f, cls='kk-f'): return f.replace('<figure class="ukr mk">', f'<figure class="mk {cls}">').replace('<figure class="mk">', f'<figure class="mk {cls}">')
+def _cena(h):
+    """ramka z cena klienta -> (etykieta, stara cena, nowa cena); teksty klienta bez zmian"""
+    stara = re.search(r'<del>(.*?)</del>', h, re.S)
+    if not stara: return None
+    etyk = _txt(h.split('<del>')[0])
+    reszta = _txt(re.sub(r'.*?</del>', '', h, count=1, flags=re.S))
+    nowa = re.search(r'(\d[\d ]*zł|gratis)', reszta, re.I)
+    return etyk, _txt(stara.group(1)), (nowa.group(1) if nowa else '')
+
+def _cena_html(c):
+    return (f'<p class="kk-c"><span class="kk-ce">{E(c[0])}</span><span class="kk-cw"><del>{E(c[1])}</del><b>{E(c[2])}</b></span></p>') if c else ''
+
+def karta_gratis(nag, obok_b):
+    """'Gratisy!' / 'Oferujemy ... dodatkowe wyposazenie': lista, cena zestawu i zdjecie zestawu w jednej karcie"""
+    t = re.search(r'<div class="ob-t">(.*?)</div><div class="ob-f', obok_b, re.S)
+    wyr = re.findall(r'<div class="wyr">(.*?)</div>', t.group(1) if t else '', re.S)
+    czesci, cena, uwagi = [], None, []
+    for w in wyr:
+        if '<ul' in w:
+            czesci.append(re.sub(r'<ul class="ol[^"]*">', '<ul class="kk-l">', w))
+        elif '<del>' in w:
+            for p_ in re.findall(r'<p>(.*?)</p>', w, re.S):
+                if '<del>' in p_ and not cena: cena = _cena(p_)
+                else: uwagi.append(_txt(p_))
+        else:
+            czesci.append(w.replace('<p>', '<p class="kk-w">', 1))
+    if cena and not cena[2]: cena = (cena[0], cena[1], 'gratis')
+    figs = _figury(obok_b)
+    h3 = nag.replace('<h3 class="red"', '<h3 class="red kk-h"', 1)
+    uw = ''.join(f'<p class="kk-u">{E(u)}</p>' for u in uwagi if u)
+    foto = f'<div class="kk-fw">{_fig_kk(figs[0])}</div>' if figs else ''
+    return (f'<div class="kk kk-gr"><div class="kk-t"><div class="kk-hd">{znak(ZN["gratis"], 30)}{h3}</div>'
+            + ''.join(czesci) + _cena_html(cena) + uw + f'</div>{foto}</div>')
+
+def karta_oferty(nag, obok_b, x):
+    """'Pas piersiowy' / 'Zestaw promocyjny': karta oferty - zdjecie, opis klienta, cena, przycisk do koszyka"""
+    t = re.search(r'<div class="ob-t">(.*?)</div><div class="ob-f', obok_b, re.S)
+    wyr = re.findall(r'<div class="wyr">(.*?)</div>', t.group(1) if t else '', re.S)
+    opis, cena, uwagi = [], None, []
+    for w in wyr:
+        if '<ul' in w:
+            opis += [_txt(li) for li in re.findall(r'<li>(.*?)</li>', w, re.S)]
+        else:
+            for p_ in re.findall(r'<p>(.*?)</p>', w, re.S):
+                tp = _txt(p_)
+                if '<del>' in p_ and not cena: cena = _cena(p_)
+                elif tp.startswith('Cena promocyjna') and cena:
+                    m = re.search(r'(\d[\d ]*zł)', tp)
+                    cena = (cena[0], cena[1], m.group(1) if m else cena[2])
+                else: uwagi.append(tp)
+    figs = _figury(obok_b)[:1]          # klient 30.11 12:08: wystarczy gorne zdjecie pasa
+    h3 = nag.replace('<h3 class="red"', '<h3 class="red kk-h"', 1)
+    op = ''.join(f'<p>{E(o[:1].upper() + o[1:])}</p>' for o in opis)
+    kup = (f'<button type="button" class="dok kk-b" data-kosz data-id="{x["id"]}" data-nazwa="{E(x["nazwa"])}" data-cena="{x["cena"]}" '
+           f'data-url="../{x["slug"]}/" data-img="../img/p/{x["zdjecia"][0]["m"][0]}">Dodaj do koszyka</button>')
+    uw = ''.join(f'<p class="kk-u">{E(u)}</p>' for u in uwagi if u)
+    foto = f'<div class="kk-fw kk-bial">{_fig_kk(figs[0])}</div>' if figs else ''
+    return (f'<div class="kk kk-of">{foto}<div class="kk-t"><div class="kk-hd">{znak(ZN["tetno"], 30)}{h3}</div>{op}'
+            f'<div class="kk-zak">{_cena_html(cena)}{kup}</div>{uw}</div></div>')
+
+def karta_info(h3, tekst, figs, z):
+    k2 = ' kk-if2' if len(figs) > 1 else ''
+    return (f'<article class="kk-i"><div class="kk-if{k2}">' + ''.join(_fig_kk(f) for f in figs) + '</div>'
+            f'<div class="kk-ih">{znak(ZN[z], 30)}{h3}</div><div class="kk-it">{tekst}</div></article>')
+
+def karty_opisu(ciag, p):
+    """Gratisy / Pas piersiowy (Zestaw promocyjny) / Skladanie / Pakowanie jako karty (bez rozowych ramek i pustej kolumny)"""
+    wy, i, info = [], 0, []
+    def zrzuc():
+        if info:
+            wy.append(f'<div class="kk-siat kk-n{len(info)}">' + ''.join(info) + '</div>'); info.clear()
+    while i < len(ciag):
+        b = ciag[i]; nx = ciag[i + 1] if i + 1 < len(ciag) else ''
+        t = _txt(b).lower() if b.startswith('<h3') else ''
+        if b.startswith('<h3') and 'class="red"' in b and nx.startswith('<div class="obok"') and re.search(r'oferujemy .*wyposażenie|^gratisy', t):
+            zrzuc(); wy.append(karta_gratis(b, nx)); i += 2; continue
+        if b.startswith('<h3') and 'class="red"' in b and nx.startswith('<div class="obok"') and re.search(r'^pas piersiowy|^zestaw promocyjny', t):
+            zrzuc(); wy.append(karta_oferty(b, nx, PID[20530])); i += 2; continue
+        if b.startswith('<div class="obok ob-n"') and re.search(r'łatwa do złożenia', _txt(b), re.I):
+            h3 = re.search(r'<h3.*?</h3>', b, re.S).group(0)
+            info.append(karta_info(h3, '', _figury(b)[:1], 'skladanie')); i += 1; continue
+        if b.startswith('<h3') and t.startswith('pakowanie'):
+            j = i + 1; cial = []
+            while j < len(ciag) and not ciag[j].startswith(('<h3', '<div class="media-s', '<div class="kk', '<div class="obok ob-n')):
+                cial.append(ciag[j]); j += 1
+            calosc = '\n'.join(cial)
+            figs = _figury(calosc)
+            tekst = ''.join(f'<p>{x}</p>' for x in re.findall(r'<p>(.*?)</p>', calosc, re.S))
+            if figs:
+                info.append(karta_info(b, tekst, figs[:2], 'paczka')); i = j; continue
+        zrzuc(); wy.append(b); i += 1
+    zrzuc()
+    return wy
+
 def bez_marginesow(n_d, n_m):
     """zdjecie produktu bez bialych marginesow (zrodlo: wersja 1200, bez powiekszania), maks. 600 px"""
     wy = n_m.replace('.webp', '-k.webp')
@@ -289,8 +414,10 @@ var z=d.createElement('div');z.className='zoomw';z.setAttribute('aria-hidden','t
 var i2=new Image();i2.alt='';i2.src=src;z.appendChild(i2);d.body.appendChild(z);zw=z;requestAnimationFrame(function(){requestAnimationFrame(function(){if(zw===z){z.style.opacity='1';z.style.transform='none'}})})},90)});
 b.addEventListener('mouseleave',zdejmij);b.addEventListener('click',zdejmij)});
 addEventListener('scroll',zdejmij,{passive:true});addEventListener('blur',zdejmij)}
+/* lewa kolumna (galeria + atuty) przyklejona przy przewijaniu; gdy wyzsza niz okno, przykleja sie dolem */
+var kl=d.querySelector('.kp-l');function klt(){if(!kl)return;if(innerWidth<901){kl.style.top='';return}var hh=parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--hh'))||78;kl.style.top=Math.min(hh+16,innerHeight-kl.offsetHeight-16)+'px'}klt();addEventListener('resize',klt);addEventListener('load',klt);
 /* zdjecia z boku w opisie wsuwaja sie przy przewijaniu (klient 30.11, jak ircsklep.pl) */
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var wj=[].slice.call(d.querySelectorAll('.opis .ob-f,.opis .siatka.jeden')).filter(function(x){return !(x.classList.contains('siatka')&&x.closest('.ob-f'))});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var wj=[].slice.call(d.querySelectorAll('.opis .ob-f,.opis .siatka.jeden,.opis .kk-fw,.opis .kk-if')).filter(function(x){return !(x.classList.contains('siatka')&&x.closest('.ob-f'))});
 wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('wjv');iw.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});wj.forEach(function(x){iw.observe(x)})}
 })();
 </script>'''
@@ -611,6 +738,7 @@ def strona_produktu(p):
     if p['typ'] != 'wanna': ciag = obok(ciag)
     ciag = [MED.get('filmy', '') if b == MARK_F else MED.get('galeria', '') if b == MARK_G else b for b in ciag]
     ciag = [b for b in ciag if b]
+    ciag = karty_opisu(ciag, p)
     # klient 30.11 12:08: "Dotykowy ekran ..." pod tabela dopisany do tabeli (paski szary / bialy dalej na przemian)
     ciag = [re.sub(r'</tbody></table><p>(Dotykowy ekran [^<:]{3,60})</p>', r'<tr><th scope="row">Ekran</th><td>\1</td></tr></tbody></table>', b) for b in ciag]
     if ciag and ciag[0].startswith('<h3') and 'data-p' not in ciag[0]: ciag[0] = ciag[0].replace('<h3', '<h3 data-p', 1)
@@ -628,7 +756,7 @@ def strona_produktu(p):
     # 30.11 (koordynacja): zwiniety tylko TEKST opisu; tabela na gorze zawsze widoczna, a sekcje pod tekstem
     # (ramki promocji, Pas piersiowy, Filmy, Galeria, Prezentowana bieżnia, Pakowanie / w wannach od filmow) zawsze widoczne
     def kotwica(b):
-        if b.startswith('<div class="obok') or b.startswith('<div class="media-s'): return True
+        if b.startswith(('<div class="obok', '<div class="media-s', '<div class="kk')): return True
         if b.startswith('<h3') and ('class="red"' in b or re.search(r'rysunki|schemat|galeria|pakowanie|prezentowana', re.sub(r'<[^>]+>', '', b), re.I)): return True
         return False
     a0 = next((k for k, b in enumerate(ciag) if b.startswith('<h3') and not kotwica(b)), len(ciag))
@@ -678,6 +806,7 @@ def strona_produktu(p):
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
     if gwar: plusy.append(('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny'))
     odz = ('<ul class="odz">' + ''.join(f'<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{sv}</svg>{E(t)}</li>' for sv, t in plusy) + '</ul>') if plusy else ''
+    atuty = atuty_html(o['odznaki'])
     WR = warianty(p)
     war = ('<div class="war"><span class="war-t">Kolor wanny</span><div class="war-l">' + ''.join(
         (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
@@ -717,7 +846,7 @@ def strona_produktu(p):
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../{kat[0]}/">{kat[1]}</a> / <span>{E(p['nazwa'])}</span></nav>
     <div class="kp-g">
-      {gal}
+      <div class="kp-l">{gal}{atuty}</div>
       <div class="zak" id="zakup">
         <span class="marka"><span class="kw {k}"></span>{marka}</span>
         <h1 id="h1">{E(p['nazwa'])}{podt}</h1>
@@ -729,7 +858,6 @@ def strona_produktu(p):
         {kup}
         {raty}
         {dokup}
-        {odz}
       </div>
     </div>
   </div>
@@ -823,6 +951,8 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
         <p class="razem"><span>Dostawa kurierem</span><b>0 zł, transport gratis</b></p>
+        <p class="razem" id="prow-w" hidden><span>Prowizja za pobraniem (1,4835%)</span><b id="prow">0 zł</b></p>
+        <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         <p class="uw">Transport gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
       <form class="zamf" id="zamowienie">
@@ -839,7 +969,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
           <label class="op"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
           <label class="op"><input type="radio" name="pl"><span>Przelew tradycyjny</span></label>
-          <label class="op"><input type="radio" name="pl"><span>Płatność przy odbiorze</span></label>
+          <label class="op"><input type="radio" name="pl" data-prow="1.4835"><span>Płatność przy odbiorze (za pobraniem)<small>Prowizja 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
@@ -865,6 +995,8 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
+          <dt id="p-prow-t" hidden>Prowizja za pobraniem (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
+          <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
         <p class="komunikat">To podgląd sklepu: zamówienie nie zostało nigdzie wysłane. W uruchomionym sklepie w tym miejscu klient zobaczy numer zamówienia.</p>
@@ -877,7 +1009,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <li>Przy wannie albo bieżni na zamówienie przed wysyłką potwierdzimy termin realizacji.</li>
           <li>Kurier dostarcza paczkę pod wskazany adres. Transport gratis, także przesyłki nadwymiarowe.</li>
         </ol>
-        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48503538038"><b>503 538 038</b></a> albo napisz na WhatsAppie.</p>
+        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>660 489 335</b></a> albo napisz na WhatsAppie.</p>
         <div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div>
       </aside>
     </div>
@@ -892,6 +1024,7 @@ def czysty_html(h):
     h = re.sub(r'<(p|h1|h2|h3|h4|ul|ol|li|strong|b|em|br)\s[^>]*>', r'<\1>', h)
     h = re.sub(r'<h1>', '<h2>', h).replace('</h1>', '</h2>')
     h = re.sub(r'<p>\s*(?:&nbsp;|\s)*</p>', '', h)
+    h = h.replace('biuro@aquaholm.pl', 'sklep@treg.pl')   # klient 30.11 16:41: e-mail sklepu sklep@treg.pl
     return h.strip()
 
 def tekst(sciezka, h1, tytul, opis, html_tresc, ld_typ='WebPage'):
@@ -913,19 +1046,19 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Płatność online: BLIK, przelew, karta.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li><li>Przelew bankowy.</li><li>Płatność przy odbiorze gotówką (przy dostawie kurierem).</li></ul>
+<ul><li>Płatność online: BLIK, przelew, karta.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li><li>Przelew bankowy.</li><li>Płatność przy odbiorze gotówką (przy dostawie kurierem, za pobraniem): prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li></ul>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>
 <p>Mamy profesjonalny serwis gwarancyjny i pogwarancyjny na terenie całego kraju oraz magazyn części zamiennych do naszych produktów. Do każdego produktu dołączamy dokument gwarancyjny z dowodem zakupu, instrukcją montażu i obsługi oraz drukiem reklamacyjnym. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym.</p>
-<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48503538038">503 538 038</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
+<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">660 489 335</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
 tekst('dostawa-i-platnosci', 'Dostawa i płatności', 'Dostawa, płatności, zwroty i serwis | TREG', 'Dostawa wanien i bieżni kurierem w całej Polsce, płatność BLIK, raty 0%, PayPo, przelew lub przy odbiorze. Zwroty 14 dni, serwis i części.', dost_html)
 
 kon = popraw_linki(wytnij('<section class="sek kontakt" id="kontakt"', '</section>') + '</section>')
 kon = kon.replace('<h2 id="h-kontakt">Zadzwoń albo napisz</h2>', '<h1 id="h-kontakt">Kontakt</h1><p class="lead" style="margin-top:12px">TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, NIP 543-200-95-88, REGON 200140166.</p>')
 kon = f'<div class="wrap" style="padding-top:clamp(22px,3vw,40px)"><nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / Kontakt</nav></div>' + kon
-zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. 503 538 038 | TREG', 'Kontakt ze sklepem TREG: tel. 503 538 038 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
-                           {'@context': 'https://schema.org', '@type': 'Store', 'name': 'TREG Łukasz Pawluczuk', 'telephone': '+48503538038', 'email': 'sklep@treg.pl', 'url': BAZA,
+zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. 660 489 335 | TREG', 'Kontakt ze sklepem TREG: tel. 660 489 335 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
+                           {'@context': 'https://schema.org', '@type': 'Store', 'name': 'TREG Łukasz Pawluczuk', 'telephone': '+48660489335', 'email': 'sklep@treg.pl', 'url': BAZA,
                             'address': {'@type': 'PostalAddress', 'streetAddress': 'ul. 30 Lipca 2', 'postalCode': '17-100', 'addressLocality': 'Bielsk Podlaski', 'addressCountry': 'PL'}}))
 
 fir = popraw_linki(wytnij('<section class="sek firma" id="firma"', '</section>') + '</section>')

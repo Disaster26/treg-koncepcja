@@ -3,7 +3,7 @@
 # Uruchamiac PO build.py.  Wynik: /wanny-z-hydromasazem-<miasto>/index.html + sitemap.xml
 import re, html as H, unicodedata
 
-BAZA = 'https://wylinka-podglad.pl/treg-koncepcja/'
+BAZA = 'https://treg.pl/'
 idx = open('index.html', encoding='utf-8').read()
 
 def wytnij(a, b, s=idx):
@@ -181,7 +181,7 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
     <h2 id="h-kontakt">Zadzwoń albo napisz</h2>
     <p class="lead" style="max-width:62ch;color:var(--mut);margin-top:14px">Odpowiemy na pytania o model, termin i dostawę {E(w)}. Telefon od poniedziałku do piątku, 9:00-18:00.</p>
     <div class="mkon">
-      <a class="btn ciem" href="tel:+48503538038">Zadzwoń: 503 538 038</a>
+      <a class="btn ciem" href="tel:+48660489335">Zadzwoń: 660 489 335</a>
       <a class="btn wa" href="{WA}" target="_blank" rel="noopener">WhatsApp: 660 489 335</a>
       <a class="btn aq" href="mailto:sklep@treg.pl">sklep@treg.pl</a>
     </div>

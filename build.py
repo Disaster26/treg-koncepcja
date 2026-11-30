@@ -1,4 +1,4 @@
-# Buduje index.html z src.html: logo TREG (SVG), znak Wylinki (oficjalny fragment), karty produktow, filmy.
+# Buduje index.html z src.html: logo TREG (SVG), karty produktow, filmy.
 # Nazwy, ceny i dostepnosc wanien i biezni z aquaholm.pl (Store API) - wg klienta obowiazujace, sprawdzone 20.11.2026.
 import html as H
 s = open('src.html', encoding='utf-8').read()
@@ -9,8 +9,6 @@ def logo(tekst):
             f'<rect x="15" y="16" width="27" height="27" fill="#D7140F"/>'
             f'<text x="54" y="44" fill="{tekst}" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg>')
 s = s.replace('{{LOGO}}', logo('#4A4A4A')).replace('{{LOGO_JASNE}}', logo('#FFFFFF'))
-s = s.replace('{{BADGE_STYLE}}', open('badge_style.part', encoding='utf-8').read().replace('<style>', '').replace('</style>', ''))
-s = s.replace('{{BADGE_LINK}}', open('badge_link.part', encoding='utf-8').read().strip())
 
 import json
 PROD = {p['id']: p for p in json.load(open('produkty.json', encoding='utf-8'))}

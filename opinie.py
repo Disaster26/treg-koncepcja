@@ -38,42 +38,43 @@ def karta(k):
     autor, kier, tekst = O[k]
     sklep = CENEO[kier][0]
     akap = ''.join(f'<p>{E(a, quote=False)}</p>' for a in tekst.split('\n\n'))
-    dl = ' dl' if len(tekst) > 380 else ''
+    dl = ' dl' if len(tekst) > 300 else ''
     return (f'<figure class="opk{dl}">{gwiazdki()}<blockquote class="opk-t">{akap}</blockquote>'
             + ('<button type="button" class="opk-r" aria-expanded="false">Czytaj całą opinię</button>' if dl else '')
             + f'<figcaption><span class="kw {kier}"></span><span><b>{E(autor)}</b><small>Opinia z Ceneo, {sklep} (marka TREG)</small></span></figcaption></figure>')
 
 CSS = '''
-/* opinie z Ceneo */
-.opn .sg{align-items:flex-end}
-.opn-oc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
-.opn-oc .r{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:10px 16px 10px 14px;background:#fff;border-left:6px solid var(--apv)}
-.opn-oc .r.aq{border-left-color:var(--aq)}
-.opn-oc b{font-size:clamp(30px,2.4vw,44px);line-height:1;font-weight:800;font-stretch:92%}
+/* opinie z Ceneo: belka oceny (ocena + marka TREG + Ceneo) i karty rownej wysokosci */
+.opn .sg{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:20px}.opn .sg h2{flex:1;min-width:0}.opn .sg .nav{flex:none}
+.opn h2{display:flex;align-items:center;gap:12px}
+.opn-b{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 32px;padding:20px 24px;background:#fff;border:1px solid var(--line)}
+.opn-oc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;margin:0}
+.opn-oc .r{display:flex;align-items:center;gap:16px;padding:0;background:none;border:0}
+.opn-oc b{font-size:clamp(36px,2.6vw,48px);line-height:1;font-weight:800;font-stretch:92%;color:var(--ink)}
 .opn-oc .gw{width:120px;height:24px}
-.opn-oc small{font-size:.95rem;color:var(--ink);font-weight:600}
-.opn .lead{max-width:62ch;color:var(--mut);margin-top:16px}
-.opn-oc .r small{display:block;margin-top:5px}
-.opn-oc .tg{display:inline-block;padding:5px 10px;background:var(--ink);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
-.opn-oc .tg i{font-style:normal;color:#fff}
-.opn-wk{max-width:62ch;margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--ink);color:var(--ink);font-size:.98rem;line-height:1.5}
+.opn-oc .r>span{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.opn-oc .tg{display:inline-block;padding:4px 10px;background:var(--ink);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+.opn-oc small{display:block;margin:0;font-size:.95rem;color:var(--ink);font-weight:600;line-height:1.35}
+.opn-a{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}
+.opn-a .btn{min-height:52px}
+.opn-wk{grid-column:1/-1;max-width:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);background:none;color:var(--ink);font-size:.95rem;line-height:1.55}
 .opn-wk b{font-weight:800}
-.opn-a{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.opn-a .btn{min-height:54px}
+.opn .lead{max-width:80ch;margin:16px 0 0;color:#3b4550;font-size:.98rem}
 .gw{display:block;fill:#a14a00;flex:none}
-.opn .tor{grid-auto-columns:min(86vw,clamp(300px,30vw,520px));align-items:start}
-.opk{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--apv);padding:22px 22px 20px;min-width:0;position:relative}
-.opk:has(.kw.aq){border-top-color:var(--aq)}
+.opn .tor{grid-auto-columns:min(86vw,clamp(300px,calc((100% - 48px)/3),520px));align-items:stretch;margin-top:24px;gap:24px}
+.opk{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:24px;min-width:0;position:relative}
 .opk .gw{width:110px;height:22px}
-.opk-t{margin:14px 0 0;font-size:1rem;line-height:1.6;color:var(--ink)}
-.opk-t p{margin:0}.opk-t p+p{margin-top:10px}
-.opk.dl:not(.on) .opk-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
-.opk-r{align-self:flex-start;margin-top:10px;padding:8px 0;min-height:44px;border:0;background:none;font:700 .98rem Archivo,"Archivo fb",Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.opk figcaption{display:flex;gap:12px;align-items:flex-start;margin-top:auto;padding-top:18px}
-.opk figcaption .kw{width:14px;height:14px;margin-top:6px}
-.opk figcaption b{display:block;font-size:1.02rem}
-.opk figcaption small{display:block;color:var(--mut);font-size:.9rem;line-height:1.4}
-@media (max-width:900px){.opn .sg{display:block}.opn-a{margin-top:20px}.opn-a .nav{display:none}.opn .tor{grid-auto-columns:min(84vw,420px)}.opk{padding:18px 18px 16px}}
+.opk-t{margin:16px 0 0;font-size:1rem;line-height:1.6;color:var(--ink)}
+.opk-t p{margin:0}.opk-t p+p{margin-top:12px}
+.opk.dl:not(.on) .opk-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.opk-r{align-self:flex-start;margin-top:8px;padding:8px 0;min-height:44px;border:0;background:none;font:700 .95rem Archivo,"Archivo fb",Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.opk figcaption{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.opk-t{margin-bottom:16px}
+.opk-r{margin-top:-8px;margin-bottom:12px}
+.opk figcaption .kw{width:12px;height:12px;margin:0;flex:none}
+.opk figcaption b{display:block;font-size:1rem}
+.opk figcaption small{display:block;color:#3b4550;font-size:.88rem;line-height:1.4}
+@media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn .sg .nav{display:none}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
 '''
 
 JS = ('<script>document.querySelectorAll(".opk-r").forEach(function(b){b.addEventListener("click",function(){var k=b.parentNode,on=k.classList.toggle("on");'
@@ -102,6 +103,7 @@ def sekcja(zestaw, tytul=None, lead=None):
         przyc = f'<a class="btn {kolej[0]}" href="{CENEO[kolej[0]][1]}" target="_blank" rel="noopener">Zobacz opinie na Ceneo</a>'
     nav = '<div class="nav" data-nav="opn-t"><button type="button" data-k="-1" aria-label="Poprzednie opinie"></button><button type="button" data-k="1" aria-label="Następne opinie"></button></div>'
     return (f'<section class="sek szary opn" id="opinie" aria-labelledby="h-opinie">\n  <div class="wrap">\n'
-            f'    <div class="sg"><div><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2><div class="opn-oc">{oceny}</div><p class="lead">{E(lead)}</p><p class="opn-wk">{WKROTCE}</p></div>'
-            f'<div class="opn-a">{przyc}{nav}</div></div>\n'
+            f'    <div class="sg"><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2>{nav}</div>\n'
+            f'    <div class="opn-b"><div class="opn-oc">{oceny}</div><div class="opn-a">{przyc}</div><p class="opn-wk">{WKROTCE}</p></div>\n'
+            f'    <p class="lead">{E(lead)}</p>\n'
             f'    <div class="tor" id="opn-t" data-tor>{"".join(karta(k) for k in klucze)}</div>\n  </div>\n{JS}\n</section>')
