@@ -23,7 +23,7 @@
     '<div class="wa-c"><div class="wa-m">Dzień dobry! W czym możemy pomóc? Napisz pytanie, a rozmowa otworzy się w WhatsAppie.</div>'+
     '<div class="wa-q"><button type="button">Pytanie o wannę</button><button type="button">Pytanie o bieżnię</button><button type="button">Termin dostawy</button></div></div>'+
     '<form class="wa-f"><label class="wa-l" style="position:absolute;left:-9999px" for="wa-t">Wiadomość</label><textarea id="wa-t" placeholder="Napisz wiadomość"></textarea><button type="submit">Wyślij</button></form>'+
-    '<p class="wa-i">Wiadomość wyślesz z własnego WhatsAppa na numer 660 489 335.</p>';
+    '<p class="wa-i">Wiadomość wyślesz z własnego WhatsAppa na numer 66 048 93 35.</p>';
   d.body.appendChild(p);d.body.appendChild(b);
   if(d.getElementById('mob'))d.body.classList.add('wa-mob');
   var t=p.querySelector('textarea');

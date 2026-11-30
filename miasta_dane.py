@@ -111,7 +111,7 @@ M = [
   'Bieżnie APVsport projektujemy i sprzedajemy pod własną marką, bez pośredników. Do Chorzowa wysyłamy serię APV8000 z silnikiem 5 KM, 6 KM i w wersji komercyjnej.',
   'Bieżnie APVsport prosto od firmy, bez pośredników.'),
  ('Koszalin', 'w Koszalinie', 'Koszalina', 'zachodniopomorskie',
-  'Zamówienie do Koszalina można złożyć w sklepie przez całą dobę. Pytania o model, termin albo dostawę najlepiej wysłać na WhatsAppie albo zadzwonić pod numer 660 489 335 w dni robocze.',
+  'Zamówienie do Koszalina można złożyć w sklepie przez całą dobę. Pytania o model, termin albo dostawę najlepiej wysłać na WhatsAppie albo zadzwonić pod numer 66 048 93 35 w dni robocze.',
   'Zamówienia przez całą dobę, pytania na WhatsAppie.'),
  ('Kalisz', 'w Kaliszu', 'Kalisza', 'wielkopolskie',
   'Wanny A9005 i A9008 mają po 180 x 120 cm. A9005 jest dostępna od ręki, A9008 na zamówienie z terminem 30 dni. Obie wysyłamy do Kalisza w cenie 7 490 zł.',
@@ -134,6 +134,6 @@ FAQ = [
  ('Co jest w komplecie z wanną?', 'Dokument gwarancyjny, instrukcja montażu i obsługi oraz druk reklamacyjny. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym. Serwis działa na terenie całego kraju, w 33 punktach.'),
  ('Jakie wymiary mają wanny?', 'Wanny prostokątne mają od 170 x 78 cm do 180 x 120 cm, narożne 140 x 140 cm albo 150 x 150 cm. Dokładne wymiary, także wysokość, są przy każdym modelu.'),
  ('Czym różnią się bieżnie APV8000 5 KM i 6 KM?', 'Obie mają pas biegowy 145 x 58 cm i ekran dotykowy Android. Wersja 5 KM kosztuje 4 790 zł i jest przeznaczona dla osób do 170 kg, wersja 6 KM 4 990 zł i do 180 kg. Do intensywnego używania jest wersja komercyjna za 5 590 zł.'),
- ('Jak zapytać o konkretny model {w}?', 'Najszybciej na WhatsAppie albo telefonicznie pod numerem 660 489 335, od poniedziałku do piątku w godzinach 9:00-18:00. Można też napisać na sklep@treg.pl.'),
+ ('Jak zapytać o konkretny model {w}?', 'Najszybciej na WhatsAppie albo telefonicznie pod numerem 66 048 93 35, od poniedziałku do piątku w godzinach 9:00-18:00. Można też napisać na sklep@treg.pl.'),
  ('Które modele są dostępne od ręki?', 'Obecnie od ręki są między innymi wanny A9014, A9011 i A9005 oraz pas piersiowy do bieżni. Większość wanien i wszystkie bieżnie APV8000 są na zamówienie z terminem 30 dni.'),
 ]

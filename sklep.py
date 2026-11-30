@@ -154,6 +154,11 @@ STYL_S = STYL_P.replace('</style>', '''
 .kg .zamf .btn{min-height:46px;font-size:.95rem;font-weight:600}.kg .zamf .odb{border-left-width:2px}
 .kg .dokup{border-color:#e3e8ec}.kg .dokup .war-t{font-weight:600}.kg .dokup b{font-weight:600}.kg .dokup .dk{min-height:34px;border-width:1px;font-weight:600;font-size:.84rem}
 .kg #lista{border-color:#e3e8ec}.kg .poz{border-color:#edf0f3}
+/* UX (klient 30.11 20:54-20:57): bledy przy polach, kwota przy przycisku, podsumowanie obok formularza */
+.kg .zamf .err{display:block;margin-top:4px;color:#b3261e;font-size:.8rem;font-weight:500}
+.kg .zamf input.bl{border-color:#b3261e;background:#fff8f7}.kg .zamf .zg.bl span{color:#b3261e}
+.kg .zamf .dz-f{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}.kg .zamf .dz-f b{font-size:1.15rem}
+@media (min-width:1001px){.kg>div:first-child{position:sticky;top:calc(var(--hh) + 12px)}}
 @media (max-width:700px){.kosz-s .kroki{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.kosz-s .kroki li{font-size:.68rem;gap:4px;padding-right:0;min-width:0;overflow-wrap:anywhere;min-height:34px;line-height:1.15}.kosz-s .kroki li::before{width:18px;height:18px;font-size:.68rem}}
 @media (max-width:480px){.kg .dokup li{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.kg .dokup img{width:56px;height:56px}}
 </style>''')
@@ -187,7 +192,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011i" defer></script>
+<script src="../koszyk.js?v=3011j" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -1013,7 +1018,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         {SUG}
         <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
-      <form class="zamf" id="zamowienie">
+      <form class="zamf" id="zamowienie" novalidate>
         <h2>Dane do zamówienia</h2>
         <div class="r2"><label>Imię i nazwisko<input type="text" name="n" autocomplete="name" required></label><label>Telefon<input type="tel" name="t" autocomplete="tel" required></label></div>
         <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
@@ -1028,6 +1033,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie przy odbiorze<small>Gotówką lub kartą w sklepie, bez dodatkowych opłat.</small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
+        <p class="dz-f">Do zapłaty <b id="dozap-f">0 zł</b></p>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
         <p class="komunikat">To podgląd sklepu: po kliknięciu zobaczysz stronę potwierdzenia, ale zamówienie nigdzie nie zostanie wysłane.</p>
       </form>
@@ -1073,7 +1079,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <li>Przy wannie albo bieżni na zamówienie przed wysyłką potwierdzimy termin realizacji.</li>
           <li>Dostawa 0 zł: kurier przywozi zamówienie przesyłką paletową pod wskazany adres, a przy odbiorze osobistym zadzwonimy, gdy będzie gotowe do odbioru w sklepie w Bielsku Podlaskim.</li>
         </ol>
-        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>660 489 335</b></a> albo napisz na WhatsAppie.</p>
+        <p style="margin-top:16px">Pytanie do zamówienia? Zadzwoń: <a href="tel:+48660489335"><b>66 048 93 35</b></a> albo napisz na WhatsAppie.</p>
         <div class="akc"><a class="btn aq" href="../wanny-z-hydromasazem/">Wanny z hydromasażem</a><a class="btn apv" href="../bieznie-elektryczne/">Bieżnie elektryczne</a></div>
       </aside>
     </div>
@@ -1116,13 +1122,13 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>
 <p>Mamy profesjonalny serwis gwarancyjny i pogwarancyjny na terenie całego kraju oraz magazyn części zamiennych do naszych produktów. Do każdego produktu dołączamy dokument gwarancyjny z dowodem zakupu, instrukcją montażu i obsługi oraz drukiem reklamacyjnym. Typ i okres gwarancji zależą od modelu i są opisane w dokumencie gwarancyjnym.</p>
-<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">660 489 335</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
+<p>Zwroty i reklamacje prosimy kierować na adres: TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, tel. <a href="tel:+48660489335">66 048 93 35</a>, e-mail <a href="mailto:sklep@treg.pl">sklep@treg.pl</a>.</p>'''
 tekst('dostawa-i-platnosci', 'Dostawa i płatności', 'Dostawa, płatności, zwroty i serwis | TREG', 'Dostawa wanien i bieżni 0 zł: kurier (przesyłka paletowa) lub odbiór osobisty w Bielsku Podlaskim. Płatność BLIK, raty 0%, PayPo, przelew lub przy odbiorze. Zwroty 14 dni, serwis i części.', dost_html)
 
 kon = popraw_linki(wytnij('<section class="sek kontakt" id="kontakt"', '</section>') + '</section>')
 kon = kon.replace('<h2 id="h-kontakt">Zadzwoń albo napisz</h2>', '<h1 id="h-kontakt">Kontakt</h1><p class="lead" style="margin-top:12px">TREG Łukasz Pawluczuk, ul. 30 Lipca 2, 17-100 Bielsk Podlaski, NIP 543-200-95-88, REGON 200140166.</p>')
 kon = f'<div class="wrap" style="padding-top:clamp(22px,3vw,40px)"><nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / Kontakt</nav></div>' + kon
-zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. 660 489 335 | TREG', 'Kontakt ze sklepem TREG: tel. 660 489 335 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
+zapisz('kontakt', podstrona('Kontakt: TREG Bielsk Podlaski, tel. 66 048 93 35 | TREG', 'Kontakt ze sklepem TREG: tel. 66 048 93 35 (pon.-pt. 9-18), sklep@treg.pl, ul. 30 Lipca 2, 17-100 Bielsk Podlaski. Wanny z hydromasażem i bieżnie.', 'kontakt/', kon,
                            {'@context': 'https://schema.org', '@type': 'Store', 'name': 'TREG Łukasz Pawluczuk', 'telephone': '+48660489335', 'email': 'sklep@treg.pl', 'url': BAZA,
                             'address': {'@type': 'PostalAddress', 'streetAddress': 'ul. 30 Lipca 2', 'postalCode': '17-100', 'addressLocality': 'Bielsk Podlaski', 'addressCountry': 'PL'}}))
 

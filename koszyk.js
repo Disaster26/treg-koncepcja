@@ -45,7 +45,7 @@
       li.querySelector('input').onchange=function(){var k2=czytaj();k2[i].il=Math.max(1,parseInt(this.value,10)||1);zapisz(k2);rysuj()};
       li.querySelector('.us').onclick=function(){var k2=czytaj();k2.splice(i,1);zapisz(k2);rysuj()};
       lista.appendChild(li)});
-    suma.textContent=zl(s);var ss=d.getElementById('suma-st');if(ss){ss.hidden=!(sr>s);ss.textContent=zl(sr)}var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);var pz=zam&&zam.querySelector('input[name=pl]:checked');if(pz&&pz.dataset.prowN)d.getElementById('prow-n').textContent=etyk(pz);d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s)}
+    suma.textContent=zl(s);var ss=d.getElementById('suma-st');if(ss){ss.hidden=!(sr>s);ss.textContent=zl(sr)}var pr=prow(s,zam),pw=d.getElementById('prow-w');if(pw){pw.hidden=!pr;d.getElementById('prow').textContent=zl2(pr);var pz=zam&&zam.querySelector('input[name=pl]:checked');if(pz&&pz.dataset.prowN)d.getElementById('prow-n').textContent=etyk(pz);d.getElementById('dozap').textContent=pr?zl2(s+pr):zl(s);var df=d.getElementById('dozap-f');if(df)df.textContent=d.getElementById('dozap').textContent}
     if(zam)zam.querySelectorAll('input[name=pl]').forEach(function(i){var e=i.parentNode.querySelector('[data-kw]');if(e)e.textContent='+ '+zl2(opl(s,i))});pusty.hidden=!!k.length;d.querySelectorAll('[data-pelny]').forEach(function(e){e.hidden=!k.length});
     /* sugerowane do biezni: zestaw dodatkow i pas piersiowy (jak w koszyku aquaholm.pl) */
     var sg=d.getElementById('sug');if(sg){var bz=k.some(function(p){return /\/bieznia-/.test(p.url||'')}),n=0;
@@ -60,7 +60,13 @@
   if(zam)zam.querySelectorAll('input[name=pl]').forEach(function(r){r.addEventListener('change',rysuj)});
   if(zam){d.querySelectorAll('input[name=dost]').forEach(function(r){r.addEventListener('change',dostawa)});dostawa()}
   /* zamowienie: w podgladzie tylko zapis w sessionStorage i strona potwierdzenia, nic nie jest wysylane */
-  if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!zam.checkValidity()){zam.reportValidity();return}
+  /* bledy przy polach zamiast dymkow przegladarki */
+  var KOM={n:'Wpisz imię i nazwisko.',t:'Wpisz numer telefonu, zadzwonimy w sprawie dostawy.',e:'Wpisz poprawny adres e-mail, wyślemy na niego potwierdzenie.',u:'Wpisz ulicę i numer.',k:'Wpisz kod pocztowy.',m:'Wpisz miejscowość.'};
+  function blad(i,pokaz){var l=i.closest('label'),e=l&&l.querySelector('.err');if(i.type==='checkbox'){l.classList.toggle('bl',pokaz);return}i.classList.toggle('bl',pokaz);if(pokaz&&!e&&l){e=d.createElement('small');e.className='err';e.textContent=KOM[i.name]||'Uzupełnij to pole.';l.appendChild(e)}if(!pokaz&&e)e.remove()}
+  function sprawdz(){var pierwszy=null;zam.querySelectorAll('input[required]').forEach(function(i){var ok=i.checkValidity();blad(i,!ok);if(!ok&&!pierwszy)pierwszy=i});if(pierwszy){pierwszy.focus();pierwszy.scrollIntoView({block:'center',behavior:'smooth'})}return !pierwszy}
+  if(zam)zam.addEventListener('input',function(e){var i=e.target;if(i.required&&(i.classList.contains('bl')||i.closest('.bl'))&&i.checkValidity())blad(i,false)});
+  if(zam)zam.addEventListener('change',function(e){var i=e.target;if(i.type==='checkbox'&&i.required&&i.checked)blad(i,false)});
+  if(zam)zam.addEventListener('submit',function(e){e.preventDefault();if(!sprawdz())return
     var k=czytaj(),s=0;k.forEach(function(p){s+=p.cena*p.il});
     var pl=zam.querySelector('input[name=pl]:checked'),f=zam.elements;
     var pr=prow(s,zam),dt=new Date(),p2=function(x){return ('0'+x).slice(-2)};var o={nr:'TREG/'+dt.getFullYear()+p2(dt.getMonth()+1)+p2(dt.getDate())+'/'+String(Math.floor(1000+Math.random()*9000)),przelew:!!(pl&&pl.hasAttribute('data-przelew')),poz:k,suma:s,prow:pr,prown:etyk(pl),pl:pl?pl.parentNode.querySelector('span').firstChild.textContent:'',odb:!!d.querySelector('input[name=dost][value=odbior]:checked')};o.adr=o.odb?'Sklep TREG, ul. 30 Lipca 2, 17-100 Bielsk Podlaski':[f.n.value,f.u.value,(f.k.value+' '+f.m.value).trim()].join(', ');
