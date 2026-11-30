@@ -640,8 +640,8 @@ def strona_produktu(p):
     # klient 30.11 13:59: szybkie przejscia do sekcji oferty (automatycznie z naglowkow tej oferty)
     def etyk(t, red):
         tl = t.lower()
-        if re.search(r'oferujemy .*wyposażenie', tl): return 'Wyposażenie / zestaw'
-        if 'pas piersiowy' in tl: return 'Pas piersiowy'
+        if re.search(r'oferujemy .*wyposażenie', tl): return 'Dodatkowe wyposażenie gratis'
+        if 'pas piersiowy' in tl: return 'Pas piersiowy w promocyjnej cenie'
         if red: return None
         if re.match(r'(prezentacja|film prezentowanego)', tl): return 'Filmy'
         if 'galeria' in tl: return 'Galeria zdjęć'
