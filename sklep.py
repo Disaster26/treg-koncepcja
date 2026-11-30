@@ -180,7 +180,7 @@ def opis_krotki(p):
 def karta(p, nag='h3'):
     k = kier(p); d = (p['dost'], p['czas']) if p['dost'] == 'zam' else DOST[p['dost']]
     st = f'<s>{zl(p["stara"])}</s>' if p['stara'] else ''
-    z = p['zdjecia'][0]
+    z = p['zdjecia'][PODOBNE_ZDJ.get(p['id'], 0)]
     if p['dost'] != 'brak':
         kup = (f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" '
                f'data-url="../{p["slug"]}/" data-img="../img/p/{z["m"][0]}">Dodaj do koszyka</button>')
