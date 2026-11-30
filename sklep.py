@@ -225,7 +225,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011p" defer></script>
+<script src="../koszyk.js?v=3011q" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -808,10 +808,10 @@ def strona_produktu(p):
     z0 = p['zdjecia'][0]
     kupuj = o['koszyk'] and p['dost'] != 'brak'
     if kupuj:
-        kup = (f'<div class="kup"><div class="ilosc"><button type="button" data-il="-1" aria-label="Mniej">-</button><input id="il" type="number" min="1" value="1" aria-label="Ilość"><button type="button" data-il="1" aria-label="Więcej">+</button></div>'
-               f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}">Dodaj do koszyka</button></div>')
+        kup = (f'<div class="kup kupt"><div class="ilosc"><button type="button" data-il="-1" aria-label="Mniej">-</button><input id="il" type="number" min="1" value="1" aria-label="Ilość"><button type="button" data-il="1" aria-label="Więcej">+</button></div>'
+               f'<button type="button" class="dok" data-kosz data-id="{p["id"]}" data-nazwa="{E(p["nazwa"])}" data-cena="{p["cena"]}" data-url="./" data-img="../img/p/{z0["m"][0]}">Dodaj do koszyka</button><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>')
     else:
-        kup = f'<div class="kup"><a class="dok pyt" href="{WA}" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a></div>'
+        kup = f'<div class="kup kupw"><a class="dok pyt" href="{WA}" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>'
     # podobne produkty: automatycznie z tej samej kategorii (wanny -> wanny, bieznie i akcesoria -> bieznie), tylko dostepne, kolejnosc jak w sklepie klienta
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
     kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
@@ -949,7 +949,6 @@ def strona_produktu(p):
         {kafle}
         {war}
         {kup}
-        <a class="ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Zamów przez telefon</small><b>+48 66 048 93 35</b></span></a>
         {raty}
         {dokup}
       </div>

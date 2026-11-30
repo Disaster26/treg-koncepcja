@@ -864,9 +864,12 @@ body{font-size:15px}
 /* ===== 30.11 tip-top: jedna skala odstepow (8/12/16/24/32/48), ciemny tekst, kolory marek, mniej ramek ===== */
 .zak .cena{margin-top:16px}.zak .dost{margin-top:8px}.zak .lf{margin-top:12px}
 .zak .fk,.zak .war,.zak .kup,.zak .dokup{margin-top:16px}.zak .raty{margin-top:12px}
-/* klient 30.11 21:02: kafelek "Zamow przez telefon" pod Dodaj do koszyka */
-.zak .ztel{order:6;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}.zak .ztel:hover{border-color:var(--ink);background:var(--g)}
-.zak .ztel svg{flex:none;color:var(--apv)}.zak .ztel span{display:flex;flex-direction:column;line-height:1.25}.zak .ztel small{font-size:.8rem;color:var(--mut)}.zak .ztel b{font-size:1rem;font-weight:600;letter-spacing:.01em}
+/* klient 30.11 21:25: "Zamow przez telefon" czarny jak Dodaj do koszyka, bezposrednio pod nim */
+.zak .kup.kupt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:8px}.zak .kup.kupt .ztel{grid-column:2}
+.zak .kup.kupw{display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px}
+.zak .kup .ztel{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;width:100%;text-decoration:none;white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
+.zak .kup .ztel svg{flex:none}.zak .kup .ztel>span{display:flex;flex-wrap:wrap;justify-content:center;column-gap:6px}.zak .kup .ztel>span>span{white-space:nowrap}
+@media (max-width:600px){.zak .kup .ztel{padding-left:10px;padding-right:10px;gap:8px;font-size:.9rem}.zak .kup .ztel svg{width:18px;height:18px}}
 .fk li,.bz .fk li{border-left:0;background:var(--g);padding:10px 12px}
 .fk span{color:#3b4550;letter-spacing:.03em}
 .kp .podt,.zak .cena small,.war-l small,.pk .cz,.media-s .siatka .fm2 figcaption{color:#3b4550}

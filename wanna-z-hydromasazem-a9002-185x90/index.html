@@ -1126,9 +1126,12 @@ body{font-size:15px}
 /* ===== 30.11 tip-top: jedna skala odstepow (8/12/16/24/32/48), ciemny tekst, kolory marek, mniej ramek ===== */
 .zak .cena{margin-top:16px}.zak .dost{margin-top:8px}.zak .lf{margin-top:12px}
 .zak .fk,.zak .war,.zak .kup,.zak .dokup{margin-top:16px}.zak .raty{margin-top:12px}
-/* klient 30.11 21:02: kafelek "Zamow przez telefon" pod Dodaj do koszyka */
-.zak .ztel{order:6;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}.zak .ztel:hover{border-color:var(--ink);background:var(--g)}
-.zak .ztel svg{flex:none;color:var(--apv)}.zak .ztel span{display:flex;flex-direction:column;line-height:1.25}.zak .ztel small{font-size:.8rem;color:var(--mut)}.zak .ztel b{font-size:1rem;font-weight:600;letter-spacing:.01em}
+/* klient 30.11 21:25: "Zamow przez telefon" czarny jak Dodaj do koszyka, bezposrednio pod nim */
+.zak .kup.kupt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:8px}.zak .kup.kupt .ztel{grid-column:2}
+.zak .kup.kupw{display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px}
+.zak .kup .ztel{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;width:100%;text-decoration:none;white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
+.zak .kup .ztel svg{flex:none}.zak .kup .ztel>span{display:flex;flex-wrap:wrap;justify-content:center;column-gap:6px}.zak .kup .ztel>span>span{white-space:nowrap}
+@media (max-width:600px){.zak .kup .ztel{padding-left:10px;padding-right:10px;gap:8px;font-size:.9rem}.zak .kup .ztel svg{width:18px;height:18px}}
 .fk li,.bz .fk li{border-left:0;background:var(--g);padding:10px 12px}
 .fk span{color:#3b4550;letter-spacing:.03em}
 .kp .podt,.zak .cena small,.war-l small,.pk .cz,.media-s .siatka .fm2 figcaption{color:#3b4550}
@@ -1265,8 +1268,7 @@ body{font-size:15px}
         <a class="lf" href="#filmy"><span class="od" aria-hidden="true"></span>Obejrzyj film (2)</a>
         <ul class="fk" aria-label="Najważniejsze parametry"><li><span>Wymiary</span><b>185 x 90 x 70 cm</b></li><li><span>Pojemność</span><b>220 l</b></li><li><span>Dysze powietrzne</span><b>20 szt.</b></li><li><span>Dysze wodne</span><b>10 szt.</b></li><li><span>Pompa wodna</span><b>1500 W</b></li><li><span>Podgrzewacz wody</span><b>2000 W</b></li></ul>
         
-        <div class="kup"><a class="dok pyt" href="https://wa.me/48660489335" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a></div>
-        <a class="ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Zamów przez telefon</small><b>+48 66 048 93 35</b></span></a>
+        <div class="kup kupw"><a class="dok pyt" href="https://wa.me/48660489335" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>
         <button type="button" class="raty" data-raty aria-haspopup="dialog"><span class="rt"><small>Kup od</small> <b>217,21 zł</b> <small>/mies.</small></span><span class="rl">raty</span></button><dialog class="raty-d" id="raty-d" aria-labelledby="raty-h" data-cena="7490"><div class="rd-in"><button type="button" class="rd-x" data-zamknij aria-label="Zamknij">&times;</button><h2 id="raty-h">Kalkulator rat</h2><p class="rd-c">Cena: <b>7 490,00 zł</b></p><label class="rd-l">Liczba rat<select id="raty-n"><option value="5" data-w="1.0">5 rat - 0%</option><option value="10" data-w="1.0">10 rat - 0%</option><option value="20" data-w="1.0" selected>20 rat - 0%</option><option value="30" data-w="1.36">30 rat</option><option value="40" data-w="1.36">40 rat</option><option value="50" data-w="1.45">50 rat</option></select></label><p class="rd-w"><span>Rata miesięczna</span><b id="raty-r"></b></p><p class="rd-s"><span>Łączna kwota do zapłaty</span><b id="raty-s"></b></p><p class="rd-0" id="raty-0">Raty 0%, RRSO 0%</p><button type="button" class="dok rd-b" disabled aria-disabled="true">Złóż wniosek</button><p class="rd-u">Kalkulator orientacyjny, wniosek w Raty Przelewy24 (Santander Consumer Bank, Alior Bank, Inbank) po uruchomieniu sklepu. Ostateczne warunki przedstawi bank przed zawarciem umowy.</p></div></dialog>
         
       </div>
@@ -1401,7 +1403,7 @@ wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(f
 })();
 </script>
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011p" defer></script>
+<script src="../koszyk.js?v=3011q" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

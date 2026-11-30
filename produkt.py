@@ -286,7 +286,7 @@ if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(e
 }})();
 </script>
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011p" defer></script>
+<script src="../koszyk.js?v=3011q" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
