@@ -250,9 +250,9 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {STOPKA}
 {LB}
 {skrypty}
-<script src="../app.js?v=3011z" defer></script>
-<script src="../koszyk.js?v=3011z" defer></script>
-<script src="../wa.js?v=3011z" data-firma="TREG" data-kolor="#1e2124" defer></script>
+<script src="../app.js?v=3012a" defer></script>
+<script src="../koszyk.js?v=3012a" defer></script>
+<script src="../wa.js?v=3012a" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
 '''
@@ -1065,6 +1065,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
     <div class="kg" data-pelny hidden>
       <div>
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
+        {SUG}
         <div class="zamf dost-b"><fieldset form="zamowienie"><legend>Dostawa</legend>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="kurier" checked><span>Kurier: 0 zł<small>Przesyłka paletowa</small></span></label>
           <label class="op"><input type="radio" name="dost" form="zamowienie" value="odbior"><span>Odbiór osobisty: 0 zł<small>Płatność online lub w sklepie</small></span></label>
@@ -1077,8 +1078,6 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <div class="kodr"><button type="button" class="lnk" id="kod-t" aria-expanded="false">Masz kod rabatowy?</button>
           <div id="kod-p" hidden><label for="kod-i" class="sr">Kod rabatowy</label><input type="text" id="kod-i" placeholder="Kod rabatowy" autocomplete="off"><button type="button" class="dk" id="kod-b">Zastosuj</button><small class="err" id="kod-k" hidden>Kod nieprawidłowy.</small></div></div>
         <p class="pyt-t">Masz pytania? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a> <span style="white-space:nowrap">(pon.-pt. 9:00-18:00)</span></p>
-        {SUG}
-        <p class="uw">Dostawa 0 zł: kurier (przesyłka paletowa) albo odbiór osobisty w sklepie w Bielsku Podlaskim. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
       <form class="zamf" id="zamowienie" novalidate>
         <div class="konto">
