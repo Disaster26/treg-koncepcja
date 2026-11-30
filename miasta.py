@@ -162,7 +162,7 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
     <div class="sg"><div><h2 id="h-dostawa">Dostawa do {E(dop)}, płatności i zwroty</h2></div></div>
     <div class="info4">
       <div><h3><span class="kw aq"></span>Dostawa</h3><ul><li><b>Kurier: 0 zł</b>, przesyłka paletowa</li><li><b>Odbiór osobisty: 0 zł</b> w sklepie w Bielsku Podlaskim, płatność online lub w sklepie</li><li>W Polsce zwykle 1 dzień roboczy od nadania (deklaracja firmy kurierskiej)</li></ul></div>
-      <div><h3><span class="kw apv"></span>Płatności</h3><ul><li>Przelew tradycyjny bez opłat</li><li>BLIK, karta, raty, PayPo</li><li>Gotówką przy odbiorze</li><li>W sklepie przy odbiorze osobistym</li></ul></div>
+      <div><h3><span class="kw apv"></span>Płatności</h3><ul><li>Przelew tradycyjny bez opłat</li><li>BLIK, karta, raty, PayPo</li><li>Gotówką przy odbiorze</li><li>Płatność w sklepie (odbiór osobisty)</li></ul></div>
       <div><h3><span class="kw aq"></span>Gwarancja i serwis</h3><ul><li>Dokument gwarancyjny i instrukcja montażu w komplecie</li><li>Serwis gwarancyjny i pogwarancyjny w całym kraju, 33 punkty serwisowe</li><li>Własny magazyn części zamiennych</li></ul></div>
       <div><h3><span class="kw apv"></span>Zwroty</h3><ul><li>14 dni na odstąpienie od umowy</li><li>Zwrot pieniędzy w ciągu 7 dni roboczych</li><li>Przesyłkę sprawdza się przy kurierze</li></ul></div>
     </div>
@@ -192,7 +192,7 @@ for i, (m, w, dop, woj, wst, krot) in enumerate(M):
 {STOPKA}
 {LB}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011k" defer></script>
+<script src="../koszyk.js?v=3011l" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>

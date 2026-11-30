@@ -192,7 +192,7 @@ def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
 {LB}
 {skrypty}
 <script src="../app.js" defer></script>
-<script src="../koszyk.js?v=3011k" defer></script>
+<script src="../koszyk.js?v=3011l" defer></script>
 <script src="../wa.js" data-firma="TREG" data-kolor="#1e2124" defer></script>
 </body>
 </html>
@@ -1031,7 +1031,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op" data-dost="kurier odbior"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata za przelew online / BLIK / kartę"><span>Przelew online / BLIK / karta<small data-kw>+ 0,00 zł</small></span></label>
           <label class="op" data-dost="kurier"><input type="radio" name="pl" data-stala="240" data-prow-n="Opłata za obsługę ratalną"><span>Raty<small>Opłata za obsługę ratalną: <span data-kw>+ 240,00 zł</span></small></span></label>
           <label class="op" data-dost="kurier"><input type="radio" name="pl" data-prow="1.55" data-prow-n="Opłata PayPo"><span>PayPo: zapłać za 30 dni<small data-kw>+ 0,00 zł</small></span></label>
-          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie przy odbiorze<small>Gotówką lub kartą w sklepie, bez dodatkowych opłat.</small></span></label>
+          <label class="op" data-dost="odbior" hidden><input type="radio" name="pl" data-sklep><span>Płatność w sklepie<small>Bez dodatkowych opłat</small></span></label>
         </fieldset>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
         <p class="dz-f">Do zapłaty <b id="dozap-f">0 zł</b></p>
@@ -1118,7 +1118,7 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Przelew tradycyjny: bez dodatkowych opłat. Dane do przelewu ({PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}) wysyłamy w wiadomości e-mail potwierdzającej zamówienie, w tytule numer zamówienia.</li><li>Płatność przy odbiorze (za pobraniem, przy dostawie kurierem).</li><li>Przelew online / BLIK / karta.</li><li>Raty.</li><li>PayPo: zapłać za 30 dni.</li><li>Płatność w sklepie przy odbiorze osobistym (gotówką lub kartą): bez dodatkowych opłat.</li></ul>
+<ul><li>Przelew tradycyjny: bez dodatkowych opłat. Dane do przelewu ({PRZELEW["odbiorca"]}, {PRZELEW["adres"]}, numer konta {PRZELEW["konto"]}) wysyłamy w wiadomości e-mail potwierdzającej zamówienie, w tytule numer zamówienia.</li><li>Płatność przy odbiorze (za pobraniem, przy dostawie kurierem).</li><li>Przelew online / BLIK / karta.</li><li>Raty.</li><li>PayPo: zapłać za 30 dni.</li><li>Płatność w sklepie (przy odbiorze osobistym): bez dodatkowych opłat.</li></ul>
 <p>Przy płatności przy odbiorze, przelewie online / BLIK / karcie, ratach i PayPo doliczana jest opłata, której kwotę koszyk wylicza automatycznie i pokazuje przy każdej metodzie przed złożeniem zamówienia. Przy odbiorze osobistym do wyboru: przelew online / BLIK / karta lub płatność w sklepie.</p>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
