@@ -837,4 +837,10 @@ body{font-size:15px}
 .obok .ob-f.ob1 .oi{display:block}
 .obok .ob-f.ob1 .oi img{display:block;width:100%!important;max-width:420px!important;max-height:none!important;height:auto!important;margin:0 auto 0 0}
 }
+/* wyrazne powiekszenie po najechaniu: warstwa nad trescia (JS), bez dawnego delikatnego skalowania w ramce */
+.js-zoom .opis .mk:hover .oi img,.js-zoom .opis .oi img{transform:none!important}
+.js-zoom .opis .oi{cursor:zoom-in}
+.zoomw{position:fixed;z-index:85;pointer-events:none;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:scale(.75);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
+.zoomw img{display:block;width:100%;height:100%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.zoomw{transition:none}}
 '''

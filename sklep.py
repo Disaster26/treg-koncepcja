@@ -278,6 +278,17 @@ t.addEventListener('touchstart',function(){dt=Date.now()},{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){wid=e[0].isIntersecting},{threshold:.2}).observe(t);
 setInterval(function(){if(st||!wid||d.hidden||Date.now()-dt<6000||t.scrollWidth<=t.clientWidth+4)return;var k=t.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20);
 if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:k,behavior:'smooth'})},2200)}
+/* klient 30.11 13:33: wyrazne powiekszenie zdjec po najechaniu (komputer): warstwa nad trescia ok. 1,7x, z cieniem, w granicach ekranu i rozdzielczosci pliku; klik = lightbox */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){d.documentElement.classList.add('js-zoom');var zw=null,zt=null;
+function zdejmij(){clearTimeout(zt);if(zw){var x=zw;zw=null;x.style.opacity='0';x.style.transform='scale(.75)';setTimeout(function(){x.remove()},180)}}
+d.querySelectorAll('.opis .oi img').forEach(function(im){var b=im.closest('.oi');
+b.addEventListener('mouseenter',function(){zdejmij();zt=setTimeout(function(){if(innerWidth<901)return;var r=im.getBoundingClientRect();if(r.width<40)return;
+var src=b.dataset.lb||im.currentSrc||im.src,nw=im.naturalWidth||r.width,k=Math.min(1.7,nw/r.width,(innerWidth-32)/r.width,(innerHeight-32)/r.height);if(k<1.15)k=Math.min(1.15,(innerWidth-32)/r.width,(innerHeight-32)/r.height);
+var w=r.width*k,h=r.height*k,x=Math.max(16,Math.min(innerWidth-16-w,r.left+r.width/2-w/2)),y=Math.max(16,Math.min(innerHeight-16-h,r.top+r.height/2-h/2));
+var z=d.createElement('div');z.className='zoomw';z.setAttribute('aria-hidden','true');z.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
+var i2=new Image();i2.alt='';i2.src=src;z.appendChild(i2);d.body.appendChild(z);zw=z;requestAnimationFrame(function(){requestAnimationFrame(function(){if(zw===z){z.style.opacity='1';z.style.transform='none'}})})},90)});
+b.addEventListener('mouseleave',zdejmij);b.addEventListener('click',zdejmij)});
+addEventListener('scroll',zdejmij,{passive:true});addEventListener('blur',zdejmij)}
 /* zdjecia z boku w opisie wsuwaja sie przy przewijaniu (klient 30.11, jak ircsklep.pl) */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var wj=[].slice.call(d.querySelectorAll('.opis .ob-f,.opis .siatka.jeden')).filter(function(x){return !(x.classList.contains('siatka')&&x.closest('.ob-f'))});
 wj.forEach(function(x){x.classList.add('wj')});var iw=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('wjv');iw.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});wj.forEach(function(x){iw.observe(x)})}
