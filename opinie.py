@@ -41,7 +41,7 @@ def karta(k):
     dl = ' dl' if len(tekst) > 380 else ''
     return (f'<figure class="opk{dl}">{gwiazdki()}<blockquote class="opk-t">{akap}</blockquote>'
             + ('<button type="button" class="opk-r" aria-expanded="false">Czytaj całą opinię</button>' if dl else '')
-            + f'<figcaption><span class="kw {kier}"></span><span><b>{E(autor)}</b><small>Opinia z Ceneo, sklep {sklep}</small></span></figcaption></figure>')
+            + f'<figcaption><span class="kw {kier}"></span><span><b>{E(autor)}</b><small>Opinia z Ceneo, {sklep} (marka TREG)</small></span></figcaption></figure>')
 
 CSS = '''
 /* opinie z Ceneo */
@@ -53,6 +53,11 @@ CSS = '''
 .opn-oc .gw{width:120px;height:24px}
 .opn-oc small{font-size:.95rem;color:var(--ink);font-weight:600}
 .opn .lead{max-width:62ch;color:var(--mut);margin-top:16px}
+.opn-oc .r small{display:block;margin-top:5px}
+.opn-oc .tg{display:inline-block;padding:5px 10px;background:var(--ink);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.opn-oc .tg i{font-style:normal;color:#fff}
+.opn-wk{max-width:62ch;margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--ink);color:var(--ink);font-size:.98rem;line-height:1.5}
+.opn-wk b{font-weight:800}
 .opn-a{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .opn-a .btn{min-height:54px}
 .gw{display:block;fill:#a14a00;flex:none}
@@ -74,27 +79,29 @@ CSS = '''
 JS = ('<script>document.querySelectorAll(".opk-r").forEach(function(b){b.addEventListener("click",function(){var k=b.parentNode,on=k.classList.toggle("on");'
       'b.setAttribute("aria-expanded",on);b.textContent=on?"Zwiń opinię":"Czytaj całą opinię"})})</script>')
 
+WKROTCE = '<b>Wkrótce wspólna ocena TREG.</b> Po zebraniu opinii pod treg.pl (Opinie Zaufane Ceneo) ta sekcja pokaże wspólną ocenę ze wszystkich sklepów TREG.'
+
 def sekcja(zestaw, tytul=None, lead=None):
     """zestaw: futura / bieznia / wanna / glowna"""
     klucze = ZESTAWY[zestaw]
     kier = {O[k][1] for k in klucze}
     kolej = [x for x in ('apv', 'aq') if x in kier]
     if tytul is None:
-        tytul = {'futura': 'Opinie kupujących bieżnie APVsport', 'bieznia': 'Opinie kupujących bieżnie APVsport',
-                 'wanna': 'Opinie kupujących wanny Aquaholm', 'glowna': 'Opinie klientów TREG'}[zestaw]
+        tytul = {'futura': 'Opinie kupujących bieżnie w apvsport.pl, sklepie marki TREG', 'bieznia': 'Opinie kupujących bieżnie w apvsport.pl, sklepie marki TREG',
+                 'wanna': 'Opinie kupujących wanny w aquaholm.pl, sklepie marki TREG', 'glowna': 'Opinie kupujących sklepów marki TREG: apvsport.pl i aquaholm.pl'}[zestaw]
     if lead is None:
         if len(kolej) == 2:
-            lead = '5 najlepszych opinii kupujących z Ceneo: bieżnie ze sklepu apvsport.pl i wanny ze sklepu aquaholm.pl. Oba sklepy prowadzi TREG z Bielska Podlaskiego.'
+            lead = '5 najlepszych opinii kupujących z Ceneo: bieżnie ze sklepu apvsport.pl i wanny ze sklepu aquaholm.pl. Oba sklepy to marki TREG z Bielska Podlaskiego.'
         else:
-            lead = f'5 najlepszych opinii kupujących ze sklepu {CENEO[kolej[0]][0]} na Ceneo. Sklep prowadzi TREG z Bielska Podlaskiego, pełne teksty bez skrótów.'
+            lead = f'5 najlepszych opinii kupujących ze sklepu {CENEO[kolej[0]][0]} na Ceneo. {CENEO[kolej[0]][0]} to sklep marki TREG z Bielska Podlaskiego, pełne teksty bez skrótów.'
     kw = kolej[0] if len(kolej) == 1 else 'apv'
-    oceny = ''.join(f'<div class="r {k}"><b>5,0</b>{gwiazdki()}<small>Ocena sklepu {CENEO[k][0]} na Ceneo</small></div>' for k in kolej)
+    oceny = ''.join(f'<div class="r {k}"><b>5,0</b>{gwiazdki()}<span><span class="tg">Sklep marki TREG</span><small>Ocena sklepu {CENEO[k][0]} (marka TREG) na Ceneo</small></span></div>' for k in kolej)
     if len(kolej) == 2:
         przyc = ''.join(f'<a class="btn {k}" href="{CENEO[k][1]}" target="_blank" rel="noopener">Zobacz opinie {CENEO[k][0]} na Ceneo</a>' for k in kolej)
     else:
         przyc = f'<a class="btn {kolej[0]}" href="{CENEO[kolej[0]][1]}" target="_blank" rel="noopener">Zobacz opinie na Ceneo</a>'
     nav = '<div class="nav" data-nav="opn-t"><button type="button" data-k="-1" aria-label="Poprzednie opinie"></button><button type="button" data-k="1" aria-label="Następne opinie"></button></div>'
     return (f'<section class="sek szary opn" id="opinie" aria-labelledby="h-opinie">\n  <div class="wrap">\n'
-            f'    <div class="sg"><div><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2><div class="opn-oc">{oceny}</div><p class="lead">{E(lead)}</p></div>'
+            f'    <div class="sg"><div><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2><div class="opn-oc">{oceny}</div><p class="lead">{E(lead)}</p><p class="opn-wk">{WKROTCE}</p></div>'
             f'<div class="opn-a">{przyc}{nav}</div></div>\n'
             f'    <div class="tor" id="opn-t" data-tor>{"".join(karta(k) for k in klucze)}</div>\n  </div>\n{JS}\n</section>')
