@@ -614,8 +614,18 @@ def strona_produktu(p):
     zakl = ''
     # klient 30.11 (WA, zrzut): "Opis produktu" z marka po prawej, opis zwiniety z wygaszeniem i przycisk "Rozwiń pełen opis" / "Zwiń opis"
     CHV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2><span class="op-m">{marka}</span></div><div class="opz" id="s-opis"><div class="opis" id="opis-t" data-grupa>\n'
-            + '\n'.join(ciag) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div></div>')
+    # 30.11 (koordynacja): zwiniety tylko TEKST opisu; tabela na gorze zawsze widoczna, a sekcje pod tekstem
+    # (ramki promocji, Pas piersiowy, Filmy, Galeria, Prezentowana bieżnia, Pakowanie / w wannach od filmow) zawsze widoczne
+    def kotwica(b):
+        if b.startswith('<div class="obok') or b.startswith('<div class="media-s'): return True
+        if b.startswith('<h3') and ('class="red"' in b or re.search(r'rysunki|schemat|galeria|pakowanie|prezentowana', re.sub(r'<[^>]+>', '', b), re.I)): return True
+        return False
+    a0 = next((k for k, b in enumerate(ciag) if b.startswith('<h3') and not kotwica(b)), len(ciag))
+    a1 = next((k for k in range(a0, len(ciag)) if kotwica(ciag[k])), len(ciag))
+    gora, tekst, dol = ciag[:a0], ciag[a0:a1], ciag[a1:]
+    zw = (f'<div class="opz-t{" po-g" if gora else ""}" id="opis-t">\n' + '\n'.join(tekst) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div>') if tekst else ''
+    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2><span class="op-m">{marka}</span></div><div class="opz" id="s-opis"><div class="opis" data-grupa>\n'
+            + '\n'.join(gora) + zw + '\n'.join(dol) + '\n</div></div>')
     FK = fakty(p, o)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]

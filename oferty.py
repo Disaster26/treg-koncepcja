@@ -697,8 +697,11 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .op-m{font-weight:700;color:#4a5560;font-size:1.05rem;white-space:nowrap}
 .opz>.opis{margin-top:0;position:relative}
 .opz>.opis{padding-top:14px}
-.opis.zw{max-height:265px;overflow:hidden;cursor:pointer}
-.opis.zw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),#fff 92%);pointer-events:none}
+.opz-t{position:relative}
+.opz-t.po-g>h3:first-child{margin-top:clamp(32px,3vw,48px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--line)}
+.opz-t.zw{max-height:265px;overflow:hidden;cursor:pointer}
+.opz-t.po-g.zw{max-height:330px}
+.opz-t.zw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),#fff 92%);pointer-events:none}
 .op-b{display:flex;justify-content:center;margin-top:14px}
 .rozw{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 26px;border:2px solid #16325c;border-radius:8px;background:#fff;color:#16325c;font:700 1rem Archivo,Arial,sans-serif;cursor:pointer}
 .rozw:hover{background:#16325c;color:#fff}
