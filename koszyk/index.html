@@ -1005,9 +1005,9 @@ body{font-size:15px}
 .zakl2 a{color:#4d5862;font-size:.95rem;white-space:nowrap}
 .zakl2 a:hover,.zakl2 a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .zakl2 .wrap::-webkit-scrollbar{display:none}
-.opis h3[id],.opis .media-s[id]{scroll-margin-top:calc(var(--hh) + 70px)}
-#opis{scroll-margin-top:calc(var(--hh) + 56px)}
-@media (max-width:900px){.zakl2 .wrap{gap:20px}.zakl2 a{font-size:.9rem;padding:12px 0 10px}.opis h3[id],.opis .media-s[id]{scroll-margin-top:calc(var(--hh) + 120px)}#opis{scroll-margin-top:calc(var(--hh) + 110px)}}
+/* html ma scroll-padding-top = naglowek + 56 px (pasek przejsc), tu tylko maly odstep */
+.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:14px!important}
+@media (max-width:900px){.zakl2 .wrap{gap:20px}.zakl2 a{font-size:.9rem;padding:12px 0 10px}.opis h3[id],.opis .media-s[id],#opis{scroll-margin-top:66px!important}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 
 </head>
