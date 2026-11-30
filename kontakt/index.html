@@ -928,6 +928,19 @@ details.sk>.opis{margin-top:0;padding-bottom:26px}
 .opis .par th,.opis .par td{padding:3px 10px}
 
 @media (max-width:900px){.opis .of-i{width:100%!important;margin:0!important}}
+
+/* przycisk odtwarzania: zawsze na srodku miniatury filmu, bez dodatkowego kwadratu w rogu */
+.fa .od,.ft .fr .fa .od,.fl .reszta .fa .od{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
+.fa .od::after{display:none}
+
+/* pasek promocji: jeden rowny rzad, wieksze ikony */
+.opis .ikony,.ikony-w .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opis .ikony li,.ikony-w .ikony li{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:14px 6px 12px;gap:10px;font-size:.84rem;line-height:1.25}
+.opis .ikony .ik,.ikony-w .ikony .ik{width:54px;height:54px}.opis .ikony .ik svg,.ikony-w .ikony .ik svg{width:30px;height:30px}
+.ikony-w .ikony .ik::before{display:none}
+@media (max-width:560px){.opis .ikony,.ikony-w .ikony{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.opis .ikony li,.ikony-w .ikony li{padding:9px 2px 8px;gap:6px;font-size:10.5px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.opis .ikony .ik,.ikony-w .ikony .ik{width:36px;height:36px}.opis .ikony .ik svg,.ikony-w .ikony .ik svg{width:21px;height:21px}}
 @media (max-width:900px){#tresc{padding-top:63px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "TREG Łukasz Pawluczuk", "telephone": "+48503538038", "email": "sklep@treg.pl", "url": "https://wylinka-podglad.pl/treg-koncepcja/", "address": {"@type": "PostalAddress", "streetAddress": "ul. 30 Lipca 2", "postalCode": "17-100", "addressLocality": "Bielsk Podlaski", "addressCountry": "PL"}}</script>
 </head>
