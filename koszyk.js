@@ -6,7 +6,7 @@
   function zapisz(k){try{localStorage.setItem(KL,JSON.stringify(k))}catch(e){}licznik(k)}
   function zl(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł'}
   function zl2(n){var t=n.toFixed(2).split('.');return t[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+t[1]+' zł'}
-  /* prowizja za pobraniem (klient 30.11 16:53): procent od wartosci zamowienia, jawnie przy metodzie i w podsumowaniu */
+  /* prowizja za platnosc online/BLIK i za pobraniem (klient 30.11 16:53): procent od wartosci zamowienia, jawnie przy metodzie i w podsumowaniu */
   function prow(s,f){var p=f&&f.querySelector('input[name=pl]:checked'),r=p&&p.dataset.prow?Math.round(s*parseFloat(p.dataset.prow))/100:0;return r}
   function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
   function licznik(k){var n=0;(k||czytaj()).forEach(function(p){n+=p.il});

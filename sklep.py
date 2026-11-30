@@ -951,7 +951,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
         <p class="razem"><span>Dostawa kurierem</span><b>0 zł, transport gratis</b></p>
-        <p class="razem" id="prow-w" hidden><span>Prowizja za pobraniem (1,4835%)</span><b id="prow">0 zł</b></p>
+        <p class="razem" id="prow-w" hidden><span>Prowizja za płatność (1,4835%)</span><b id="prow">0 zł</b></p>
         <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         <p class="uw">Transport gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
@@ -965,7 +965,7 @@ kosz = f'''<section class="kosz-s" aria-labelledby="h1">
           <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
         </fieldset>
         <fieldset><legend>Płatność</legend>
-          <label class="op"><input type="radio" name="pl" checked><span>Płatność online: BLIK, przelew, karta</span></label>
+          <label class="op"><input type="radio" name="pl" checked data-prow="1.4835"><span>Płatność online: BLIK, przelew, karta<small>Prowizja 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
           <label class="op"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
           <label class="op"><input type="radio" name="pl"><span>Przelew tradycyjny</span></label>
@@ -995,7 +995,7 @@ potw = f'''<section class="kosz-s" aria-labelledby="h1">
           <dt>Razem za produkty</dt><dd id="p-suma">-</dd>
           <dt>Dostawa</dt><dd>Kurier: 0 zł, transport gratis</dd>
           <dt>Płatność</dt><dd id="p-pl">-</dd>
-          <dt id="p-prow-t" hidden>Prowizja za pobraniem (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
+          <dt id="p-prow-t" hidden>Prowizja za płatność (1,4835%)</dt><dd id="p-prow" hidden>-</dd>
           <dt>Do zapłaty</dt><dd id="p-dozap">-</dd>
           <dt>Adres dostawy</dt><dd id="p-adr">-</dd>
         </dl>
@@ -1046,7 +1046,7 @@ dost_html = f'''<p>Sklep treg.pl prowadzi TREG Łukasz Pawluczuk z Bielska Podla
 <li>Produkty oznaczone „na zamówienie” mają czas realizacji 30 dni. Przed wysyłką potwierdzimy termin.</li></ul>
 <p><b>Sprawdź przesyłkę przy kurierze.</b> Reklamacje uszkodzeń mechanicznych powstałych w transporcie rozpatrujemy na podstawie protokołu reklamacyjnego spisanego w obecności doręczyciela.</p>
 <h2>Płatności</h2>
-<ul><li>Płatność online: BLIK, przelew, karta.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li><li>Przelew bankowy.</li><li>Płatność przy odbiorze gotówką (przy dostawie kurierem, za pobraniem): prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li></ul>
+<ul><li>Płatność online: BLIK, przelew, karta: prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li><li>Raty 0%.</li><li>PayPo: zapłać za 30 dni.</li><li>Przelew bankowy.</li><li>Płatność przy odbiorze gotówką (przy dostawie kurierem, za pobraniem): prowizja 1,4835% wartości zamówienia, doliczana w koszyku.</li></ul>
 <h2>Zwroty</h2>
 <p>Kupując przez internet jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania towaru, bez podawania przyczyny. Zwracany towar musi być nieużywany, w oryginalnym opakowaniu i kompletny (z osprzętem). Pieniądze za zwrócony towar odeślemy na podane konto lub adres w ciągu 7 dni roboczych. Koszty zwrotu ponosi kupujący. Pokrywamy koszty przesyłek wynikłych z błędnej realizacji zamówienia przez nasz sklep. Szczegóły w <a href="../regulamin/">regulaminie</a>.</p>
 <h2>Gwarancja i serwis</h2>

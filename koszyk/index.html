@@ -1167,7 +1167,7 @@ body{font-size:15px}
         <ul id="lista" aria-label="Produkty w koszyku"></ul>
         <p class="razem"><span>Razem za produkty</span><b id="suma">0 zł</b></p>
         <p class="razem"><span>Dostawa kurierem</span><b>0 zł, transport gratis</b></p>
-        <p class="razem" id="prow-w" hidden><span>Prowizja za pobraniem (1,4835%)</span><b id="prow">0 zł</b></p>
+        <p class="razem" id="prow-w" hidden><span>Prowizja za płatność (1,4835%)</span><b id="prow">0 zł</b></p>
         <p class="razem"><span>Do zapłaty</span><b id="dozap">0 zł</b></p>
         <p class="uw">Transport gratis na wszystkie produkty, także na wanny i bieżnie wysyłane jako przesyłki nadwymiarowe. Zamawiając wannę lub bieżnię na zamówienie, przed wysyłką potwierdzimy termin realizacji.</p>
       </div>
@@ -1181,7 +1181,7 @@ body{font-size:15px}
           <label class="op"><input type="radio" name="dost" checked><span>Kurier: 0 zł, transport gratis<small>Także przesyłki nadwymiarowe i bardzo ciężkie, ubezpieczone.</small></span></label>
         </fieldset>
         <fieldset><legend>Płatność</legend>
-          <label class="op"><input type="radio" name="pl" checked><span>Płatność online: BLIK, przelew, karta</span></label>
+          <label class="op"><input type="radio" name="pl" checked data-prow="1.4835"><span>Płatność online: BLIK, przelew, karta<small>Prowizja 1,4835% wartości zamówienia<span data-prow-kw></span></small></span></label>
           <label class="op"><input type="radio" name="pl"><span>Raty 0%</span></label>
           <label class="op"><input type="radio" name="pl"><span>PayPo: zapłać za 30 dni</span></label>
           <label class="op"><input type="radio" name="pl"><span>Przelew tradycyjny</span></label>
