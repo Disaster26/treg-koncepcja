@@ -665,6 +665,7 @@ def strona_produktu(p):
                 atr = atr + f' id="{hid}"'
             uzyte.add(hid); SPIS.append((hid, e))
         return f'<h3{atr}>{txt}</h3>'
+    szcz = szcz.replace('Oferujemy Państwu dodatkowe wyposażenie bieżni obejmujące', 'Oferujemy Państwu dodatkowe wyposażenie bieżni gratis obejmujące')   # klient 30.11 14:18
     szcz = re.sub(r'<h3((?: [^>]*)?)>(.*?)</h3>', h3id, szcz, flags=re.S)
     nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
              + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
