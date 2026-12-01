@@ -18,7 +18,7 @@
   '@media (min-width:761px) and (max-width:1199px){.wa-b .wa-t{display:none}}'+
   '@media (max-width:760px){.wa-b{right:14px;bottom:14px;width:58px;height:58px}.wa-b .wa-t{display:none}.wa-p{right:12px;bottom:84px}.mob.widac~.wa-b{bottom:84px}.mob.widac~.wa-p{bottom:152px}}'+
   '@media (prefers-reduced-motion:reduce){.wa-b{transition:none}}';
-  var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);setTimeout(function(){ /* przycisk w osobnym zadaniu niz style */
+  if(!d.getElementById('wa-css')){var st=d.createElement('style');st.textContent=css;d.head.appendChild(st)}setTimeout(function(){ /* przycisk w osobnym zadaniu niz style */
   var ik='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.6v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.7 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
   var b=d.createElement('button');b.type='button';b.className='wa-b';b.setAttribute('aria-label','Czat WhatsApp: napisz do nas');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','wa-p');
   b.innerHTML=ik+'<span class="wa-t" aria-hidden="true">Napisz na WhatsAppie</span>';
