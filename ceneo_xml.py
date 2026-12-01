@@ -66,11 +66,16 @@ def adres_na_zywo(slug, cena, zywe, cache={}):
     url = x['permalink']
     if url not in cache:
         r = requests.get(url, headers=UA, timeout=60, allow_redirects=True)
-        cache[url] = (r.status_code, r.url)
+        s = r.content.decode('utf-8', 'replace')
+        h1 = re.search(r'<h1[^>]*product_title[^>]*>(.*?)</h1>', s, re.S)
+        prod = re.search(r'Producent\s*</td>\s*<td[^>]*>(.*?)</td>', s, re.S)
+        cache[url] = (r.status_code, r.url, czysty(h1.group(1)) if h1 else '', czysty(prod.group(1)) if prod else '')
         time.sleep(0.6)
-    st, kon = cache[url]
+    st, kon, tytul, producent = cache[url]
     if st != 200: return None, f'strona na zywym treg.pl zwraca {st} ({url})'
-    return kon, None
+    if not tytul: return None, f'brak tytulu produktu na stronie ({url})'
+    # nazwa i producent dokladnie jak na stronie treg.pl, do ktorej prowadzi url (bez nazw z aquaholm.pl)
+    return dict(url=kon, name=tytul, producent=producent), None
 
 # Ceneo avail: 1 = dostepny (wysylka do 24 h), 3 = do 3 dni, 7 = do tygodnia, 14 = powyzej tygodnia, 90 = na zamowienie, 99 = brak informacji
 def avail(txt, schema):
@@ -136,15 +141,19 @@ for p in P:
     if av is None and not Z_BRAKIEM:
         pominiete.append((p['id'], p['slug'])); continue
     ean = pr.get('gtin13')
-    url = SKLEP + p['slug'] + '/'
+    # domyslnie nazwa i producent ze strony podgladu = strona nowego treg.pl (url w trybie --nowy-sklep)
+    zyw = dict(url=SKLEP + p['slug'] + '/', name=czysty(pr['name']), producent=pr['brand']['name'])
     if not NOWY_SKLEP:
-        url, powod = adres_na_zywo(p['slug'], pr['offers']['price'], ZYWE)
-        if not url:
+        zyw, powod = adres_na_zywo(p['slug'], pr['offers']['price'], ZYWE)
+        if not zyw:
             bez_zywego.append((p['id'], p['slug'], powod)); continue
-    oferty.append(dict(id=str(p['id']), url=url, price=f"{float(pr['offers']['price']):.2f}",
-                       avail=av or '99', stock=None if av else '0', cat=KAT[p['typ']], name=czysty(pr['name']),
+    oferty.append(dict(id=str(p['id']), url=zyw['url'], price=f"{float(pr['offers']['price']):.2f}",
+                       avail=av or '99', stock=None if av else '0', cat=KAT[p['typ']], name=zyw['name'],
                        imgs=zdjecia(p), desc=opis_strony(s, p),
-                       producent=pr['brand']['name'], kod=kod(pr.get('sku'), p), ean=ean if ean_ok(ean) else None))
+                       producent=zyw['producent'],
+                       # Feed treg.pl bez EAN i kodu producenta: te dane na podgladzie sa przejete z aquaholm.pl i powoduja
+                       # laczenie ofert treg.pl z aquaholm/apvsport w jedna karte Ceneo (decyzja klienta 01.12). Niczego nie zmyslamy.
+                       kod='', ean=None))
 
 # EAN powtorzony w kilku produktach = blad danych, nie wysylamy
 from collections import Counter
@@ -163,7 +172,7 @@ for o in oferty:
     L.append(f'<name>{cdata(o["name"])}</name>')
     L.append('<imgs>' + f'<main url={quoteattr(o["imgs"][0])}/>' + ''.join(f'<i url={quoteattr(u)}/>' for u in o['imgs'][1:]) + '</imgs>')
     L.append(f'<desc>{cdata(o["desc"])}</desc>')
-    a = [('Producent', o['producent'])]
+    a = [('Producent', o['producent'])] if o['producent'] else []
     if o['kod']: a.append(('Kod_producenta', o['kod']))
     if o['ean']: a.append(('EAN', o['ean']))
     L.append('<attrs>' + ''.join(f'<a name="{n}">{cdata(v)}</a>' for n, v in a) + '</attrs>')
@@ -175,4 +184,4 @@ for i, sl in pominiete: print('  -', i, sl)
 if bez_zywego:
     print(f'pominiete do startu nowej strony (brak dzialajacego odpowiednika na zywym treg.pl): {len(bez_zywego)}')
     for i, sl, pw in bez_zywego: print('  -', i, sl, '|', pw)
-for o in oferty: print('  +', o['id'], o['price'], o['url'])
+for o in oferty: print('  +', o['id'], o['price'], o['url'], '|', o['name'], '|', o['producent'])
