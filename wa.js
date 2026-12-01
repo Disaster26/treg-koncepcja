@@ -46,7 +46,7 @@
   }
   /* start przy pierwszym ruchu uzytkownika (mysz, dotyk, przewiniecie, klawisz) albo najpozniej 4 s po zaladowaniu */
   var E=['pointermove','pointerdown','touchstart','wheel','keydown'],ok=false;
-  function raz(){if(ok)return;ok=true;E.forEach(function(e){removeEventListener(e,raz,true)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:600})}
+  function raz(e){if(ok||(e&&e.type==='pointermove'&&!e.movementX&&!e.movementY))return;ok=true;E.forEach(function(e){removeEventListener(e,raz,true)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:600})}
   E.forEach(function(e){addEventListener(e,raz,{capture:true,passive:true})});
   function poLoad(){setTimeout(raz,4000)}
   if(d.readyState==='complete')poLoad();else window.addEventListener('load',poLoad);
