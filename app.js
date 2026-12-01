@@ -1,4 +1,5 @@
 (function(){
+  function naWidoku(el,fn){if(!('IntersectionObserver' in window))return fn();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn()}},{rootMargin:'400px 0px'});o.observe(el)}
   var d=document,top=d.getElementById('top'),bg=d.getElementById('burger');
   function zamknij(){top.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','Otwórz menu')}
   bg.addEventListener('click',function(){var o=top.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu')});
@@ -41,7 +42,7 @@
     /* licznik "1-3 / 29" i auto-przewijanie co data-auto ms (pauza: najechanie, fokus, dotyk; prefers-reduced-motion: bez auto) */
     var lc=d.querySelector('[data-licz="'+tor.id+'"]'),n=tor.children.length;
     function licz(){if(!lc)return;var st=step(),wid=Math.max(1,Math.round(tor.clientWidth/st)),i=Math.min(n-wid,Math.round(tor.scrollLeft/st));lc.textContent=(wid>1?(i+1)+'-'+(i+wid):(i+1))+' / '+n}
-    if(lc){tor.addEventListener('scroll',licz,{passive:true});addEventListener('resize',licz);licz()}
+    if(lc){tor.addEventListener('scroll',licz,{passive:true});addEventListener('resize',licz);naWidoku(tor,licz)}
     var ms=+tor.dataset.auto;
     if(ms&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var stop=false,t2;
       function dalej(){if(stop||d.hidden)return;var st=step();if(tor.scrollLeft+tor.clientWidth>=tor.scrollWidth-4)tor.scrollTo({left:0,behavior:'smooth'});else tor.scrollBy({left:st,behavior:'smooth'})}

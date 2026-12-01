@@ -1,6 +1,8 @@
 /* Czat WhatsApp: okienko na stronie, wiadomosc wysylana w WhatsAppie na numer sklepu (wa.me). Bez zewnetrznych skryptow. */
 (function(){
   var d=document,s=d.currentScript,NR=(s&&s.dataset.nr)||'48660489335',FIRMA=(s&&s.dataset.firma)||'Sklep',KOL=(s&&s.dataset.kolor)||'#1e2124';
+  /* przycisk dokladany po zaladowaniu strony (nie blokuje pierwszego ekranu) */
+  function start(){
   var css='.wa-b{position:fixed;right:18px;bottom:18px;z-index:90;transition:transform .2s,bottom .25s;width:62px;height:62px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s}'+
   '.wa-b:hover{transform:scale(1.06)}.wa-b:focus-visible{outline:3px solid #0b6b34;outline-offset:3px}.wa-b svg{width:34px;height:34px}'+
   '.wa-b .wa-t{position:absolute;right:74px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#1e2124;font:600 15px/1.2 Archivo,Arial,sans-serif;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16)}'+
@@ -41,4 +43,7 @@
   p.querySelectorAll('.wa-q button').forEach(function(q){q.addEventListener('click',function(){t.value=q.textContent+': ';t.focus()})});
   p.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=t.value.trim()||'Dzień dobry, mam pytanie.';
     window.open('https://wa.me/'+NR+'?text='+encodeURIComponent(m+'\n\n(ze strony: '+location.href.split('#')[0]+')'),'_blank','noopener')});
+  }
+  function pozniej(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:1500})}
+  if(d.readyState==='complete')pozniej();else window.addEventListener('load',pozniej);
 })();
