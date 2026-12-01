@@ -809,6 +809,17 @@ def waga_biezni(p, o):
     bez, z = WAGI.get(p.get('model'), ('114', '130'))
     return [('Waga bez opakowania', bez + ' kg'), ('Waga z opakowaniem', z + ' kg')]
 
+# --- 01.12 wanny: literowki i zapis jednostek w opisach wanien (tresc klienta bez zmian merytorycznych)
+WANNY_POPR = [(r'i zarysowaniem', 'i zarysowania'), (r'Brak zbędnych elementów nadadzą', 'Brak zbędnych elementów nada'),
+              (r'(\d),(\d)\s?mm2\b', r'\1,\2 mm²'), (r'(\d)\.(\d)\s?HP\b', r'\1,\2 HP'), (r'(\d)HP\b', r'\1 HP'),
+              (r'(\d+(?:[.,]\d+)?) mm-(\d+(?:[.,]\d+)?) mm', r'\1-\2 mm'), (r'(\d)\.(\d)(?=-?\d* ?mm)', r'\1,\2'),
+              (r'sterowana z panela\)', 'sterowana z panelu)'), (r'\bbluetooth\b', 'Bluetooth'), (r'\bled\b', 'LED'),
+              (r'<p>\((Prezentacja chromoterapii(?:(?!</p>|\)).)*)</p>', r'<p>\1</p>'),
+              (r'do 3 cm a odległość pomiędzy koroną wanny, a ścianą', 'do 3 cm, a odległość pomiędzy koroną wanny a ścianą')]
+def wanny_popraw(h):
+    for a, b in WANNY_POPR: h = re.sub(a, b, h)
+    return h
+
 def strona_produktu(p):
     o = dict(oferty.O[p['id']])
     if o['sku'] == 'A9002180x90': o['sku'] = 'A9002185x90'                     # klient 28.11: zostaje 185 x 90
@@ -822,9 +833,13 @@ def strona_produktu(p):
     alt = p['nazwa']
     # galeria: na poczatku glowny film produktu (plakat, YouTube po kliknieciu), potem wszystkie zdjecia z oferty klienta w jego kolejnosci
     bl0 = oferty.opis_bloki(o, SL, alt)
+    if p['typ'] == 'wanna': bl0 = [wanny_popraw(b) for b in bl0]
     i_f = next((j for j, b in enumerate(bl0) if 'data-yt="' in b), None)
     if i_f is not None:
+        i_f0 = i_f
         while i_f > 0 and not bl0[i_f].startswith('<h3'): i_f -= 1
+        # 01.12 wanny: naglowek "Gwarancja najniższej ceny" jest usuwany (klient 28.11) - filmy zostaja za tekstem spod niego, jak na aquaholm.pl
+        if p['typ'] == 'wanna' and re.match(r'<h3[^>]*>\s*(gwarancja najniższej ceny|zobacz też)', bl0[i_f], re.I): i_f = i_f0
         bl0 = bl0[:i_f] + [MARK_F] + bl0[i_f:]
     bloki, FILMY = wyjmij_filmy(bl0)
     bloki, FILMY = filmy_podpis(bloki, FILMY)
@@ -926,6 +941,9 @@ def strona_produktu(p):
         if re.search(r'łatwa do złożenia', tl): return 'Składanie'
         if re.match(r'(kod produktu|kod producenta|oferta dotyczy|czekasz|nowość|wersja komercyjna)', tl): return None
         t = re.split(r' [–-] ', t)[0].strip(' ?:')
+        if p['typ'] == 'wanna':                  # 01.12: wanny maja wiecej sekcji - krotsze etykiety, wszystkie w 2 rzedach (klient 30.11 14:32)
+            if re.match(r'film słuchawki', tl): return 'Słuchawka LED'
+            t = {'Chromoterapia (koloroterapia)': 'Chromoterapia', 'Schemat terminala sterującego': 'Schemat terminala', 'Pakowanie produktu': 'Pakowanie'}.get(t, t)
         return t if len(t) <= 34 else None
     SPIS, uzyte = [('opis', 'Opis produktu')], {'opis'}
     def h3id(m):
@@ -952,6 +970,7 @@ def strona_produktu(p):
     nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
              + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
     FK = fakty(p, o)
+    if p['typ'] == 'wanna': FK = [(a, wanny_popraw(b)) for a, b in FK]
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
     if gwar: plusy.append(('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny'))
