@@ -1,8 +1,14 @@
 # Plik produktow dla Ceneo (format Ceneo XML, offers version="1").
 # Dane czytane z gotowych stron ofert podgladu (nazwa, cena, dostepnosc, EAN, producent jak na stronie)
 # oraz z produkty.json (zdjecia, opis). Skrypt niczego poza ceneo.xml nie zapisuje.
-# Uzycie: python ceneo_xml.py [--z-brakiem]   (--z-brakiem: dolacza tez produkty "Brak w magazynie")
-import json, re, sys, html as H
+# Uzycie: python ceneo_xml.py [--z-brakiem] [--nowy-sklep]
+#   --z-brakiem : dolacza tez produkty "Brak w magazynie"
+#   --nowy-sklep: adresy ofert w strukturze nowego sklepu (https://treg.pl/<slug>/) - DOPIERO po uruchomieniu nowej strony.
+# Domyslnie (tryb przejsciowy, do startu nowej strony): Ceneo sprawdza adresy ofert, a nowych adresow na zywym treg.pl
+# jeszcze nie ma (404). Dlatego oferta trafia do pliku tylko wtedy, gdy ten sam produkt jest na zywym treg.pl
+# (mapa NA_ZYWO ponizej), jest tam dostepny, ma te sama cene i jego strona odpowiada kodem 200 - wtedy url = adres
+# z zywego treg.pl. Pozostale oferty sa pomijane (lista na koncu wydruku). Dane zywego sklepu: WooCommerce Store API.
+import json, re, sys, time, html as H
 from xml.sax.saxutils import escape, quoteattr
 
 SKLEP = 'https://treg.pl/'                               # docelowe adresy ofert
@@ -19,6 +25,52 @@ def zdjecia(p):
     return out
 WYJ = 'ceneo.xml'
 Z_BRAKIEM = '--z-brakiem' in sys.argv
+NOWY_SKLEP = '--nowy-sklep' in sys.argv
+
+# slug podgladu -> ID produktu na zywym treg.pl (ten sam model, seria, moc i grupa; dopasowanie po nazwie i kodzie
+# producenta, np. tq1gapv8000 = Top Quality 6 KM 1 grupa). Wanny na zywym treg.pl to inne oznaczenia modeli (T01-T14)
+# i inne ceny, wiec ich nie laczymy. Pozycja wchodzi do pliku tylko po pozytywnej kontroli na zywo (cena, stan, HTTP 200).
+NA_ZYWO = {
+    'bieznia-apv8000-top-quality-6-km': 17472,
+    'bieznia-apv8000-premium-line-6-km': 17468,
+    'bieznia-apv8000-futura-prestige-6km': 16886,
+    'bieznia-apv6000-s': 16091,
+    'bieznia-apv6000-z-zestawem-dodatkow': 16071,
+    'bieznia-apv5000-s': 16055,
+    'bieznia-apv5000-z-zestawem-dodatkow': 16036,
+    'pas-piersiowy-do-pomiaru-tetna': 19207,
+}
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; treg-ceneo-feed)'}
+
+def zywy_sklep():
+    import requests
+    out, page = {}, 1
+    while True:
+        r = requests.get(f'{SKLEP}wp-json/wc/store/v1/products?per_page=100&page={page}', headers=UA, timeout=60)
+        r.raise_for_status()
+        d = r.json()
+        for x in d: out[x['id']] = x
+        if len(d) < 100: return out
+        page += 1; time.sleep(1)
+
+def adres_na_zywo(slug, cena, zywe, cache={}):
+    # zwraca (url, None) albo (None, powod)
+    import requests
+    pid = NA_ZYWO.get(slug)
+    if not pid: return None, 'brak tego produktu na zywym treg.pl'
+    x = zywe.get(pid)
+    if not x: return None, f'produkt {pid} zniknal z zywego treg.pl'
+    if not (x.get('is_in_stock') and x.get('is_purchasable')): return None, f'na zywym treg.pl niedostepny ({pid})'
+    zl = int(x['prices']['price']) / 10 ** x['prices']['currency_minor_unit']
+    if abs(zl - float(cena)) > 0.005: return None, f'inna cena na zywym treg.pl ({zl:.2f} zl, {pid})'
+    url = x['permalink']
+    if url not in cache:
+        r = requests.get(url, headers=UA, timeout=60, allow_redirects=True)
+        cache[url] = (r.status_code, r.url)
+        time.sleep(0.6)
+    st, kon = cache[url]
+    if st != 200: return None, f'strona na zywym treg.pl zwraca {st} ({url})'
+    return kon, None
 
 # Ceneo avail: 1 = dostepny (wysylka do 24 h), 3 = do 3 dni, 7 = do tygodnia, 14 = powyzej tygodnia, 90 = na zamowienie, 99 = brak informacji
 def avail(txt, schema):
@@ -72,6 +124,8 @@ def cdata(t): return '<![CDATA[' + t.replace(']]>', ']]]]><![CDATA[>') + ']]>'
 
 P = json.load(open('produkty.json', encoding='utf-8'))
 oferty, pominiete, eany = [], [], {}
+bez_zywego = []
+ZYWE = None if NOWY_SKLEP else zywy_sklep()
 for p in P:
     s = open(p['slug'] + '/index.html', encoding='utf-8').read()
     ld = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
@@ -82,7 +136,12 @@ for p in P:
     if av is None and not Z_BRAKIEM:
         pominiete.append((p['id'], p['slug'])); continue
     ean = pr.get('gtin13')
-    oferty.append(dict(id=str(p['id']), url=SKLEP + p['slug'] + '/', price=f"{float(pr['offers']['price']):.2f}",
+    url = SKLEP + p['slug'] + '/'
+    if not NOWY_SKLEP:
+        url, powod = adres_na_zywo(p['slug'], pr['offers']['price'], ZYWE)
+        if not url:
+            bez_zywego.append((p['id'], p['slug'], powod)); continue
+    oferty.append(dict(id=str(p['id']), url=url, price=f"{float(pr['offers']['price']):.2f}",
                        avail=av or '99', stock=None if av else '0', cat=KAT[p['typ']], name=czysty(pr['name']),
                        imgs=zdjecia(p), desc=opis_strony(s, p),
                        producent=pr['brand']['name'], kod=kod(pr.get('sku'), p), ean=ean if ean_ok(ean) else None))
@@ -111,5 +170,9 @@ for o in oferty:
     L.append('</o>')
 L += ['</group>', '</offers>', '']
 open(WYJ, 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
-print(f'{WYJ}: {len(oferty)} ofert, pominiete (brak w magazynie): {len(pominiete)}')
+print(f'{WYJ}: {len(oferty)} ofert ({"nowy sklep" if NOWY_SKLEP else "tryb przejsciowy: adresy z zywego treg.pl"}), pominiete (brak w magazynie): {len(pominiete)}')
 for i, sl in pominiete: print('  -', i, sl)
+if bez_zywego:
+    print(f'pominiete do startu nowej strony (brak dzialajacego odpowiednika na zywym treg.pl): {len(bez_zywego)}')
+    for i, sl, pw in bez_zywego: print('  -', i, sl, '|', pw)
+for o in oferty: print('  +', o['id'], o['price'], o['url'])
