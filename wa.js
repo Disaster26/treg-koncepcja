@@ -44,6 +44,10 @@
   p.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var m=t.value.trim()||'Dzień dobry, mam pytanie.';
     window.open('https://wa.me/'+NR+'?text='+encodeURIComponent(m+'\n\n(ze strony: '+location.href.split('#')[0]+')'),'_blank','noopener')});
   }
-  function pozniej(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:1500})}
-  if(d.readyState==='complete')pozniej();else window.addEventListener('load',pozniej);
+  /* start przy pierwszym ruchu uzytkownika (mysz, dotyk, przewiniecie, klawisz) albo najpozniej 4 s po zaladowaniu */
+  var E=['pointermove','pointerdown','touchstart','scroll','wheel','keydown'],ok=false;
+  function raz(){if(ok)return;ok=true;E.forEach(function(e){removeEventListener(e,raz,true)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:600})}
+  E.forEach(function(e){addEventListener(e,raz,{capture:true,passive:true})});
+  function poLoad(){setTimeout(raz,4000)}
+  if(d.readyState==='complete')poLoad();else window.addEventListener('load',poLoad);
 })();
