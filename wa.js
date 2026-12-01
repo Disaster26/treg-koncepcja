@@ -45,7 +45,7 @@
     window.open('https://wa.me/'+NR+'?text='+encodeURIComponent(m+'\n\n(ze strony: '+location.href.split('#')[0]+')'),'_blank','noopener')});
   }
   /* start przy pierwszym ruchu uzytkownika (mysz, dotyk, przewiniecie, klawisz) albo najpozniej 4 s po zaladowaniu */
-  var E=['pointermove','pointerdown','touchstart','scroll','wheel','keydown'],ok=false;
+  var E=['pointermove','pointerdown','touchstart','wheel','keydown'],ok=false;
   function raz(){if(ok)return;ok=true;E.forEach(function(e){removeEventListener(e,raz,true)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(start,{timeout:600})}
   E.forEach(function(e){addEventListener(e,raz,{capture:true,passive:true})});
   function poLoad(){setTimeout(raz,4000)}
