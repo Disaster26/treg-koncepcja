@@ -847,6 +847,7 @@ def strona_produktu(p):
     G = [oferty.obraz(u) for u, w, h in o['galeria']]
     T = [oferty.obraz(u, True) for u, w, h in o['galeria']]
     M = [oferty.obraz(u, 'm') for u, w, h in o['galeria']]
+    if p['typ'] == 'wanna': T = [m if t[2] < 96 else t for t, m in zip(T, M)]   # 01.12: szerokie zdjecie - miniatura bez powiekszania w kwadracie
     g0 = G[0]
     def ss(g, m): return f'../img/o/{m[0]} {m[1]}w, ../img/o/{g[0]} {g[1]}w' if m[1] < g[1] else ''
     SZ = '(max-width:900px) calc(100vw - 34px), 50vw'
