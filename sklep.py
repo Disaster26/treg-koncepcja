@@ -334,7 +334,7 @@ def karta(p, nag='h3'):
     else:
         kup = f'<a class="dok pyt" href="../{p["slug"]}/">Zobacz i zapytaj o termin</a>'
     atr = f'data-typ="{p["typ"]}" data-cena="{p["cena"]}" data-dost="{p["dost"]}"'
-    if p['typ'] == 'wanna': atr += f' data-ksztalt="{p["ksztalt"]}" data-kolor="{p["kolor"]}"'
+    if p['typ'] == 'wanna': atr += f' data-ksztalt="{p["ksztalt"]}" data-kolor="{p["kolor"]}" data-kup="{0 if p["dost"] == "brak" else 1}"'
     if p['typ'] == 'bieznia': atr += f' data-model="{"apv8000" if p["model"] == "APV8000" else "inne"}"'
     return (f'<article class="kt" {atr}><a class="f" href="../{p["slug"]}/" tabindex="-1" aria-hidden="true">'
             f'<img src="../img/p/{z["m"][0]}" srcset="../img/p/{z["m"][0]} {z["m"][1]}w, ../img/p/{z["d"][0]} {z["d"][1]}w" sizes="(max-width:640px) 92vw, (max-width:1100px) 45vw, 22vw" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt="{E(p["nazwa"])}"></a>'
@@ -355,6 +355,20 @@ for p in P:                                   # nazwy, ceny i dostepnosc wg aktu
     p['dost'] = 'brak' if 'Brak w magazynie' in o['stock'] else ('zam' if 'Czas realizacji' in o['nazwa'] else 'jest')
     p['czas'] = 'Czas realizacji: 3 dni'   # wanny i APV8000 3 dni wg klienta (WA 28.11 18:53 i 19:05)
     if p.get('model') in MALE: p['dost'], p['czas'] = 'zam', 'Na zamówienie'   # klient 28.11 19:13
+
+def kolejnosc_wanien():
+    """klient WA 01.12 10:45: oferty wanien uporzadkowane na wzor biezni. Bieznie: najpierw glowna seria (APV8000),
+    warianty tej samej serii obok siebie, kolejnosc z aquaholm.pl, a to, czego nie ma od reki, na koncu.
+    Wanny: grupy prostokatne > narozne > podwojne; w grupie para biala + czarna tego samego modelu obok siebie
+    (jak warianty serii), najpierw modele dostepne, potem brak w magazynie; w obu czesciach kolejnosc z aquaholm.pl."""
+    kol = oferty.KOL_WANNY
+    pary = {}
+    for i in kol:
+        x = PID[i]; pary.setdefault((x['ksztalt'], x['kod'].rstrip('C'), tuple(x.get('wym') or ())), []).append(x)
+    def klucz(g):
+        return (['prostokatna', 'narozna', 'podwojna'].index(g[0]['ksztalt']), all(x['dost'] == 'brak' for x in g), min(kol.index(x['id']) for x in g))
+    return [x for g in sorted(pary.values(), key=klucz) for x in sorted(g, key=lambda x: x['kod'].endswith('C'))]
+KOL_WANNY_SKLEP = [x['id'] for x in kolejnosc_wanien()]
 STYL_S = STYL_S.replace('</style>', oferty.CSS + '@media (max-width:900px){#tresc{padding-top:63px}}</style>')   # podstrony: staly pasek Wanny/Bieznie nie zaslania poczatku tresci
 IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
           'Dostępne Raty 0%': '<polyline points="20 6 9 17 4 12"/>',
@@ -887,7 +901,7 @@ def strona_produktu(p):
         kup = f'<div class="kup kupw"><a class="dok pyt" href="{WA}" target="_blank" rel="noopener">Zapytaj o termin na WhatsAppie</a><a class="dok ztel" href="tel:+48660489335"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><span>Zamów przez telefon</span> <span>+48 66 048 93 35</span></span></a></div>'
     # podobne produkty: automatycznie z tej samej kategorii (wanny -> wanny, bieznie i akcesoria -> bieznie), tylko dostepne, kolejnosc jak w sklepie klienta
     typ_pod = 'wanna' if p['typ'] == 'wanna' else 'bieznia'
-    kol_pod = oferty.KOL_WANNY if typ_pod == 'wanna' else oferty.KOL_BIEZNIE
+    kol_pod = KOL_WANNY_SKLEP if typ_pod == 'wanna' else oferty.KOL_BIEZNIE   # wanny w kolejnosci listy (01.12), bieznie bez zmian
     typy_pod = ('wanna',) if typ_pod == 'wanna' else ('bieznia',)
     pod = [PID[i] for i in kol_pod if i != p['id'] and PID[i]['typ'] in typy_pod and PID[i]['dost'] != 'brak' and PID[i].get('model') not in MALE]   # klient 28.11 22:03
     nav = ('<div class="nav" data-nav="ptor"><button type="button" data-k="-1" aria-label="Poprzednie produkty"></button>'
@@ -1081,11 +1095,11 @@ bt.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;bt.fo
     zapisz(sciezka, podstrona(tytul, opis, sciezka + '/', tresc, ld, skr))
 
 W = [p for p in P if p['typ'] == 'wanna']
-W.sort(key=lambda p: oferty.KOL_WANNY.index(p['id']))   # kolejnosc jak na aquaholm.pl/kategoria-produktu/wanny/
+W.sort(key=lambda p: KOL_WANNY_SKLEP.index(p['id']))   # 01.12 na wzor biezni: prostokatne > narozne > podwojne, pary biala/czarna obok siebie, dostepne przed brakiem (kolejnosc z aquaholm.pl)
 kategoria('wanny-z-hydromasazem', 'Wanny z hydromasażem', 'Wanny z hydromasażem Aquaholm: prostokątne, narożne, podwójne | TREG',
           f'{len(W)} wanien z hydromasażem Aquaholm Premium Line: prostokątne, narożne i podwójne, białe i czarne. Podgrzewacz, LED RGB, Bluetooth. Raty 0%.',
           f'{len(W)} modeli z serii Premium Line: prostokątne, narożne i podwójne, białe i czarne. Większość z podgrzewaczem wody, oświetleniem LED RGB, Bluetooth i pilotem.',
-          W, [('', 'Wszystkie'), ('ksztalt:prostokatna', 'Prostokątne'), ('ksztalt:narozna', 'Narożne'), ('ksztalt:podwojna', 'Podwójne'), ('kolor:biala', 'Białe'), ('kolor:czarna', 'Czarne'), ('dost:jest', 'Od ręki')])
+          W, [('', 'Wszystkie'), ('ksztalt:prostokatna', 'Prostokątne'), ('ksztalt:narozna', 'Narożne'), ('ksztalt:podwojna', 'Podwójne'), ('kolor:biala', 'Białe'), ('kolor:czarna', 'Czarne'), ('kup:1', 'Dostępne do zamówienia')])   # filtr dostepnosci jak w bieżniach
 B = [p for p in P if p['typ'] in ('bieznia', 'akcesorium')]
 B.sort(key=lambda p: (p.get('model') in MALE, oferty.KOL_BIEZNIE.index(p['id'])))  # kolejnosc jak na aquaholm.pl: bieznie i akcesoria razem, jak u klienta
 A = [p for p in P if p['typ'] == 'akcesorium']

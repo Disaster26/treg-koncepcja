@@ -19,13 +19,14 @@ ZAM3 = ('zam', 'Czas realizacji: 3 dni')   # wanny: klient 28.11.2026 'poprawić
 JEST = ('jest', 'Dostępny')
 BRAK = ('brak', 'Brak w magazynie')
 
+# 01.12: kolejnosc wanien jak na liscie (prostokatne, pary biala/czarna obok siebie, narozne na koncu)
 # (plik, ile zdjec, szer. duza, szer. mala, nazwa, opis, cena, stara, dostepnosc, alt)
 WANNY = [
     ('w9014', 4, 1200, 600, 'Wanna A9014 Premium Line', '170 x 80 x 58 cm, dysze obrotowe, podgrzewacz wody, wodospad, Bluetooth, pilot', '6 990', '10 900', JEST, 'Wanna z hydromasażem A9014 z przeszkloną ścianką i niebieskim podświetleniem'),
-    ('w9011', 3, 1200, 600, 'Wanna narożna A9011 Premium Line', '150 x 150 x 58 cm, Bluetooth, podgrzewacz wody, USB, pilot', '7 490', '11 900', JEST, 'Narożna wanna z hydromasażem A9011 z zielonym podświetleniem'),
+    ('w9001', 4, 1200, 600, 'Wanna A9001 Premium Line', '170 x 78 x 60 cm, dysze obrotowe, podgrzewacz wody, wodospad, Bluetooth, pilot', '6 990', '11 250', ZAM, 'Prostokątna wanna z hydromasażem A9001 z kolorowym podświetleniem'),
     ('w8008', 4, 1200, 600, 'Wanna A9008 Premium Line', '180 x 120 x 59 cm, dysze obrotowe, podgrzewacz wody, wodospad, Bluetooth, pilot', '7 490', '11 900', ZAM, 'Biała prostokątna wanna z hydromasażem A9008 z podświetleniem LED'),
     ('w8008c', 4, 1200, 600, 'Czarna wanna A9008C Premium Line', '180 x 120 x 59 cm, dysze obrotowe, podgrzewacz wody, wodospad, Bluetooth, pilot', '7 490', '11 900', ZAM, 'Czarna prostokątna wanna z hydromasażem A9008C z podświetleniem LED'),
-    ('w9001', 4, 1200, 600, 'Wanna A9001 Premium Line', '170 x 78 x 60 cm, dysze obrotowe, podgrzewacz wody, wodospad, Bluetooth, pilot', '6 990', '11 250', ZAM, 'Prostokątna wanna z hydromasażem A9001 z kolorowym podświetleniem'),
+    ('w9011', 3, 1200, 600, 'Wanna narożna A9011 Premium Line', '150 x 150 x 58 cm, Bluetooth, podgrzewacz wody, USB, pilot', '7 490', '11 900', JEST, 'Narożna wanna z hydromasażem A9011 z zielonym podświetleniem'),
 ]
 BIEZNIE = [
     ('futura', 1, 640, 360, 'Bieżnia APV8000 Futura Prestige 6 KM', 'ekran dotykowy Android 15,6", silnik 6 KM (10 KM szczytowo), pas 145 x 58 cm, do 180 kg', '4 990', '7 290', ZAM, 'Bieżnia elektryczna APVsport APV8000 Futura Prestige z ekranem 15,6 cala'),
