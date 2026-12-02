@@ -76,8 +76,42 @@ JS = ('<script>document.querySelectorAll(".opk-r").forEach(function(b){b.addEven
 
 WKROTCE = '<b>Wkrótce wspólna ocena TREG.</b> Po zebraniu opinii pod treg.pl (Opinie Zaufane Ceneo) ta sekcja pokaże wspólną ocenę ze wszystkich sklepów TREG.'
 
-def sekcja(zestaw, tytul=None, lead=None):
-    """zestaw: futura / bieznia / wanna / glowna"""
+# 02.12 klient WA 18:22 "chce zaczac zbierac opinie": formularz opinii o produkcie (gwiazdki 1-5, tresc, podpis),
+# publikacja po sprawdzeniu zakupu; w WooCommerce: natywne opinie produktow "tylko zweryfikowani wlasciciele" (bez platnych wtyczek)
+FORM_CSS = """
+.opf{margin-top:28px;background:#fff;border:1px solid var(--line)}
+.opf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:700;font-size:1.05rem}
+.opf>summary::-webkit-details-marker{display:none}.opf>summary span.b{flex:none;padding:10px 18px;background:var(--ink);color:#fff;font-size:.95rem}
+.opf[open]>summary span.b{background:#5b6670}
+.opf form{display:grid;gap:14px;padding:0 22px 22px;max-width:720px}
+.opf fieldset{border:0;margin:0;padding:0}.opf legend{font-weight:600;margin-bottom:6px}
+.opf .gwz{display:inline-flex;flex-direction:row-reverse;gap:4px}.opf .gwz input{position:absolute;opacity:0;width:1px;height:1px}
+.opf .gwz label{cursor:pointer;width:34px;height:34px;display:block}.opf .gwz svg{width:34px;height:34px;fill:#d5dbe0;transition:fill .15s}
+.opf .gwz input:checked~label svg,.opf .gwz label:hover svg,.opf .gwz label:hover~label svg{fill:#a14a00}
+.opf .gwz input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.opf label.p{display:grid;gap:6px;font-weight:600}.opf textarea,.opf input[type=text],.opf input[type=email]{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #cfd6dd;background:#fff;width:100%}
+.opf textarea{min-height:120px;resize:vertical}.opf .zg{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}.opf .zg input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--ink)}
+.opf .dw{display:grid;grid-template-columns:1fr 1fr;gap:14px}.opf .btn{justify-self:start}.opf .ok{padding:14px 16px;background:#e8f5ec;border-left:4px solid #0b7a3e;margin:0}.opf .er{color:#b3261e;font-size:.9rem;margin:0}
+@media (max-width:640px){.opf .dw{grid-template-columns:1fr}.opf>summary{flex-wrap:wrap;padding:16px}.opf form{padding:0 16px 16px}}
+"""
+CSS = CSS + FORM_CSS
+def formularz(nazwa):
+    gw = ''.join(f'<input type="radio" name="ocena" id="oc{i}" value="{i}"><label for="oc{i}" title="{i} na 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{GWIAZDKA}"/></svg><span class="skip">{i} na 5</span></label>' for i in range(5, 0, -1))
+    return (f'<details class="opf" id="dodaj-opinie"><summary>Kupiłeś ten produkt? Oceń go i pomóż innym w wyborze<span class="b">Napisz opinię</span></summary>'
+            f'<form novalidate data-produkt="{E(nazwa)}"><fieldset><legend>Twoja ocena</legend><div class="gwz">{gw}</div></fieldset>'
+            f'<label class="p">Opinia<textarea name="tresc" maxlength="2000" required placeholder="Jak sprawdza się produkt? Co się podoba, co można poprawić?"></textarea></label>'
+            f'<div class="dw"><label class="p">Imię lub podpis<input type="text" name="podpis" maxlength="60" required autocomplete="given-name"></label>'
+            f'<label class="p">E-mail (nie będzie publikowany)<input type="email" name="email" required autocomplete="email"></label></div>'
+            f'<label class="zg"><input type="checkbox" name="kupilem" required><span>Kupiłem ten produkt w sklepie TREG. Opinia pojawi się po sprawdzeniu zakupu.</span></label>'
+            f'<p class="er" hidden></p><button class="btn ciem" type="submit">Wyślij opinię</button></form></details>'
+            '<script>(function(){var f=document.querySelector("#dodaj-opinie form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var er=f.querySelector(".er"),b=[];'
+            'if(!f.querySelector("[name=ocena]:checked"))b.push("wybierz ocenę");if(!f.tresc.value.trim())b.push("wpisz opinię");if(!f.podpis.value.trim())b.push("podaj podpis");'
+            'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(f.email.value))b.push("podaj poprawny e-mail");if(!f.kupilem.checked)b.push("potwierdź zakup");'
+            'if(b.length){er.textContent="Uzupełnij: "+b.join(", ")+".";er.hidden=false;return}'
+            'f.innerHTML=\'<p class="ok"><b>Dziękujemy za opinię!</b> Pojawi się na stronie po sprawdzeniu zakupu.</p>\'})})()</script>')
+
+def sekcja(zestaw, tytul=None, lead=None, produkt=None):
+    """zestaw: futura / bieznia / wanna / glowna; produkt: nazwa produktu -> formularz "Napisz opinie" (02.12)"""
     klucze = ZESTAWY[zestaw]
     kier = {O[k][1] for k in klucze}
     kolej = [x for x in ('apv', 'aq') if x in kier]
@@ -96,4 +130,5 @@ def sekcja(zestaw, tytul=None, lead=None):
             f'    <div class="sg"><h2 id="h-opinie"><span class="kw {kw}"></span>{E(tytul)}</h2></div>\n'
             f'    <div class="opn-b"><div class="opn-oc">{oceny}</div><div class="opn-a">{przyc}</div><p class="opn-wk">{WKROTCE}</p></div>\n'
             f'    <div class="opn-r"><p class="lead">{E(lead)}</p>{nav}</div>\n'
-            f'    <div class="tor" id="opn-t" data-tor data-auto="5000" aria-roledescription="karuzela" aria-label="Opinie klientów">{"".join(karta(k) for k in klucze)}</div>\n  </div>\n{JS}\n</section>')
+            f'    <div class="tor" id="opn-t" data-tor data-auto="5000" aria-roledescription="karuzela" aria-label="Opinie klientów">{"".join(karta(k) for k in klucze)}</div>\n'
+            + (f'    {formularz(produkt)}\n' if produkt else '') + f'  </div>\n{JS}\n</section>')

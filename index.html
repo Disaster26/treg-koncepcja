@@ -323,6 +323,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .opk figcaption b{display:block;font-size:1rem}
 .opk figcaption small{display:block;color:#3b4550;font-size:.88rem;line-height:1.4}
 @media (max-width:900px){.opn .sg{display:block;margin-bottom:16px}.opn-b{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.opn-oc .r{gap:8px 12px;flex-wrap:wrap}.opn-oc .r>span{flex-basis:100%}.opn h2{display:block;font-size:clamp(22px,6vw,26px)}.opn h2 .kw{display:inline-block;vertical-align:.12em;margin-right:8px}.opn-a{justify-content:stretch}.opn-a .btn{flex:1;justify-content:center}.opn .tor{grid-auto-columns:min(84vw,420px);gap:16px}.opk{padding:20px}}
+
+.opf{margin-top:28px;background:#fff;border:1px solid var(--line)}
+.opf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:700;font-size:1.05rem}
+.opf>summary::-webkit-details-marker{display:none}.opf>summary span.b{flex:none;padding:10px 18px;background:var(--ink);color:#fff;font-size:.95rem}
+.opf[open]>summary span.b{background:#5b6670}
+.opf form{display:grid;gap:14px;padding:0 22px 22px;max-width:720px}
+.opf fieldset{border:0;margin:0;padding:0}.opf legend{font-weight:600;margin-bottom:6px}
+.opf .gwz{display:inline-flex;flex-direction:row-reverse;gap:4px}.opf .gwz input{position:absolute;opacity:0;width:1px;height:1px}
+.opf .gwz label{cursor:pointer;width:34px;height:34px;display:block}.opf .gwz svg{width:34px;height:34px;fill:#d5dbe0;transition:fill .15s}
+.opf .gwz input:checked~label svg,.opf .gwz label:hover svg,.opf .gwz label:hover~label svg{fill:#a14a00}
+.opf .gwz input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.opf label.p{display:grid;gap:6px;font-weight:600}.opf textarea,.opf input[type=text],.opf input[type=email]{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #cfd6dd;background:#fff;width:100%}
+.opf textarea{min-height:120px;resize:vertical}.opf .zg{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}.opf .zg input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--ink)}
+.opf .dw{display:grid;grid-template-columns:1fr 1fr;gap:14px}.opf .btn{justify-self:start}.opf .ok{padding:14px 16px;background:#e8f5ec;border-left:4px solid #0b7a3e;margin:0}.opf .er{color:#b3261e;font-size:.9rem;margin:0}
+@media (max-width:640px){.opf .dw{grid-template-columns:1fr}.opf>summary{flex-wrap:wrap;padding:16px}.opf form{padding:0 16px 16px}}
 /* opinie */
 .opinie .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,100px);align-items:center}
 .opinie p{color:var(--mut);margin-top:14px;max-width:58ch}
@@ -414,14 +429,64 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .marki2 img{width:100%;height:auto;max-width:320px;justify-self:end}
 .marki2 em{white-space:nowrap}
 @media (max-width:760px){.marki2 .g{grid-template-columns:minmax(0,1fr)}.marki2 a{grid-template-columns:minmax(0,1fr)}.marki2 img{justify-self:center;max-width:280px}}
-html:not(.cv-off) main>section:not(.hero),html:not(.cv-off) footer{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
+html:not(.cv-off) main>section:not(.hero),html:not(.cv-off) footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* 02.12 strona glowna wg wzoru klienta (WA 22:11): grafit + zloto, 2 kafle TRENING / REGENERACJA, pod spodem 4 produkty z cena */
+.lg-j{display:none}.gl .lg-c{display:none}.gl .lg-j{display:contents}
+.gl .top{background:#1d2023;border-bottom:1px solid #6f5c2e}
+.gl .top .menu a,.gl .top .tel,.gl .top .kosz{color:#f1ece0}.gl .top .tel span{color:#c9b98f}
+.gl .top .menu>a:hover::after,.gl .top .menu a.on::after{background:#c9a54a}
+.gl .top .prz a{border-color:#4b4433;color:#f1ece0;background:transparent}.gl .top .prz a:hover{border-color:#c9a54a}
+.gl .top .burger{background:#c9a54a}.gl .top .burger span,.gl .top .burger span::before,.gl .top .burger span::after{background:#1d2023}
+@media (max-width:1100px){.gl .top .menu{background:#1d2023;border-top-color:#4b4433}.gl .top .menu a{border-bottom-color:#2e3236}.gl .prz{background:#1d2023;border-bottom-color:#4b4433}}
+.hero.hz{display:block;min-height:0;background:#1d2023;color:#f4efe3}
+.hz .gm{display:flex;justify-content:center;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,48px);padding:12px 16px;border-bottom:1px solid #6f5c2e;background:#1d2023}
+.hz .gm a{color:#efe7d2;text-decoration:none;font-size:.98rem;font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
+.hz .gm a:first-child{color:#d6b45e}.hz .gm a:hover{color:#d6b45e;border-bottom-color:#c9a54a}
+.hz h1.hz-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hz-g{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(420px,calc(100svh - var(--hh) - 330px),620px);border-bottom:1px solid #6f5c2e}
+.hz-k{position:relative;display:flex;align-items:center;overflow:hidden;text-decoration:none;color:#fff;background:#111;min-height:420px}
+.hz-k+.hz-k{border-left:1px solid #6f5c2e}
+.hz-k video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.hz-k:hover video{transform:scale(1.03)}
+.hz-k::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,17,18,.92) 0%,rgba(16,17,18,.78) 38%,rgba(16,17,18,.2) 72%,rgba(16,17,18,0) 100%)}
+.hz-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(24px,3.6vw,72px);max-width:min(560px,70%)}
+.hz-n{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,2.4vw,46px);letter-spacing:.02em;color:#d6b45e;text-transform:uppercase;line-height:1.05}
+.hz-t{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,2.5vw,48px);line-height:1.12;color:#fff}
+.hz-m{margin-top:8px;font-size:clamp(15px,.95vw,18px);color:#e6e1d6;line-height:1.45}
+.zl-b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;margin-top:18px;background:linear-gradient(180deg,#dcc074 0%,#c09a45 100%);color:#17191b;font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid #a9853a;text-decoration:none;transition:filter .15s,transform .15s}
+.hz-k:hover .zl-b,.zl-b:hover{filter:brightness(1.07)}
+.hz-p{background:#fff;padding:clamp(28px,4vw,56px) 0}
+.hz-p h2{text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,2.2vw,40px);margin:0 0 clamp(18px,2.4vw,34px);color:#1d2023}
+.hz-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,28px);max-width:1500px;margin:0 auto}
+.hz-c{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid #d9c68f;background:#fff;padding:clamp(14px,1.4vw,22px);text-decoration:none;color:#1d2023;transition:box-shadow .2s,border-color .2s}
+.hz-c:hover{border-color:#c09a45;box-shadow:0 10px 28px rgba(29,32,35,.12)}
+.hz-c img{width:100%;max-width:300px;aspect-ratio:4/3;object-fit:contain}
+.hz-c b.n{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(18px,1.25vw,23px);margin-top:12px;line-height:1.25}
+.hz-c .s{margin-top:6px;font-size:.88rem;color:#4d5862;line-height:1.4}
+.hz-c .c{margin-top:10px;font-weight:800;font-size:1.25rem}.hz-c .c s{font-weight:500;font-size:.9rem;color:#6b7680;margin-left:8px}
+.hz-c .zl-b{margin-top:14px;min-height:42px;font-size:.84rem}
+.hz-w{text-align:center;margin-top:clamp(18px,2vw,28px)}.hz-w a{color:#1d2023;font-weight:700}
+@media (max-width:1100px){.hz-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hz .gm{gap:2px 16px;padding:8px 12px}.hz .gm a{font-size:.9rem}
+  .hz-g{grid-template-columns:1fr;min-height:0}
+  .hz-k{align-items:flex-end;min-height:max(300px,calc((100svh - var(--hh) - 44px) / 2))}
+  .hz-k+.hz-k{border-left:0;border-top:1px solid #6f5c2e}
+  .hz-k::after{background:linear-gradient(0deg,rgba(16,17,18,.94) 0%,rgba(16,17,18,.7) 45%,rgba(16,17,18,.05) 80%)}
+  .hz-in{max-width:none;padding:18px 18px 20px;gap:2px}
+  .hz-n{font-size:22px}.hz-t{font-size:25px}.hz-m{font-size:14px;margin-top:4px}.zl-b{margin-top:10px;min-height:44px}
+  .hz-l{gap:10px}.hz-c{padding:10px}.hz-c b.n{font-size:16px}.hz-c .s{font-size:.8rem}.hz-c .c{font-size:1.05rem}.hz-c .c s{display:block;margin:2px 0 0}
+  .hz-c .zl-b{padding:0 10px;font-size:.74rem;letter-spacing:.03em}
+}
+@media (prefers-reduced-motion:reduce){.hz-k video{transition:none}}
+</style>
 <style id="wa-css">.wa-b{position:fixed;right:18px;bottom:18px;z-index:90;transition:transform .2s,bottom .25s;width:62px;height:62px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s}.wa-b:hover{transform:scale(1.06)}.wa-b:focus-visible{outline:3px solid #0b6b34;outline-offset:3px}.wa-b svg{width:34px;height:34px}.wa-b .wa-t{position:absolute;right:74px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#1e2124;font:600 15px/1.2 Archivo,Arial,sans-serif;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16)}.wa-p{position:fixed;right:18px;bottom:92px;z-index:91;width:min(370px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;display:none;font:16px/1.45 Archivo,Arial,sans-serif;color:#1e2124}.wa-p.otw{display:block}.wa-h{background:#1e2124;color:#fff;padding:16px 52px 16px 18px;position:relative}.wa-h b{display:block;font-size:18px}.wa-h span{font-size:14px;opacity:.85}.wa-x{position:absolute;right:10px;top:12px;width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer}.wa-c{background:#efeae2;padding:16px}.wa-m{background:#fff;border-radius:0 12px 12px 12px;padding:12px 14px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}.wa-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wa-q button{border:1px solid #25d366;background:#fff;color:#0b6b34;border-radius:18px;padding:7px 12px;font:600 14px Archivo,Arial,sans-serif;cursor:pointer}.wa-q button:hover{background:#e7f8ee}.wa-f{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e6ea}.wa-f textarea{flex:1;resize:none;height:52px;border:1px solid #cfd6dd;border-radius:10px;padding:10px 12px;font:16px/1.3 Archivo,Arial,sans-serif;color:#1e2124}.wa-f button{border:0;border-radius:10px;background:#25d366;color:#fff;font:700 15px Archivo,Arial,sans-serif;padding:0 16px;cursor:pointer;min-width:96px}.wa-f button:hover{background:#1ebe5a}.wa-i{font-size:13px;color:#5a6570;padding:0 14px 12px}@media (min-width:761px){.wa-b{width:54px;height:54px;right:16px;bottom:16px}.wa-b svg{width:30px;height:30px}.wa-b .wa-t{right:64px;font-size:14px;padding:8px 12px;transition:opacity .2s}.wa-b.wa-cicho .wa-t{opacity:0;pointer-events:none}}@media (min-width:761px) and (max-width:1199px){.wa-b .wa-t{display:none}}@media (max-width:760px){.wa-b{right:14px;bottom:14px;width:58px;height:58px}.wa-b .wa-t{display:none}.wa-p{right:12px;bottom:84px}.mob.widac~.wa-b{bottom:84px}.mob.widac~.wa-p{bottom:152px}}@media (prefers-reduced-motion:reduce){.wa-b{transition:none}}</style>
 </head>
-<body>
+<body class="gl">
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#start" aria-label="TREG, strona główna"><svg viewBox="0 0 196 60" role="img" aria-label="TREG"><rect x="4" y="5" width="28" height="28" fill="none" stroke="#027FD1" stroke-width="3.4"/><rect x="15" y="16" width="27" height="27" fill="#D7140F"/><text x="54" y="44" fill="#4A4A4A" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg></a>
+    <a class="logo" href="#start" aria-label="TREG, strona główna"><span class="lg-c"><svg viewBox="0 0 196 60" role="img" aria-label="TREG"><rect x="4" y="5" width="28" height="28" fill="none" stroke="#027FD1" stroke-width="3.4"/><rect x="15" y="16" width="27" height="27" fill="#D7140F"/><text x="54" y="44" fill="#4A4A4A" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg></span><span class="lg-j"><svg viewBox="0 0 196 60" role="img" aria-label="TREG"><rect x="4" y="5" width="28" height="28" fill="none" stroke="#027FD1" stroke-width="3.4"/><rect x="15" y="16" width="27" height="27" fill="#D7140F"/><text x="54" y="44" fill="#FFFFFF" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg></span></a>
     <nav class="prz" aria-label="Wybór kategorii">
       <a class="aq" href="wanny-z-hydromasazem/" data-k="aq"><span class="kw aq"></span><span>Wanny<span class="dl"> z hydromasażem</span></span></a>
       <a class="apv" href="bieznie-elektryczne/" data-k="apv"><span class="kw apv"></span><span>Bieżnie<span class="dl"> elektryczne</span></span></a>
@@ -439,30 +504,26 @@ html:not(.cv-off) main>section:not(.hero),html:not(.cv-off) footer{content-visib
 </header>
 
 <main id="tresc">
-<section class="hero" id="start" aria-label="Wybierz kategorię">
-  <div class="srod">
-    <span class="znak" aria-hidden="true"></span>
-    <h1>TREG z Bielska Podlaskiego: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport</h1>
-    <p class="hasla" aria-hidden="true"><span>Przewaga dzięki technologii</span><span>Raty 0% na cały asortyment</span><span>Zapłać za 30 dni z PayPo albo BLIK-iem</span><span>Własny serwis i magazyn części</span><span>Transport gratis na wszystkie produkty</span><span>Polska firma z Bielska Podlaskiego</span></p>
+<section class="hero hz" id="start" aria-label="Wybierz kategorię">
+  <nav class="gm" aria-label="Kategorie"><a href="bieznie-elektryczne/">Bieżnie elektryczne</a><a href="wanny-z-hydromasazem/">Wanny z hydromasażem</a><a href="#marki">Nasze marki</a><a href="kontakt/">Doradztwo i serwis</a><a href="dostawa-i-platnosci/">Dostawa i płatności</a></nav>
+  <h1 class="hz-h1">TREG z Bielska Podlaskiego: bieżnie elektryczne APVsport i wanny z hydromasażem Aquaholm</h1>
+  <div class="hz-g">
+    <a class="hz-k apv" href="bieznie-elektryczne/">
+      <video data-po autoplay muted loop playsinline width="1600" height="900" aria-label="Bieżnia APVsport APV8000 w działaniu" preload="metadata" data-poster="film/bieznie-hero-v6"><source data-src="film/bieznie-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6.webm" type="video/webm"><source data-src="film/bieznie-hero-v6.mp4" type="video/mp4"></video><script>(function(v){v.poster=v.getAttribute("data-poster")+(matchMedia("(max-width:760px)").matches?"-720":"")+".webp"})(document.currentScript.previousElementSibling)</script>
+      <span class="hz-in"><span class="hz-n">Trening:</span><span class="hz-t">Bieżnie klasy premium</span><span class="hz-m">APVsport: APV8000 z silnikiem do 6 KM i ekranem dotykowym do 15,6 cala, APV6000, APV5000, APV900</span><span class="zl-b">Odkryj kolekcję</span></span>
+    </a>
+    <a class="hz-k aq" href="wanny-z-hydromasazem/">
+      <video data-po autoplay muted loop playsinline width="1920" height="886" aria-label="Wanny z hydromasażem Aquaholm w działaniu" preload="metadata" data-poster="film/wanny-hero-v6"><source data-src="film/wanny-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source data-src="film/wanny-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source data-src="film/wanny-hero-v6.webm" type="video/webm"><source data-src="film/wanny-hero-v6.mp4" type="video/mp4"></video><script>(function(v){v.poster=v.getAttribute("data-poster")+(matchMedia("(max-width:760px)").matches?"-720":"")+".webp"})(document.currentScript.previousElementSibling)</script>
+      <span class="hz-in"><span class="hz-n">Regeneracja:</span><span class="hz-t">Luksusowe wanny z hydromasażem</span><span class="hz-m">Aquaholm Premium Line: prostokątne, narożne i podwójne, białe i czarne</span><span class="zl-b">Dowiedz się więcej</span></span>
+    </a>
   </div>
-  <a class="pol aq" href="wanny-z-hydromasazem/">
-    <span class="ekran"><video data-po autoplay muted loop playsinline width="1920" height="886" aria-label="Wanny z hydromasażem Aquaholm w działaniu" preload="metadata" data-poster="film/wanny-hero-v6"><source data-src="film/wanny-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source data-src="film/wanny-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source data-src="film/wanny-hero-v6.webm" type="video/webm"><source data-src="film/wanny-hero-v6.mp4" type="video/mp4"></video><script>(function(v){v.poster=v.getAttribute("data-poster")+(matchMedia("(max-width:760px)").matches?"-720":"")+".webp"})(document.currentScript.previousElementSibling)</script></span>
-    <span class="in">
-      <span class="marka"><span class="kw aq"></span>Aquaholm</span>
-      <span class="tyt">Wanny z hydromasażem</span>
-      <span class="krot">Prostokątne i narożne wanny Premium Line z podgrzewaczem wody i Bluetooth.</span>
-      <span class="btn aq">Zobacz wanny</span>
-    </span>
-  </a>
-  <a class="pol apv" href="bieznie-elektryczne/">
-    <span class="ekran"><video data-po autoplay muted loop playsinline width="1600" height="900" aria-label="Bieżnia APVsport APV8000 w działaniu" preload="metadata" data-poster="film/bieznie-hero-v6"><source data-src="film/bieznie-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6.webm" type="video/webm"><source data-src="film/bieznie-hero-v6.mp4" type="video/mp4"></video><script>(function(v){v.poster=v.getAttribute("data-poster")+(matchMedia("(max-width:760px)").matches?"-720":"")+".webp"})(document.currentScript.previousElementSibling)</script></span>
-    <span class="in">
-      <span class="marka"><span class="kw apv"></span>APVsport</span>
-      <span class="tyt">Bieżnie elektryczne</span>
-      <span class="krot">Od APV900 po APV8000 z silnikiem 6 KM i ekranem Android 15,6 cala.</span>
-      <span class="btn apv">Zobacz bieżnie</span>
-    </span>
-  </a>
+</section>
+<section class="hz-p" id="polecane" aria-labelledby="h-pol">
+  <div class="wrap">
+    <h2 id="h-pol">Polecane modele</h2>
+    <div class="hz-l"><a class="hz-c" href="bieznia-apv8000-futura-prestige-6km/"><img src="img/p/20185-1-600-k.webp" width="600" height="504" loading="lazy" decoding="async" alt="Elektryczna bieżnia do biegania i chodzenia APV8000 Futura Prestige 6 KM"><b class="n">APVsport APV8000 Futura Prestige 6 KM</b><span class="s">6 KM / Ekran 15,6″ / Pas 145x58 cm</span><span class="c">4 990 zł<s>7 290 zł</s></span><span class="zl-b">Zobacz ofertę</span></a><a class="hz-c" href="bieznia-apv8000-premium-line-6-km/"><img src="img/p/20175-1-600-k.webp" width="600" height="493" loading="lazy" decoding="async" alt="Elektryczna bieżnia do biegania i chodzenia APV8000 Premium Line 6 KM"><b class="n">APVsport APV8000 Premium Line 6 KM</b><span class="s">6 KM / Ekran 10,1″ / Pas 145x58 cm</span><span class="c">4 990 zł<s>7 290 zł</s></span><span class="zl-b">Zobacz ofertę</span></a><a class="hz-c" href="wanna-z-hydromasazem-a9014-170x80/"><img src="img/p/19555-1-600-k.webp" width="600" height="518" loading="lazy" decoding="async" alt="Wanna z hydromasażem Aquaholm Premium Line A9014 170 x 80 x 58 cm"><b class="n">Aquaholm Premium Line A9014</b><span class="s">170x80 cm / Podgrzewacz 2000 W / 31 dysz</span><span class="c">6 990 zł<s>10 900 zł</s></span><span class="zl-b">Zobacz ofertę</span></a><a class="hz-c" href="wanna-narozna-z-hydromasazem-a9011-150x150/"><img src="img/p/17916-1-600-k.webp" width="600" height="600" loading="lazy" decoding="async" alt="Wanna narożna z hydromasażem Aquaholm Premium Line A9011 150 x 150 x 58 cm"><b class="n">Aquaholm Premium Line A9011 narożna</b><span class="s">150x150 cm / Podgrzewacz 2000 W / 29 dysz</span><span class="c">7 490 zł<s>11 900 zł</s></span><span class="zl-b">Zobacz ofertę</span></a></div>
+    <p class="hz-w"><a href="bieznie-elektryczne/#w-pigulce">Czym różnią się nasze bieżnie? Porównanie w pigułce</a></p>
+  </div>
 </section>
 
 <section class="sieci" aria-labelledby="h-si">
@@ -472,7 +533,7 @@ html:not(.cv-off) main>section:not(.hero),html:not(.cv-off) footer{content-visib
   </div>
 </section>
 
-<section class="marki2" aria-labelledby="h-ma">
+<section class="marki2" id="marki" aria-labelledby="h-ma">
   <div class="wrap">
     <h2 id="h-ma">Nasze marki</h2>
     <div class="g">
@@ -541,7 +602,7 @@ html:not(.cv-off) main>section:not(.hero),html:not(.cv-off) footer{content-visib
 </article>
     </div>
     <div class="pod">
-      <p><b>Czekasz, zyskujesz:</b> wanna z terminem realizacji 30 dni kosztuje mniej niż ta sama wanna od ręki. W sklepie 25 modeli wanien.</p>
+      <p>W sklepie 25 modeli wanien: prostokątne, narożne i podwójne, białe i czarne.</p>
       <a class="btn aq" href="wanny-z-hydromasazem/">Zobacz wszystkie wanny</a>
       <p class="zrodlo">Nazwy, ceny i dostępność z aquaholm.pl, sprawdzone 24.11.2026.</p>
     </div>

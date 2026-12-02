@@ -34,8 +34,14 @@ STYL_S = STYL_P.replace('</style>', '''
 .kt .in{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .kt h2,.kt h3{font-size:1.12rem;line-height:1.3;font-weight:700;font-stretch:100%;letter-spacing:0;display:flex;gap:10px;align-items:baseline}.kt h2 .kw,.kt h3 .kw{flex:none}.kt h2 a,.kt h3 a{text-decoration:none;color:var(--ink);min-width:0}.kt h2 a:hover,.kt h3 a:hover{text-decoration:underline}
 .kt .po{margin-top:8px;color:var(--mut);font-size:.95rem;line-height:1.45}
-.kt .dost{margin-top:10px}
-.kt .cena{margin-top:auto;padding-top:12px}
+/* 02.12 karty jak kettlersport.pl (klient WA 22:14-22:21): nazwa wersalikami, cena, "Oszczedzasz", ramki parametrow w pigulce */
+.kt h2,.kt h3{text-transform:uppercase;font-size:.98rem!important;font-weight:600!important;letter-spacing:.02em!important;line-height:1.35!important}
+.kt .cena{margin-top:12px;padding-top:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.kt .cena b{font-size:1.35rem}.kt .cena s{color:var(--mut);font-size:.95rem}
+.osz{display:inline-block;margin-top:8px;padding:5px 10px;background:#fbf1c7;color:#1e2124;font-weight:700;font-size:.88rem;align-self:flex-start}
+.chipy{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chipy li{display:inline-flex;align-items:center;gap:5px;border:1px solid #2b2f33;padding:3px 8px;font-size:.74rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;color:#1e2124;background:#fff;white-space:nowrap}
+.chipy svg{width:13px;height:13px;flex:none}
+.kt .dost{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.kt .dost .gratis{color:#0b7a3e;font-weight:600}
 .kt .dok{margin-top:10px}
 .szary .kt{border-color:#dfe4e9}
 .kt[hidden]{display:none}
@@ -254,9 +260,10 @@ STYL_S = STYL_P.replace('</style>', '''
 /* ikony metod platnosci (rozmowa 01.12 14:02: przy przelewie tradycyjnym blankiet przelewu, przy BLIK logo BLIK) */
 .kg .zamf .op>span{flex:1 1 auto;min-width:0}
 .kg .zamf .op .pl-ik{flex:none;display:flex;align-items:center;margin-left:auto;padding-left:8px;font-style:normal}
-.kg .zamf .op .pl-ik svg{height:30px;width:auto;display:block}
-@media (min-width:1001px){.kg .zamf .plf .op:not(.op-z) .pl-ik svg{height:24px}.kg .zamf .plf .op:not(.op-z) .pl-ik{padding-left:6px}.kg .zamf .op-z .pl-ik svg{height:34px}}
-@media (max-width:480px){.kg .zamf .op .pl-ik svg{height:26px}}
+.kg .zamf .op .pl-ik svg{height:40px;width:auto;display:block}
+/* klient WA 01.12 16:43: obrazki platnosci troche wieksze (byly 24-30 px, malo widoczne) */
+@media (min-width:1001px){.kg .zamf .plf .op:not(.op-z) .pl-ik svg{height:34px}.kg .zamf .plf .op:not(.op-z) .pl-ik{padding-left:6px}.kg .zamf .op-z .pl-ik svg{height:44px}}
+@media (max-width:480px){.kg .zamf .op .pl-ik svg{height:34px}}
 </style>''')
 
 def podstrona(tytul, opis, sciezka, tresc, ld=None, skrypty=''):
@@ -330,6 +337,78 @@ def opis_krotki(p):
         return ', '.join(x)
     return (p.get('wyroznienia') or [''])[0]
 
+# --- 02.12 "w pigulce" (klient WA 02.12 18:20-22:21, wzor nero24.pl/apvsport i kettlersport.pl): parametry z ofert klienta
+IK_BT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>'
+IK_NACH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20h18L3 8z"/></svg>'
+IK_APP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>'
+_TXT_O = {}
+def tekst_o(p):
+    if p['id'] not in _TXT_O:
+        o = oferty.O[p['id']]
+        _TXT_O[p['id']] = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', o['opis_html'])))
+    return _TXT_O[p['id']]
+
+def dodatki_biezni(p):
+    """nachylenie, Bluetooth, aplikacje - tylko gdy sa w opisie oferty klienta"""
+    t = tekst_o(p); wy = []
+    m = re.search(r'Maksymalny kąt nachylenia:\s*([\d,]+)\s*°', t)
+    if m: wy.append(('Nachylenie', f'do {m.group(1)}°'))
+    elif re.search(r'Regulacja kąta nachylenia:\s*elektroniczn', t): wy.append(('Nachylenie', 'regulacja elektroniczna'))
+    if re.search(r'bluetooth', t, re.I): wy.append(('Bluetooth', 'tak'))
+    apl = [a for a in ('Kinomap', 'Zwift', 'FitShow') if re.search(a, t, re.I)]
+    if apl: wy.append(('Aplikacje', ', '.join(apl)))
+    elif re.search(r'kompatybiln\w* z wieloma zewnętrznymi aplikacjami|aplikacj', t, re.I): wy.append(('Aplikacje', 'zewnętrzne aplikacje'))
+    return wy
+
+def chipy(p):
+    """krotkie ramki parametrow na kartach list (jak kettlersport.pl: 2 KM / 0,8-18 KM/H / PAS / nachylenie / APP)"""
+    if p['typ'] not in ('bieznia', 'wanna'): return []
+    o = oferty.O[p['id']]; F = dict(fakty(p, o)); wy = []
+    if p['typ'] == 'bieznia':
+        m = re.match(r'([\d,]+)\s*KM', F.get('Moc silnika', ''))
+        if m: wy.append(('', m.group(1) + ' KM'))
+        v = F.get('Prędkość', '')
+        if v: wy.append(('', re.sub(r'\s*[–-]\s*', '-', v).replace(' km/h', ' km/h')))
+        v = F.get('Pas biegowy', '')
+        if v: wy.append(('', 'Pas ' + v.replace(' x ', 'x')))
+        v = F.get('Ekran', '')
+        m = re.search(r'([\d,.]+)\s*(?:″|"|cal)', v)
+        if m: wy.append(('', 'Ekran ' + m.group(1).replace('.', ',') + '″'))
+        elif 'LCD' in v: wy.append(('', 'Ekran LCD'))
+        for a, b in dodatki_biezni(p):
+            if a == 'Nachylenie': wy.append((IK_NACH, 'Nachylenie' if 'elektron' in b else b.replace('do ', '')))
+            elif a == 'Bluetooth': wy.append((IK_BT, 'Bluetooth'))
+            elif a == 'Aplikacje': wy.append((IK_APP, 'App'))
+    else:
+        t = tekst_o(p)
+        w = p.get('wym') or ()
+        if len(w) >= 2: wy.append(('', f'{w[0]}x{w[1]} cm'))
+        else:
+            m = re.search(r'(\d{3}) x (\d{2,3}) x \d{2} cm', p['nazwa'])
+            if m: wy.append(('', f'{m.group(1)}x{m.group(2)} cm'))
+        v = F.get('Podgrzewacz wody', '')
+        if v: wy.append(('', 'Podgrzewacz ' + v))
+        dp, dw = F.get('Dysze powietrzne', ''), F.get('Dysze wodne', '')
+        n = sum(int(re.match(r'\d+', x).group(0)) for x in (dp, dw) if re.match(r'\d+', x))
+        if n: wy.append(('', f'{n} dysz'))
+        if re.search(r'wodospad', t, re.I): wy.append(('', 'Wodospad'))
+        if re.search(r'LED RGB', t): wy.append(('', 'LED RGB'))
+        if re.search(r'bluetooth', t, re.I): wy.append((IK_BT, 'Bluetooth'))
+    return wy[:7]
+
+def nazwa_listy(p):
+    """krotka nazwa na kartach list (jak kettlersport.pl); komercyjne zaczynaja sie od 'Komercyjna' (klient 28.11 22:08); pelna nazwa w ofercie"""
+    if p['typ'] != 'bieznia': return p['nazwa']
+    k = krotka_nazwa(p)
+    return ('Komercyjna bieżnia ' + k.replace('Komercyjna ', '')) if k.startswith('Komercyjna') else 'Bieżnia ' + k
+
+def chipy_html(p):
+    c = chipy(p)
+    return ('<ul class="chipy" aria-label="Najważniejsze parametry">' + ''.join(f'<li>{ik}{E(t)}</li>' for ik, t in c) + '</ul>') if c else ''
+
+def oszcz_html(p):
+    return f'<span class="osz">Oszczędzasz {zl(p["stara"] - p["cena"])}</span>' if p.get('stara') and p['stara'] > p['cena'] else ''
+
 def karta(p, nag='h3'):
     k = kier(p); d = (p['dost'], p['czas']) if p['dost'] == 'zam' else DOST[p['dost']]
     st = f'<s>{zl(p["stara"])}</s>' if p['stara'] else ''
@@ -344,8 +423,9 @@ def karta(p, nag='h3'):
     if p['typ'] == 'bieznia': atr += f' data-model="{"apv8000" if p["model"] == "APV8000" else "inne"}"'
     return (f'<article class="kt" {atr}><a class="f" href="../{p["slug"]}/" tabindex="-1" aria-hidden="true">'
             f'<img src="../img/p/{z["m"][0]}" srcset="../img/p/{z["m"][0]} {z["m"][1]}w, ../img/p/{z["d"][0]} {z["d"][1]}w" sizes="(max-width:640px) 92vw, (max-width:1100px) 45vw, 22vw" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt="{E(p["nazwa"])}"></a>'
-            f'<div class="in"><{nag}><span class="kw {k}"></span><a href="../{p["slug"]}/">{E(p["nazwa"])}</a></{nag}>{f'<p class="po">{E(p["podtytul"])}</p>' if p.get('podtytul') else ''}'
-            f'<p class="dost {d[0]}"><span class="b" aria-hidden="true"></span>{d[1]}</p><p class="cena"><b>{zl(p["cena"])}</b>{st}<span class="gratis">Transport gratis</span></p>{kup}</div></article>')
+            f'<div class="in"><{nag}><a href="../{p["slug"]}/" title="{E(p["nazwa"])}">{E(nazwa_listy(p))}</a></{nag}>'
+            f'<p class="cena"><b>{zl(p["cena"])}</b>{st}</p>{oszcz_html(p)}{chipy_html(p)}'
+            f'<p class="dost {d[0]}"><span class="b" aria-hidden="true"></span>{d[1]}<span class="gratis">Transport gratis</span></p>{kup}</div></article>')
 
 
 # --- karty produktow: uporzadkowane kopie ofert z aquaholm.pl (oferty.py), kolejnosc elementow jak u klienta
@@ -381,6 +461,19 @@ IK_ODZ = {'Darmowa wysyłka': '<rect x="1" y="3" width="15" height="13"/><polygo
           'Zapłać za 30 dni PayPo': '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>',
           'Dostępne Płatności Blik': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'}
 ODZ_TXT = {}   # tresc kafelkow 1:1 jak na aquaholm.pl
+# 02.12 wanny (WA 01.12): "Szanowny Kliencie!" w ramce, kafelki kolorow w opisie, Cechy ze zdjeciem pilota obok, tabela Opisu funkcji, opis sluchawki pod filmem
+STYL_S = STYL_S.replace('</style>', '''
+.opis .uwk{margin:4px 0 0;padding:14px 18px;border-left:4px solid #D7140F;background:#f4f6f8}.opis .uwk p{margin:0;text-align:left}
+.opis h3[data-g]{border-top:0;margin-top:26px;padding-top:0}.opis .war{max-width:620px;margin-top:14px}.opis .war-t{display:none}
+.opis .obc{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px);gap:clamp(18px,2.4vw,40px);align-items:center}
+.opis .obc .siatka{grid-template-columns:minmax(0,1fr);margin-top:0}.opis .obc .mk{max-width:300px;margin:0 auto}
+@media (max-width:760px){.opis .obc{grid-template-columns:minmax(0,1fr)}.opis .obc .mk{max-width:240px}}
+.opis .par1 td{padding:11px 18px}
+.opis .siatka.rys{grid-template-columns:minmax(0,1fr);max-width:980px}.opis .siatka.rys .mk{max-width:980px}
+.opis .obc .mk{max-width:340px}
+.opis .fopis{margin-top:10px;text-align:left}.opis .fopis p{margin:0 0 6px}.opis .fopis ul{margin:0}
+@media (max-width:560px){.opis .par1 td{padding:10px 12px}}
+</style>''')
 
 # --- 30.11 (tip-top): wlasne znaki w stylu logo TREG (kwadratowe zakonczenia linii), atuty pod galeria, karty sekcji opisu
 def znak(d, w=28):
@@ -840,6 +933,137 @@ def wanny_popraw(h):
     for a, b in WANNY_POPR: h = re.sub(a, b, h)
     return h
 
+# --- 02.12 wanny: uwagi klienta z WA 01.12 16:38-16:58 (ulozenie jak w ofercie biezni, tresc klienta bez zmian)
+def kolory_html(p, tytul='Dostępne kolory'):
+    """klient 01.12 16:38: 'Kolor wanny' -> dostepne kolory: biala / czarna z cena, przejscie do oferty koloru"""
+    WR = warianty(p)
+    if not WR: return ''
+    return (f'<div class="war"><span class="war-t">{tytul}</span><div class="war-l">' + ''.join(
+        (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
+         f'<span><b>{"czarna" if x["kod"].endswith("C") else "biała"}</b> {E(x["kod"])}<small>{zl(x["cena"])}{" · brak w magazynie" if x["dost"] == "brak" else ""}</small></span></a>') for x in WR) + '</div></div>')
+
+KADR_PLIK = 'img/o/kadr.json'
+KADR = json.load(open(KADR_PLIK, encoding='utf-8')) if os.path.exists(KADR_PLIK) else {}
+def kadr_o(n):
+    """klient 01.12 16:58: zdjecia bez bialych marginesow. Przyciecie bialych pasow (bez powiekszania), wynik w img/o/<nazwa>-k.webp"""
+    if n in KADR: return KADR[n]
+    from PIL import Image, ImageChops
+    wy = [n, 0, 0]
+    try:
+        im = Image.open('img/o/' + n).convert('RGB'); w, h = im.size; wy = [n, w, h]
+        bb = ImageChops.difference(im, Image.new('RGB', im.size, (255, 255, 255))).convert('L').point(lambda v: 255 if v > 22 else 0).getbbox()
+        if bb:
+            m = round(max(bb[2] - bb[0], bb[3] - bb[1]) * .02)
+            bb = (max(0, bb[0] - m), max(0, bb[1] - m), min(w, bb[2] + m), min(h, bb[3] + m))
+            if (bb[2] - bb[0]) * (bb[3] - bb[1]) < w * h * .9 and (bb[2] - bb[0]) > 80 and (bb[3] - bb[1]) > 80:
+                k = n.replace('.webp', '-k.webp'); c = im.crop(bb); c.save('img/o/' + k, 'WEBP', quality=86, method=6)
+                wy = [k, c.width, c.height]
+    except Exception:
+        pass
+    KADR[n] = wy
+    return wy
+
+def kadruj_html(h):
+    """podmiana zdjec z img/o na wersje bez bialych marginesow, z poprawnymi wymiarami"""
+    def img(m):
+        t = m.group(0); n = re.search(r'src="\.\./img/o/([0-9a-f]{12}\.webp)"', t)
+        if not n: return t
+        k, w, hh = kadr_o(n.group(1))
+        if k == n.group(1) or not w: return t
+        t = t.replace(n.group(1), k)
+        t = re.sub(r'width="\d+"', f'width="{w}"', t, 1); t = re.sub(r'height="\d+"', f'height="{hh}"', t, 1)
+        return re.sub(r'max-width:min\(100%,\d+px\);max-height:min\(100%,\d+px\)', f'max-width:min(100%,{w}px);max-height:min(100%,{hh}px)', t)
+    h = re.sub(r'<img [^>]*>', img, h)
+    return re.sub(r'data-lb="\.\./img/o/([0-9a-f]{12}\.webp)"', lambda m: f'data-lb="../img/o/{kadr_o(m.group(1))[0]}"', h)
+
+def wanny_uklad(ciag, p):
+    """kolejnosc oferty wanny wg klienta (WA 01.12):
+    gora: 'Szanowny Kliencie!' + 'Oferta dotyczy wanny w kolorze ...' z kafelkami dostepnych kolorow + jedna tabela (kod, producent, seria, pojemnosc, wymiary);
+    opis produktu (16:48 'tu prosze przeniesc opis produktu'), Cechy wyrozniajace bez 'Nowosc' ze zdjeciem pilota obok, Opis funkcji w tabeli i reszta tekstu klienta;
+    na dole: Rysunki techniczne, filmy (opis sluchawki LED pod jej filmem), Galeria zdjec, pozostale rysunki, a na samym dole Pakowanie."""
+    seg = []
+    for b in ciag:
+        if b.startswith('<h3') or b.startswith('<div class="media-s'): seg.append([b])
+        elif seg: seg[-1].append(b)
+        else: seg.append([b])
+    def nz(s):
+        b = s[0]
+        if b.startswith('<div class="media-s'): return 'media:filmy' if 'id="filmy"' in b else 'media:galeria'
+        return _txt(b).lower() if b.startswith('<h3') else ''
+    # 'Szanowny Kliencie! Przed dokonaniem zakupu...' (zostaje, 16:40) - wyjety z kazdego miejsca
+    uwaga = []
+    for s in seg:
+        for j in range(len(s) - 1, -1, -1):
+            if 'Szanowny Kliencie' in s[j] or ('potwierdzenia dostępności' in s[j] and not s[j].startswith('<h3')):
+                uwaga.insert(0, s.pop(j))
+    seg = [s for s in seg if s]
+    tu = ' '.join(_txt(x) for x in uwaga)
+    m = re.search(r'Szanowny Kliencie!?\s*(.*)', tu)
+    uw = (f'<div class="uwk"><p><b>Szanowny Kliencie!</b> {E(m.group(1).strip())}</p></div>') if m else ''
+    G = {nz(s): s for s in seg}
+    def wez(pref):
+        for s in list(seg):
+            if nz(s).startswith(pref): seg.remove(s); return s
+        return None
+    wez('czekasz')                                   # 16:40: usunac "Czekasz - zyskujesz! ... *wanny dostepne od reki nie sa objete promocja"
+    gora = [uw] if uw else []
+    of = wez('oferta dotyczy')
+    if of:                                           # 16:39: pod naglowkiem kafelki kolorow, stary tekst z linkiem i zdjecia kolorow wyrzucone
+        gora += [of[0].replace('<h3', '<h3 data-g', 1), kolory_html(p) or '\n'.join(of[1:])]
+    kod = wez('kod produ'); wym = wez('wymiary')
+    if kod or wym:                                   # 16:42: kod produktu + wymiary w 1 bialo-szarej tabeli
+        wiersze = []
+        if kod:
+            k = re.sub(r'^kod produ\w+\s*', '', _txt(kod[0]), flags=re.I)
+            if k: wiersze.append(('Kod produktu', E(k)))
+            for li in re.findall(r'<li>(.*?)</li>', '\n'.join(kod[1:]), re.S):
+                t = _txt(li); a, _, b = t.partition(':')
+                if not b: a, _, b = t.partition(' ')
+                a, b = a.strip(), b.strip()
+                if a.lower() == 'pojemność' and re.fullmatch(r'\d+', b): b += ' l'
+                wiersze.append((E(a[:1].upper() + a[1:]), E(b)))
+        if wym:
+            wiersze += re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td></tr>', '\n'.join(wym[1:]))
+        gora += ['<h3 data-g id="s-wymiary">Wymiary</h3>', '<table class="par"><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in wiersze) + '</tbody></table>']
+    opis = wez('opis produktu')
+    filmy = wez('media:filmy'); gal = wez('media:galeria'); rys = wez('rysunki techniczne')
+    slu = wez('film słuchawki'); now = wez('nowość'); sch = wez('schemat terminala'); pak = wez('pakowanie')
+    if filmy and slu:                                # 16:46: opis sluchawki LED pod filmem ze sluchawka
+        op = '\n'.join(slu[1:])
+        fb = filmy[0]
+        i = fb.find('Odtwórz film: Film słuchawki')
+        if i > 0:
+            j = fb.find('</figcaption>', i)
+            fb = fb[:j + 13] + f'<div class="fopis">{op}</div>' + fb[j + 13:]
+            filmy = [fb] + filmy[1:]
+        else:
+            filmy = filmy + slu
+    elif slu: seg.append(slu)
+    reszta = []
+    for s in seg:
+        n = nz(s)
+        if n.startswith('cechy wyróżniające'):       # 16:45: bez "NOWOSC", zdjecie pilota obok listy
+            s = [re.sub(r'\s*<span class="nw">Nowość</span>', '', b) for b in s]
+            fig = [b for b in s[1:] if b.startswith('<div class="siatka')]
+            txt = [b for b in s[1:] if not b.startswith('<div class="siatka')]
+            if fig and txt:
+                s = [s[0], '<div class="obc"><div class="obc-t">' + '\n'.join(txt) + '</div><div class="obc-f">' + '\n'.join(fig).replace('siatka jeden', 'siatka') + '</div></div>']
+        elif n.startswith('opis funkcji'):            # 16:51: "Opis funkcji" w bialo-szarej tabeli
+            def tab(b):
+                return re.sub(r'<ul class="ol[^"]*">(.*?)</ul>', lambda m: '<table class="par par1"><tbody>' + ''.join(
+                    f'<tr><td>{li[:1].upper() + li[1:] if not li.startswith("<") else li}</td></tr>' for li in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)) + '</tbody></table>', b, flags=re.S)
+            s = [s[0]] + [tab(b) for b in s[1:]]
+        s = [re.sub(r'\s*<span class="nw">Nowość</span>', '', b) for b in s]   # 16:45: "Nowosc" usuniete wszedzie
+        reszta.append(s)
+    if now:                                          # pozostale rysunki (dawniej "Nowosc!") na dol oferty, bez napisu "Nowosc"
+        now = ['<h3>Funkcje w ilustracjach</h3>'] + now[1:]
+    wy = gora + (opis or [])
+    for s in reszta: wy += s
+    if rys: rys = [rys[0]] + [b.replace('<div class="siatka jeden">', '<div class="siatka rys">') for b in rys[1:]]   # rysunki techniczne wieksze
+    for s in (rys, filmy, gal, now, sch, pak):
+        if s: wy += s
+    return [kadruj_html(b) for b in wy if b]
+
 def strona_produktu(p):
     o = dict(oferty.O[p['id']])
     if o['sku'] == 'A9002180x90': o['sku'] = 'A9002185x90'                     # klient 28.11: zostaje 185 x 90
@@ -868,6 +1092,8 @@ def strona_produktu(p):
     T = [oferty.obraz(u, True) for u, w, h in o['galeria']]
     M = [oferty.obraz(u, 'm') for u, w, h in o['galeria']]
     if p['typ'] == 'wanna': T = [m if t[2] < 96 else t for t, m in zip(T, M)]   # 01.12: szerokie zdjecie - miniatura bez powiekszania w kwadracie
+    if p['typ'] == 'wanna':                                                   # 02.12 (WA 01.12 16:58): zdjecia galerii bez bialych marginesow
+        G = [tuple(kadr_o(g[0])) for g in G]; M = [tuple(kadr_o(m[0])) for m in M]; T = [tuple(kadr_o(t[0])) for t in T]
     g0 = G[0]
     def ss(g, m): return f'../img/o/{m[0]} {m[1]}w, ../img/o/{g[0]} {g[1]}w' if m[1] < g[1] else ''
     SZ = '(max-width:900px) calc(100vw - 34px), 50vw'
@@ -924,6 +1150,7 @@ def strona_produktu(p):
     if p['typ'] != 'wanna': ciag = obok(ciag)
     ciag = [MED.get('filmy', '') if b == MARK_F else MED.get('galeria', '') if b == MARK_G else b for b in ciag]
     ciag = [b for b in ciag if b]
+    if p['typ'] == 'wanna': ciag = wanny_uklad(ciag, p)   # 02.12: uwagi klienta WA 01.12 (kolejnosc, tabele, filmy nad galeria, pakowanie na dole)
     ciag = karty_opisu(ciag, p)
     # klient 30.11 12:08: "Dotykowy ekran ..." pod tabela dopisany do tabeli (paski szary / bialy dalej na przemian)
     ciag = [re.sub(r'</tbody></table><p>(Dotykowy ekran [^<:]{3,60})</p>', r'<tr><th scope="row">Ekran</th><td>\1</td></tr></tbody></table>', b) for b in ciag]
@@ -945,7 +1172,7 @@ def strona_produktu(p):
         if b.startswith(('<div class="obok', '<div class="media-s', '<div class="kk')): return True
         if b.startswith('<h3') and ('class="red"' in b or re.search(r'rysunki|schemat|galeria|pakowanie|prezentowana', re.sub(r'<[^>]+>', '', b), re.I)): return True
         return False
-    a0 = next((k for k, b in enumerate(ciag) if b.startswith('<h3') and not kotwica(b)), len(ciag))
+    a0 = next((k for k, b in enumerate(ciag) if b.startswith('<h3') and not kotwica(b) and 'data-g' not in b), len(ciag))   # data-g: gora oferty wanny zawsze widoczna
     a1 = next((k for k in range(a0, len(ciag)) if kotwica(ciag[k])), len(ciag))
     gora, tekst, dol = ciag[:a0], ciag[a0:a1], ciag[a1:]
     zw = (f'<div class="opz-t{" po-g" if gora else ""}" id="opis-t">\n' + '\n'.join(tekst) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div>') if tekst else ''
@@ -986,19 +1213,20 @@ def strona_produktu(p):
     szcz = re.sub(r'<h3((?: [^>]*)?)>(.*?)</h3>', h3id, szcz, flags=re.S)
     # 30.11: opinie kupujacych z Ceneo (bieznie: apvsport.pl, wanny: aquaholm.pl, ta sama firma)
     zest_op = 'wanna' if p['typ'] == 'wanna' else ('futura' if 'futura-prestige' in p['slug'] else 'bieznia')
-    sek_op = opinie.sekcja(zest_op)
+    sek_op = opinie.sekcja(zest_op, produkt=p['nazwa'])   # 02.12: formularz opinii o produkcie
     SPIS.append(('opinie', 'Opinie klientów'))
     nav_s = ('<nav class="zakl2" aria-label="Szybkie przejścia do sekcji oferty"><div class="wrap">'
              + ''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in SPIS) + '</div></nav>') if len(SPIS) > 2 else ''
     FK = fakty(p, o)
     if p['typ'] == 'wanna': FK = [(a, wanny_popraw(b)) for a, b in FK]
+    if p['typ'] == 'bieznia': FK = FK + dodatki_biezni(p)   # 02.12: nachylenie, Bluetooth, aplikacje na kafelkach (klient WA 22:20-22:21)
     kafle = ('<ul class="fk" aria-label="Najważniejsze parametry">' + ''.join(f'<li><span>{E(a)}</span><b>{E(b)}</b></li>' for a, b in FK) + '</ul>') if FK else ''
     plusy = [(IK_ODZ.get(x, ''), ODZ_TXT.get(x, x)) for x in o['odznaki']]
     if gwar: plusy.append(('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>', 'Gwarancja najniższej ceny'))
     odz = ('<ul class="odz">' + ''.join(f'<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{sv}</svg>{E(t)}</li>' for sv, t in plusy) + '</ul>') if plusy else ''
     atuty = atuty_html(o['odznaki'])
     WR = warianty(p)
-    war = ('<div class="war"><span class="war-t">Kolor wanny</span><div class="war-l">' + ''.join(
+    war = ('<div class="war"><span class="war-t">Dostępne kolory</span><div class="war-l">' + ''.join(
         (f'<a href="../{x["slug"]}/"' + (' aria-current="page"' if x['id'] == p['id'] else '') + f'><img src="../img/p/{x["zdjecia"][0]["m"][0]}" width="{x["zdjecia"][0]["m"][1]}" height="{x["zdjecia"][0]["m"][2]}" loading="lazy" decoding="async" alt="">'
          f'<span><b>{"czarna" if x["kod"].endswith("C") else "biała"}</b> {E(x["kod"])}<small>{zl(x["cena"])}{" · brak w magazynie" if x["dost"] == "brak" else ""}</small></span></a>') for x in WR) + '</div></div>') if WR else ''
     WS = warianty_serii(p)
@@ -1067,6 +1295,7 @@ def strona_produktu(p):
     zapisz(p['slug'], podstrona(tytul, opis_m, p['slug'] + '/', tresc, ld, SKR_P))
 
 for p in P: strona_produktu(p)
+json.dump(KADR, open(KADR_PLIK, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 oferty.zapisz_obrazy()
 
 # --- kategorie
@@ -1075,7 +1304,7 @@ def kategoria(sciezka, h1, tytul, opis, lead, prod, filtry, dodatkowe=''):
     tresc = f'''<section class="kat" aria-labelledby="h1">
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / {E(h1)}</nav>
-    <h1 id="h1">{E(h1)}</h1>
+    <h1 id="h1">{E(h1)}</h1>{'<a class="pg-link" href="#w-pigulce">Czym różnią się bieżnie? Porównanie w pigułce &darr;</a>' if 'w-pigulce' in dodatkowe else ''}
     <div class="filtry" role="group" aria-label="Filtruj produkty">{fb}<label>Sortuj<select id="sort"><option value="">polecane</option><option value="r">cena: od najniższej</option><option value="m">cena: od najwyższej</option></select></label></div>
     <p class="ile" id="ile" aria-live="polite"></p>
   </div>
@@ -1109,10 +1338,64 @@ kategoria('wanny-z-hydromasazem', 'Wanny z hydromasażem', 'Wanny z hydromasaże
 B = [p for p in P if p['typ'] in ('bieznia', 'akcesorium')]
 B.sort(key=lambda p: (p.get('model') in MALE, oferty.KOL_BIEZNIE.index(p['id'])))  # kolejnosc jak na aquaholm.pl: bieznie i akcesoria razem, jak u klienta
 A = [p for p in P if p['typ'] == 'akcesorium']
+
+def krotka_nazwa(p):
+    m = re.search(r'WERSJA KOMERCYJNA.*?(APV\d+).*?SERIA ([A-Z ]+?) ?(\d)KM', p['nazwa'])
+    if m: return f'Komercyjna {m.group(1)} {m.group(2).title()} {m.group(3)} KM'
+    n = re.sub(r'^(Elektryczna bieżnia do biegania i chodzenia|Bieżnia elektryczna do biegania i chodzenia)\s*(APVsport\s*)?', '', p['nazwa']).strip()
+    return n or p['nazwa']
+
+def pigulka_biezni(lista):
+    """klient WA 02.12 18:20-18:21 (wzor nero24.pl/apvsport #seria-apv8000): czym roznia sie biezenie - w pigulce, tylko dane z ofert klienta.
+    Kolumny, w ktorych wszystkie modele maja te sama wartosc, ida do zdania 'Wspolne' nad tabela."""
+    kol = [('Silnik', lambda F, p: re.sub(r' AC\b', '', re.sub(r'\s*\(moc stała\)', '', F.get('Moc silnika', '')).replace(' (moc szczytowa)', ' szczyt.'))),
+           ('Prędkość', lambda F, p: re.sub(r'\s*[–-]\s*', '-', F.get('Prędkość', ''))),
+           ('Pas biegowy', lambda F, p: F.get('Pas biegowy', '')),
+           ('Ekran', lambda F, p: re.sub(r'(\d)$', r'\1″', re.sub(r'(\d)\.(\d)', r'\1,\2', F.get('Ekran', ''))).replace('Dotykowy ekran', 'dotykowy').replace('Ekran LCD', 'LCD')),
+           ('Maks. obciążenie', lambda F, p: re.sub(r'(\d)kg', r'\1 kg', F.get('Maks. obciążenie', ''))),
+           ('Nachylenie', lambda F, p: dict(dodatki_biezni(p)).get('Nachylenie', '')),
+           ('Czas realizacji', lambda F, p: 'od ręki' if p['dost'] == 'jest' else p.get('czas', '').replace('Czas realizacji: ', '').replace('Na zamówienie', 'na zamówienie') if p['dost'] == 'zam' else 'brak w magazynie')]
+    W = []
+    for p in lista:
+        F = dict(fakty(p, oferty.O[p['id']]))
+        W.append((p, [f(F, p) for _, f in kol]))
+    wsp = [j for j in range(len(kol)) if len({w[1][j] for w in W}) == 1 and W[0][1][j]]
+    zm = [j for j in range(len(kol)) if j not in wsp]
+    wsp_t = '; '.join(f'{kol[j][0].lower()}: {W[0][1][j]}' for j in wsp)
+    th = ''.join(f'<th scope="col">{kol[j][0]}</th>' for j in zm)
+    tr = ''.join(f'<tr><th scope="row"><a href="../{p["slug"]}/">{E(krotka_nazwa(p))}</a></th>' + ''.join(f'<td data-l="{kol[j][0]}">{E(v[j]) or "-"}</td>' for j in zm)
+                 + f'<td data-l="Cena" class="pg-c"><b>{zl(p["cena"])}</b>{f"<s>{zl(p['stara'])}</s>" if p.get('stara') else ""}</td></tr>' for p, v in W)
+    return (f'<p class="pg-w">{"Wspólne dla wszystkich modeli w tabeli: " + E(wsp_t) + "." if wsp_t else ""}</p>'
+            f'<div class="pg-t"><table class="pg"><thead><tr><th scope="col">Model</th>{th}<th scope="col">Cena</th></tr></thead><tbody>{tr}</tbody></table></div>')
+
+_B8 = [p for p in B if p['typ'] == 'bieznia' and p.get('model') == 'APV8000']
+_BM = [p for p in B if p['typ'] == 'bieznia' and p.get('model') != 'APV8000']
+PIGULKA = f'''<section class="sek szary pigulka" id="w-pigulce" aria-labelledby="h-pig">
+  <div class="wrap">
+    <h2 id="h-pig">Czym różnią się nasze bieżnie? W pigułce</h2>
+    <p class="lead">Najważniejsze parametry z ofert w jednej tabeli. Kliknij model, żeby zobaczyć pełną ofertę. Masz pytanie? Zadzwoń: <a href="tel:+48660489335">+48 66 048 93 35</a>.</p>
+    <h3 class="pg-h">Seria APV8000</h3>
+    {pigulka_biezni(_B8)}
+    <h3 class="pg-h">Pozostałe modele</h3>
+    {pigulka_biezni(_BM)}
+  </div>
+</section>'''
+STYL_S = STYL_S.replace('</style>', '''
+.pigulka h2{margin-bottom:8px}.pigulka .pg-h{font-size:1.15rem;margin:28px 0 6px}.pg-w{margin:0 0 10px;color:var(--mut);font-size:.95rem}
+.pg-t{overflow-x:auto;background:#fff;border:1px solid #dfe4e9}
+.pg{width:100%;border-collapse:collapse;font-size:.95rem}.pg th,.pg td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e3e8ec}
+.pg thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:700;background:#f4f6f8;white-space:nowrap}
+.pg tbody tr:nth-child(even){background:#f7f9fa}.pg tbody tr:hover{background:#eef4fa}
+.pg tbody th a{color:var(--ink);font-weight:700;text-decoration:none}.pg tbody th a:hover{text-decoration:underline}
+.pg-c{white-space:nowrap}.pg-c b{display:block}.pg-c s{color:var(--mut);font-size:.85rem}
+.kat .pg-link{display:inline-block;margin-top:12px;font-weight:700;color:var(--ink)}
+@media (max-width:760px){.pg thead{display:none}.pg,.pg tbody,.pg tr,.pg th,.pg td{display:block;width:100%}.pg tr{padding:12px 14px;border-bottom:1px solid #dfe4e9}
+.pg th,.pg td{padding:3px 0;border:0}.pg tbody th{font-size:1rem;margin-bottom:4px}.pg td{display:grid;grid-template-columns:42% 1fr;gap:8px}.pg td::before{content:attr(data-l);color:var(--mut);font-size:.88rem}.pg-c b{display:inline;margin-right:8px}.pg td.pg-c{grid-template-columns:42% auto 1fr;align-items:baseline}}
+</style>''')
 kategoria('bieznie-elektryczne', 'Bieżnie elektryczne', 'Bieżnie elektryczne APVsport APV8000, APV6000, APV5000 | TREG',
           f'{len(B) - len(A)} bieżni elektrycznych APVsport: APV8000 z silnikiem do 6 KM i pasem 145 x 58 cm, APV6000, APV5000, APV900, APV600. Akcesoria. Raty 0%.',
           'Bieżnie APVsport do domu i do intensywnego treningu: APV8000 z silnikiem do 6 KM, pasem 145 x 58 cm i ekranem Android, a także APV6000, APV5000, APV900 i APV600. Doradzimy przy wyborze modelu, mamy własny serwis i części.',
-          B, [('', 'Wszystkie'), ('model:apv8000', 'APV8000'), ('model:inne', 'Pozostałe modele'), ('typ:akcesorium', 'Akcesoria'), ('dost:zam', 'Dostępne do zamówienia')])
+          B, [('', 'Wszystkie'), ('model:apv8000', 'APV8000'), ('model:inne', 'Pozostałe modele'), ('typ:akcesorium', 'Akcesoria'), ('dost:zam', 'Dostępne do zamówienia')], PIGULKA)
 
 # --- koszyk
 def kroki(stany, linki):
@@ -1216,6 +1499,7 @@ pods = f'''<section class="kosz-s" aria-labelledby="h1">
       <form class="zamf" id="ps-f" novalidate>
         <div id="ps-dane"></div>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
+        <label class="zg"><input type="checkbox" name="opinia"><span>Chcę po dostawie dostać e-mail z prośbą o opinię o zakupie (Opinie Zaufane Ceneo). Zgoda dobrowolna.</span></label>
         <p class="dz-f">Do zapłaty <b id="ps-dozap-f">0 zł</b></p>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
         <p class="ps-wr"><a href="../koszyk/#zamowienie">Wróć do koszyka</a></p>
@@ -1326,3 +1610,21 @@ for s in [x for x in STRONY if x not in ("zamowienie-przyjete/", "koszyk/", "pod
     if BAZA + s not in sm: sm = sm.replace('</urlset>', f'<url><loc>{BAZA}{s}</loc></url>\n</urlset>')
 open('sitemap.xml', 'w', encoding='utf-8').write(sm)
 print('sklep ok', len(STRONY))
+
+# --- 02.12 strona glowna: 4 polecane modele pod kaflami TRENING / REGENERACJA (wzor klienta WA 22:11), dane z ofert
+def polecana(p):
+    z0 = p['zdjecia'][PODOBNE_ZDJ.get(p['id'], 0)]
+    k = bez_marginesow(z0['d'][0], z0['m'][0])
+    if p['typ'] == 'bieznia': n = 'APVsport ' + krotka_nazwa(p)
+    else: n = f'Aquaholm Premium Line {p["kod"]}' + (' narożna' if p.get('ksztalt') == 'narozna' else '')
+    c = [t for ik, t in chipy(p)]
+    if p['typ'] == 'bieznia': c = [t for t in c if t.endswith(' KM')][:1] + [t for t in c if t.startswith('Ekran')] + [t for t in c if t.startswith('Pas')]
+    sp = ' / '.join(c[:3])
+    st = f'<s>{zl(p["stara"])}</s>' if p.get('stara') else ''
+    return (f'<a class="hz-c" href="{p["slug"]}/"><img src="img/p/{k[0]}" width="{k[1]}" height="{k[2]}" loading="lazy" decoding="async" alt="{E(p["nazwa"])}">'
+            f'<b class="n">{E(n)}</b><span class="s">{E(sp)}</span><span class="c">{zl(p["cena"])}{st}</span><span class="zl-b">Zobacz ofertę</span></a>')
+POL_ID = [20185, 20175, 19555, 17916]   # dostepne: APV8000 Futura Prestige 6 KM, Premium Line 6 KM, wanna A9014, narozna A9011
+_ix = open('index.html', encoding='utf-8').read()
+if '<!--POLECANE-->' in _ix:
+    _ix = _ix.replace('<!--POLECANE-->', '<div class="hz-l">' + ''.join(polecana(PID[i]) for i in POL_ID if PID[i]['dost'] != 'brak') + '</div>')
+    open('index.html', 'w', encoding='utf-8').write(_ix)
