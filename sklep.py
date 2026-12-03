@@ -1678,6 +1678,7 @@ STARE_JS = '<script>window.TREG_STARE=' + json.dumps({str(x['id']): x['stara'] f
 zapisz('koszyk', podstrona('Koszyk | TREG', 'Koszyk sklepu TREG: wanny z hydromasażem Aquaholm i bieżnie elektryczne APVsport.', 'koszyk/', kosz, None, STARE_JS))
 
 # --- podsumowanie zamowienia (klient 30.11 22:36): wszystko przed zlozeniem zamowienia, zgoda i przycisk z obowiazkiem zaplaty
+# 03.12: klient "te informacje prosze ukryc" - bez checkboxa zgody na prosbe o opinie (Opinie Zaufane Ceneo); bez zgody skrypt Ceneo sie nie laduje
 pods = f'''<section class="kosz-s" aria-labelledby="h1">
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / <a href="../koszyk/">Koszyk</a> / Podsumowanie</nav>
@@ -1696,7 +1697,6 @@ pods = f'''<section class="kosz-s" aria-labelledby="h1">
       <form class="zamf" id="ps-f" novalidate>
         <div id="ps-dane"></div>
         <label class="zg"><input type="checkbox" required><span>Akceptuję <a href="../regulamin/">regulamin sklepu</a> i zapoznałem się z <a href="../polityka-prywatnosci/">polityką prywatności</a>.</span></label>
-        <label class="zg"><input type="checkbox" name="opinia"><span>Chcę po dostawie dostać e-mail z prośbą o opinię o zakupie (Opinie Zaufane Ceneo). Zgoda dobrowolna.</span></label>
         <p class="dz-f">Do zapłaty <b id="ps-dozap-f">0 zł</b></p>
         <button class="btn ciem" type="submit">Zamawiam i płacę</button>
         <p class="ps-wr"><a href="../koszyk/#zamowienie">Wróć do koszyka</a></p>
