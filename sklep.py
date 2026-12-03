@@ -497,9 +497,34 @@ STYL_S = STYL_S.replace('</style>', '''
 .opis h3.of-k{margin-top:18px;font-size:1.05rem}
 .opw .siatka .mk:hover .oi img,.opw .siatka .mk:hover .fa img,.opw .obok .ob-f .mk:hover .oi img{transform:none}
 .opw .siatka{align-items:start}
+.opis .siatka.rys{margin-left:auto;margin-right:auto}.opis .siatka.rys .mk{margin-left:auto;margin-right:auto}
+.opis .siatka .mk .oi img{margin-left:auto;margin-right:auto}
+.opis .kk-n1 .kk-i{grid-template-columns:minmax(0,1fr);row-gap:0}
+.opis .kk-n1 .kk-ih{grid-column:1;grid-row:1;padding-top:0}.opis .kk-n1 .kk-it{grid-column:1;grid-row:2}.opis .kk-n1 .kk-if{grid-column:1;grid-row:3;margin-top:16px}
+.opis .kk-if2{gap:16px;align-items:start}
+.opis .kk-if .mk{aspect-ratio:auto;overflow:visible;background:none;display:flex;justify-content:center}
+.opis .kk-if .oi{height:auto;display:flex;justify-content:center}
+.opis .kk-if .oi img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:0 auto}
+@media (max-width:640px){.opis .kk-if2{grid-template-columns:minmax(0,1fr)}}
+.opw .kk-if .mk:hover .oi img{transform:none}
+.opis ul.temp{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opis ul.temp li{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;background:#f4f6f8;border:1px solid var(--line);font-weight:600;line-height:1.3}
+.opis ul.temp li::before{content:none}
+.opis ul.temp li span{text-align:left}.opis ul.temp li b{display:block;font-weight:700}.opis ul.temp li small{display:block;font-size:.95rem;color:var(--ink);font-weight:500;white-space:nowrap}
+.opis .tk{flex:none;width:16px;height:16px;border-radius:50%}
+.tk-z{background:#16a34a}.tk-n{background:#2563eb}.tk-c{background:#dc2626}.tk-p{background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.25)}
+@media (prefers-reduced-motion:no-preference){.tk-p{animation:tkp 1.2s ease-in-out infinite}@keyframes tkp{50%{opacity:.35}}}
+@media (max-width:1100px){.opis .obc ul.temp,.opis .fopis ul.temp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.opis ul.temp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .opw .siatka .mk:not(.fm2),.opw .media-s .siatka .mk:not(.fm2){aspect-ratio:auto;background:none}
 .opw .siatka .mk:not(.fm2) .oi{display:block;height:auto}
 .opw .siatka .mk:not(.fm2) .oi img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%}
+.opw .siatka.jw{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;--jw:250px}
+.opw .siatka.jw > .jwf{min-width:0;height:auto;margin:0;overflow:hidden;background:none;border:0}
+.opw .siatka.jw > .jwf .oi{display:block;width:100%;height:100%}
+.opw .siatka.jw > .jwf .oi img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:none!important}
+.opw .siatka.jw.zw > .jwf.ukr{display:none}
+@media (max-width:640px){.opw .siatka.jw{gap:10px}.opw .siatka.jw > .jwf{flex:1 1 100%!important}}
 </style>''')
 
 # --- 30.11 (tip-top): wlasne znaki w stylu logo TREG (kwadratowe zakonczenia linii), atuty pod galeria, karty sekcji opisu
@@ -982,7 +1007,7 @@ def kadr_o(n):
         if bb:
             m = round(max(bb[2] - bb[0], bb[3] - bb[1]) * .02)
             bb = (max(0, bb[0] - m), max(0, bb[1] - m), min(w, bb[2] + m), min(h, bb[3] + m))
-            if (bb[2] - bb[0]) * (bb[3] - bb[1]) < w * h * .9 and (bb[2] - bb[0]) > 80 and (bb[3] - bb[1]) > 80:
+            if (bb[2] - bb[0]) * (bb[3] - bb[1]) < w * h * .97 and (bb[2] - bb[0]) > 80 and (bb[3] - bb[1]) > 80:
                 k = n.replace('.webp', '-k.webp'); c = im.crop(bb); c.save('img/o/' + k, 'WEBP', quality=86, method=6)
                 wy = [k, c.width, c.height]
     except Exception:
@@ -1094,7 +1119,40 @@ def wanny_uklad(ciag, p):
     if rys: rys = [rys[0]] + [b.replace('<div class="siatka jeden">', '<div class="siatka rys">') for b in rys[1:]]   # rysunki techniczne wieksze
     for s in (rys, filmy, gal, now, sch, pak):
         if s: wy += s
-    return [kadruj_html(b) for b in wy if b]
+    return [rowna_siatka(temp_html(kadruj_html(b))) for b in wy if b]
+
+def rowna_siatka(h):
+    """03.12 klient (WA 18:07-18:10): zdjecia i ilustracje rowno, bez bialych pol - wiersze o rownej wysokosci
+    (szerokosc kafelka proporcjonalna do proporcji zdjecia), wysrodkowane, nigdy ponad natywny rozmiar"""
+    def siat(m):
+        blok = m.group(0)
+        if 'fm2' in blok or 'class="siatka rys' in blok or 'class="siatka jeden' in blok: return blok
+        def fig(f):
+            t = f.group(0)
+            wh = re.search(r'<img [^>]*width="(\d+)" height="(\d+)"', t)
+            if not wh: return t
+            w, hh = int(wh.group(1)), int(wh.group(2)); ar = round(w / hh, 4)
+            return t.replace('<figure class="', f'<figure style="flex:{ar} 1 calc({ar} * var(--jw,250px));max-width:{w}px;aspect-ratio:{w}/{hh}" class="jwf ', 1)
+        return re.sub(r'<figure class="[^"]*mk[^"]*">.*?</figure>', fig, blok.replace('<div class="siatka', '<div class="siatka jw', 1), flags=re.S)
+    return re.sub(r'<div class="siatka[^"]*">.*?</div>(?=\s*(?:<button type="button" class="wiecej"|<div|<h3|<p|$))', siat, h, flags=re.S)
+
+def temp_html(h):
+    """03.12 klient (WA 18:08): legenda kolorow sluchawki LED (zielony < 31°C ...) obok siebie - 4 kafelki z kolorowa kropka"""
+    def ul(m):
+        li = re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
+        if len(li) < 2 or not all('°C' in x for x in li): return m.group(0)
+        def kl(t):
+            t = t.lower()
+            if 'puls' in t: return 'tk-p'
+            if 'zielon' in t: return 'tk-z'
+            if 'niebiesk' in t: return 'tk-n'
+            if 'czerwon' in t: return 'tk-c'
+            return ''
+        return '<ul class="temp">' + ''.join(f'<li><span class="tk {kl(x)}" aria-hidden="true"></span>{opis_t(x)}</li>' for x in li) + '</ul>'
+    def opis_t(x):
+        m = re.match(r'\s*(.*?)\s*((?:&lt;|&gt;|<|>)?\s*\d.*)$', x)
+        return f'<span><b>{m.group(1)}</b><small>{m.group(2)}</small></span>' if m and m.group(1) else f'<span>{x}</span>'
+    return re.sub(r'<ul class="ol">((?:(?!</ul>).)*?°C(?:(?!</ul>).)*)</ul>', ul, h, flags=re.S)
 
 # 03.12 klient (WA): w naglowku "Opis produktu" logo Aquaholm zamiast napisu (logo z aquaholm.pl, 550x241, wyswietlane 2x mniejsze)
 OP_LOGO = '<img class="op-logo" src="../img/logo-aquaholm.webp" width="550" height="241" loading="lazy" decoding="async" alt="Aquaholm">'
