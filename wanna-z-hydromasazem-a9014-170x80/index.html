@@ -1402,6 +1402,12 @@ body{font-size:15px}
 .opis .kk-if .oi img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:0 auto}
 @media (max-width:640px){.opis .kk-if2{grid-template-columns:minmax(0,1fr)}}
 .opw .kk-if .mk:hover .oi img{transform:none}
+.at-c{list-style:none;margin:10px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.at-c li{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:5px 2px;background:#f4f6f8;font-size:11px;font-weight:700;line-height:1.15;color:var(--ink);text-align:center;white-space:nowrap;min-width:0}
+.at-c li::before{content:none}
+.at-c svg{flex:none;width:18px;height:18px;color:var(--aq)}
+.at-c span{max-width:100%}
+@media (min-width:641px) and (max-width:1100px){.at-c{gap:3px}.at-c li{font-size:10px;padding:4px 0;letter-spacing:-.01em}}
 .at-k{list-style:none;margin:14px 0 2px;padding:0;display:flex;flex-wrap:nowrap;gap:clamp(10px,2.4vw,32px);align-items:center}
 .at-k li{display:flex;align-items:center;gap:8px;margin:0;min-height:40px;font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
 .at-k svg{flex:none;width:24px;height:24px;color:var(--aq)}

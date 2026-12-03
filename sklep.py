@@ -460,7 +460,7 @@ def karta(p, nag='h3'):
     return (f'<article class="kt" {atr}><a class="f" href="../{p["slug"]}/" tabindex="-1" aria-hidden="true">'
             f'<img src="../img/p/{z["m"][0]}" srcset="../img/p/{z["m"][0]} {z["m"][1]}w, ../img/p/{z["d"][0]} {z["d"][1]}w" sizes="(max-width:640px) 92vw, (max-width:1100px) 45vw, 22vw" width="{z["m"][1]}" height="{z["m"][2]}" loading="lazy" decoding="async" alt="{E(p["nazwa"])}"></a>'
             f'<div class="in"><{nag}><a href="../{p["slug"]}/" title="{E(p["nazwa"])}">{E(nazwa_listy(p))}</a></{nag}>'
-            f'<p class="cena"><b>{zl(p["cena"])}</b>{st}</p>{oszcz_html(p)}{chipy_html(p)}'
+            f'<p class="cena"><b>{zl(p["cena"])}</b>{st}</p>{oszcz_html(p)}{chipy_html(p)}{ATK_KARTA if p['typ'] in ('wanna', 'bieznia') else ''}'
             f'<p class="dost {d[0]}"><span class="b" aria-hidden="true"></span>{d[1]}<span class="gratis">Transport gratis</span></p>{kup}</div></article>')
 
 
@@ -530,6 +530,12 @@ STYL_S = STYL_S.replace('</style>', '''
 .opis .kk-if .oi img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:0 auto}
 @media (max-width:640px){.opis .kk-if2{grid-template-columns:minmax(0,1fr)}}
 .opw .kk-if .mk:hover .oi img{transform:none}
+.at-c{list-style:none;margin:10px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.at-c li{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:5px 2px;background:#f4f6f8;font-size:11px;font-weight:700;line-height:1.15;color:var(--ink);text-align:center;white-space:nowrap;min-width:0}
+.at-c li::before{content:none}
+.at-c svg{flex:none;width:18px;height:18px;color:var(--aq)}
+.at-c span{max-width:100%}
+@media (min-width:641px) and (max-width:1100px){.at-c{gap:3px}.at-c li{font-size:10px;padding:4px 0;letter-spacing:-.01em}}
 .at-k{list-style:none;margin:14px 0 2px;padding:0;display:flex;flex-wrap:nowrap;gap:clamp(10px,2.4vw,32px);align-items:center}
 .at-k li{display:flex;align-items:center;gap:8px;margin:0;min-height:40px;font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
 .at-k svg{flex:none;width:24px;height:24px;color:var(--aq)}
@@ -586,6 +592,11 @@ def atuty_kompakt():
     """03.12 klient (WA 18:53): na listach pasek piktogramow w jednym rzedzie, krotkie podpisy, bez opisow"""
     li = [('wysylka', 'Darmowa wysyłka'), ('raty', 'Raty 0%'), ('paypo', 'PayPo 30 dni'), ('blik', 'BLIK')]
     return '<ul class="at-k" aria-label="Zakupy w TREG">' + ''.join(f'<li>{znak(ZN[z], 24)}<span>{E(n)}</span></li>' for z, n in li) + '</ul>'
+
+# 03.12 klient (WA 19:20): pasek korzysci w kazdej karcie listy (pod kafelkami, nad dostepnoscia), jeden rzad
+ATK_LI = [('wysylka', 'Wysyłka', 'Darmowa wysyłka'), ('raty', 'Raty 0%', 'Raty 0%, RRSO 0%'), ('paypo', 'PayPo', 'Zapłać za 30 dni PayPo'), ('blik', 'BLIK', 'Płatność BLIK')]
+ATK_KARTA = '<ul class="at-c" aria-label="Darmowa wysyłka, raty 0%, PayPo, BLIK">' + ''.join(
+    f'<li title="{E(o)}">{znak(ZN[z], 18)}<span>{E(n)}</span></li>' for z, n, o in ATK_LI) + '</ul>'
 
 def atuty_html(odznaki):
     li = [(ATUTY.get(x, ('raty', ''))[0], ODZ_TXT.get(x, x), ATUTY.get(x, ('', ''))[1]) for x in odznaki]
@@ -1485,7 +1496,6 @@ def kategoria(sciezka, h1, tytul, opis, lead, prod, filtry, dodatkowe=''):
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / {E(h1)}</nav>
     <h1 id="h1">{E(h1)}</h1>{'<a class="pg-link" href="#w-pigulce">Czym różnią się bieżnie? Porównanie w pigułce &darr;</a>' if 'w-pigulce' in dodatkowe else ''}
-    {atuty_kompakt()}
     <div class="filtry" role="group" aria-label="Filtruj produkty">{fb}<label>Sortuj<select id="sort"><option value="">polecane</option><option value="r">cena: od najniższej</option><option value="m">cena: od najwyższej</option></select></label></div>
     <p class="ile" id="ile" aria-live="polite"></p>
   </div>
