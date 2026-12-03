@@ -513,6 +513,8 @@ STYL_S = STYL_S.replace('</style>', '''
 @media (max-width:560px){.opis .par1 td{padding:10px 12px}}
 .op-logo{display:block;width:auto;height:52px;max-width:119px;object-fit:contain;flex:none;align-self:center}
 @media (max-width:560px){.op-logo{height:44px}}
+.op-logo-apv{height:36px;max-width:140px}
+@media (max-width:560px){.op-logo-apv{height:31px;max-width:121px}}
 .opis .war-d{max-width:760px;margin-top:10px}.opis .war-d .war-l{gap:12px}
 .opis .war-d .war-l a{gap:14px;padding:10px;min-height:96px}
 .opis .war-d .war-l img{width:96px;height:96px}
@@ -1254,6 +1256,8 @@ def temp_html(h):
 
 # 03.12 klient (WA): w naglowku "Opis produktu" logo Aquaholm zamiast napisu (logo z aquaholm.pl, 550x241, wyswietlane 2x mniejsze)
 OP_LOGO = '<img class="op-logo" src="../img/logo-aquaholm.webp" width="550" height="241" loading="lazy" decoding="async" alt="Aquaholm">'
+# 03.12 klient (WA 20:50): w rogu ofert biezni logo APVsport tak jak w wannach (wektor img/logo-apvsport.svg, kolor jak na apvsport.pl)
+OP_LOGO_APV = '<img class="op-logo op-logo-apv" src="../img/logo-apvsport.svg" width="280" height="72" loading="lazy" decoding="async" alt="APVsport">'
 
 def strona_produktu(p):
     o = dict(oferty.O[p['id']])
@@ -1367,7 +1371,7 @@ def strona_produktu(p):
     a1 = next((k for k in range(a0, len(ciag)) if kotwica(ciag[k])), len(ciag))
     gora, tekst, dol = ciag[:a0], ciag[a0:a1], ciag[a1:]
     zw = (f'<div class="opz-t{" po-g" if gora else ""}" id="opis-t">\n' + '\n'.join(tekst) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div>') if tekst else ''
-    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2>{OP_LOGO if p['typ'] == 'wanna' else f'<span class="op-m">{marka}</span>'}</div><div class="opz" id="s-opis"><div class="opis{' opw' if p['typ'] == 'wanna' else ''}" data-grupa>\n'
+    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2>{OP_LOGO if p['typ'] == 'wanna' else OP_LOGO_APV if p['typ'] == 'bieznia' else f'<span class="op-m">{marka}</span>'}</div><div class="opz" id="s-opis"><div class="opis{' opw' if p['typ'] == 'wanna' else ''}" data-grupa>\n'
             + '\n'.join(gora) + zw + '\n'.join(dol) + '\n</div></div>')
     # klient 30.11 13:59: szybkie przejscia do sekcji oferty (automatycznie z naglowkow tej oferty)
     def etyk(t, red):
