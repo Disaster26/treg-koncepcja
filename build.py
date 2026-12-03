@@ -10,7 +10,7 @@ def logo(tekst):
             f'<text x="54" y="44" fill="{tekst}" font-family="Archivo,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="5">treg</text></svg>')
 s = s.replace('{{LOGO}}', logo('#4A4A4A')).replace('{{LOGO_JASNE}}', logo('#FFFFFF'))
 
-import json
+import json, pasek   # 03.12 pasek korzysci (Darmowa wysylka, Raty 0%, PayPo 30 dni, BLIK) w kartach, jak na listach
 PROD = {p['id']: p for p in json.load(open('produkty.json', encoding='utf-8'))}
 KARTY = {'w9014': 19555, 'w9011': 17916, 'w8008': 17905, 'w8008c': 19099, 'w9001': 17827,
          'futura': 20185, 'premium': 20175, 'top': 20183, 'apv6000': 20272, 'apv5000': 20270, 'apv900': 20233}
@@ -64,7 +64,7 @@ def karta(k, n, wd, wm, nazwa, opis, cena, stara, dost, alt, kier):
     else:
         kup = f'<a class="dok pyt" href="{pr["slug"] + "/" if pr else "kontakt/"}">Zapytaj o termin</a>'
     return (f'<article class="prod">\n  <div class="gal" data-grupa><div class="gt">{"".join(zd)}</div>{strz}<div class="kr" aria-hidden="true">{kropki}</div></div>\n'
-            f'  <div class="pin"><h3><span class="kw {kier}"></span>{nz}</h3><p class="po">{H.escape(opis)}</p>\n'
+            f'  <div class="pin"><h3><span class="kw {kier}"></span>{nz}</h3><p class="po">{H.escape(opis)}</p>{pasek.ATK_KARTA if pr and pr.get("typ") in ("wanna", "bieznia") else ""}\n'
             f'  <p class="dost {dost[0]}"><span class="b" aria-hidden="true"></span>{dost[1]}</p>\n'
             f'  <p class="cena"><b>{cena} zł</b>{st}<span class="gratis">Transport gratis</span></p>{kup}</div>\n</article>')
 
@@ -88,6 +88,7 @@ def film(i, t, duzy):
 s = s.replace('{{FILMY}}', film(*FILMY[0], True) + '\n<div class="reszta">' + ''.join(film(*f, False) for f in FILMY[1:]) + '</div>')
 # opinie kupujacych z Ceneo (apvsport.pl + aquaholm.pl, ta sama firma), teksty slowo w slowo; bez liczby opinii
 import re, opinie
+s = s.replace('</style>', '.prod .at-c{margin:2px 0 0}' + pasek.CSS_BAZA + pasek.CSS_IKONY + '</style>', 1)
 s = s.replace('/* opinie */', opinie.CSS.strip() + '\n/* opinie */', 1)
 s = re.sub(r'<section class="sek szary opinie" id="opinie".*?</section>', lambda m: opinie.sekcja('glowna'), s, count=1, flags=re.S)
 assert 'class="sek szary opn" id="opinie"' in s

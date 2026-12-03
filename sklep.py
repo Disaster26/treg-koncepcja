@@ -415,7 +415,9 @@ def kafelki_dane(p):
         dp, dw = F.get('Dysze powietrzne', ''), F.get('Dysze wodne', '')
         n = sum(int(re.match(r'\d+', x).group(0)) for x in (dp, dw) if re.match(r'\d+', x))
         if n: wy.append(('Dysze', str(n)))
-        if re.search(r'wodospad', t, re.I): wy.append(('Wodospad', 'tak'))
+        # 03.12 klient (WA 19:44): wodospad tylko gdy oferta go ma (nazwa oferty na aquaholm.pl albo "innowacyjny wodospad" w Cechach);
+        # "bateria ... oraz wodospadem" w zestawie naroznych to nie funkcja wodospadu
+        if re.search(r'WODOSPAD', o['nazwa']) or re.search(r'innowacyjn\w* wodospad', t, re.I): wy.append(('Wodospad', 'tak'))
         if re.search(r'LED RGB', t): wy.append(('LED RGB', 'tak'))
         if re.search(r'bluetooth', t, re.I): wy.append(('Bluetooth', 'tak'))
         if p.get('cechy_n', {}).get('pilot'): wy.append(('Pilot', 'tak'))
@@ -424,7 +426,7 @@ def kafelki_dane(p):
 def chipy(p):
     """krotkie ramki parametrow na kartach list (jak kettlersport.pl), z kafelki_dane w stalej kolejnosci"""
     if p['typ'] not in ('bieznia', 'wanna'): return []
-    D = dict(kafelki_dane(p)); IK = {'nach': IK_NACH, 'bt': IK_BT, 'app': IK_APP, 'pilot': IK_PILOT, '': ''}
+    D = dict(kafelki_dane(p)); IK = {k: f'<i class="i-{k}"></i>' for k in ('nach', 'bt', 'app', 'pilot')}; IK[''] = ''
     wy = []
     for k, ik, wz in (KAF_B if p['typ'] == 'bieznia' else KAF_W):
         v = (D.get(k) or '').strip()
@@ -533,8 +535,7 @@ STYL_S = STYL_S.replace('</style>', '''
 .at-c{list-style:none;margin:10px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .at-c li{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:5px 2px;background:#f4f6f8;font-size:11px;font-weight:700;line-height:1.15;color:var(--ink);text-align:center;white-space:nowrap;min-width:0}
 .at-c li::before{content:none}
-.at-c svg{flex:none;width:18px;height:18px;color:var(--aq)}
-.at-c span{max-width:100%}
+.at-c span{max-width:100%;line-height:1.2}
 @media (min-width:641px) and (max-width:1100px){.at-c{gap:3px}.at-c li{font-size:10px;padding:4px 0;letter-spacing:-.01em}}
 .at-k{list-style:none;margin:14px 0 2px;padding:0;display:flex;flex-wrap:nowrap;gap:clamp(10px,2.4vw,32px);align-items:center}
 .at-k li{display:flex;align-items:center;gap:8px;margin:0;min-height:40px;font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
@@ -594,9 +595,10 @@ def atuty_kompakt():
     return '<ul class="at-k" aria-label="Zakupy w TREG">' + ''.join(f'<li>{znak(ZN[z], 24)}<span>{E(n)}</span></li>' for z, n in li) + '</ul>'
 
 # 03.12 klient (WA 19:20): pasek korzysci w kazdej karcie listy (pod kafelkami, nad dostepnoscia), jeden rzad
-ATK_LI = [('wysylka', 'Wysyłka', 'Darmowa wysyłka'), ('raty', 'Raty 0%', 'Raty 0%, RRSO 0%'), ('paypo', 'PayPo', 'Zapłać za 30 dni PayPo'), ('blik', 'BLIK', 'Płatność BLIK')]
-ATK_KARTA = '<ul class="at-c" aria-label="Darmowa wysyłka, raty 0%, PayPo, BLIK">' + ''.join(
-    f'<li title="{E(o)}">{znak(ZN[z], 18)}<span>{E(n)}</span></li>' for z, n, o in ATK_LI) + '</ul>'
+from pasek import ATK_LI, ATK_KARTA, maska as _maska, CSS_IKONY   # 03.12 pasek korzysci wspolny z build.py
+_IKD = lambda s: re.search(r'<svg[^>]*>(.*)</svg>', s, re.S).group(1)
+CSS_IKONY += ''.join(f'.chipy .i-{k}{{--m:{_maska(_IKD(v), "2.2", "round")}}}' for k, v in (('nach', IK_NACH), ('bt', IK_BT), ('app', IK_APP), ('pilot', IK_PILOT)))
+STYL_S = STYL_S.replace('</style>', CSS_IKONY + '</style>')
 
 def atuty_html(odznaki):
     li = [(ATUTY.get(x, ('raty', ''))[0], ODZ_TXT.get(x, x), ATUTY.get(x, ('', ''))[1]) for x in odznaki]
@@ -1810,6 +1812,7 @@ def polecana(p):
     else: n = f'Aquaholm Premium Line {p["kod"]}' + (' narożna' if p.get('ksztalt') == 'narozna' else '')
     c = [t for ik, t in chipy(p)]
     if p['typ'] == 'bieznia': c = [t for t in c if t.endswith(' KM')][:1] + [t for t in c if t.startswith('Ekran')] + [t for t in c if t.startswith('Pas')]
+    else: c = [t for t in c if not t.startswith('Pojemność')]   # glowna bez zmian (zaakceptowana 02.12): wymiary / podgrzewacz / dysze
     sp = ' / '.join(c[:3])
     st = f'<s>{zl(p["stara"])}</s>' if p.get('stara') else ''
     return (f'<a class="hz-c" href="{p["slug"]}/"><img src="img/p/{k[0]}" width="{k[1]}" height="{k[2]}" loading="lazy" decoding="async" alt="{E(p["nazwa"])}">'
