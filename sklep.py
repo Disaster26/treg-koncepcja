@@ -340,6 +340,7 @@ def opis_krotki(p):
 # --- 02.12 "w pigulce" (klient WA 02.12 18:20-22:21, wzor nero24.pl/apvsport i kettlersport.pl): parametry z ofert klienta
 IK_BT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>'
 IK_NACH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20h18L3 8z"/></svg>'
+IK_PILOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="8" r="1.8"/><path d="M10 13.5h4M10 17h4"/></svg>'
 IK_APP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>'
 _TXT_O = {}
 def tekst_o(p):
@@ -360,8 +361,15 @@ def dodatki_biezni(p):
     elif re.search(r'kompatybiln\w* z wieloma zewnętrznymi aplikacjami|aplikacj', t, re.I): wy.append(('Aplikacje', 'zewnętrzne aplikacje'))
     return wy
 
-def chipy(p):
-    """krotkie ramki parametrow na kartach list (jak kettlersport.pl: 2 KM / 0,8-18 KM/H / PAS / nachylenie / APP)"""
+# 03.12 klient (WA 18:42): kafelki maja sie zmieniac razem z oferta -> dane kafelkow jako atrybuty produktu "Kafelek: <klucz>"
+# (kolejnosc i wyglad stale, wartosci z panelu). Ta sama regula w motywie WordPress (inc/kafelki.php).
+KAF_B = [('Moc', '', '{}'), ('Ekran', '', 'Ekran {}'), ('Prędkość', '', '{}'), ('Pas biegowy', '', 'Pas {}'), ('Nachylenie', 'nach', 'Nachylenie {}'),
+         ('Maks. obciążenie', '', 'Maks. obciążenie {}'), ('Bluetooth', 'bt', 'Bluetooth'), ('Aplikacje', 'app', 'App')]
+KAF_W = [('Wymiary', '', '{}'), ('Pojemność', '', 'Pojemność {}'), ('Podgrzewacz', '', 'Podgrzewacz {}'), ('Dysze', '', '{} dysz'),
+         ('Wodospad', '', 'Wodospad'), ('LED RGB', '', 'LED RGB'), ('Bluetooth', 'bt', 'Bluetooth'), ('Pilot', 'pilot', 'Pilot')]
+
+def kafelki_dane(p):
+    """[(klucz, wartosc)] - wartosci z ofert klienta; 'tak' = kafelek bez wartosci (np. Wodospad, Pilot)"""
     if p['typ'] not in ('bieznia', 'wanna'): return []
     o = oferty.O[p['id']]; F = dict(fakty(p, o)); wy = []
     if p['typ'] == 'bieznia':
@@ -370,43 +378,58 @@ def chipy(p):
         m = re.match(r'([\d,]+)\s*KM', mc)
         if m:
             sz = re.search(r'/\s*([\d,]+)\s*KM', mc)
-            wy.append(('', m.group(1) + ' KM' + ('/' + sz.group(1) + ' KM' if sz else '')))
+            wy.append(('Moc', m.group(1) + ' KM' + ('/' + sz.group(1) + ' KM' if sz else '')))
         v = F.get('Ekran', '')
         m = re.search(r'([\d,.]+)\s*(?:″|"|cal)', v)
-        if m: wy.append(('', 'Ekran ' + m.group(1).replace('.', ',') + '″'))
-        elif 'LCD' in v: wy.append(('', 'Ekran LCD'))
+        if m: wy.append(('Ekran', m.group(1).replace('.', ',') + '″'))
+        elif 'LCD' in v: wy.append(('Ekran', 'LCD'))
         else:                                        # APV6000 / APV5000: "duży dotykowy ekran TFT 10.1 (Android)" tylko w Cechach
             m = re.search(r'ekran TFT\s*([\d.,]+)\s*\(', tekst_o(p))
-            if m: wy.append(('', 'Ekran ' + m.group(1).replace('.', ',') + '″'))
+            if m: wy.append(('Ekran', m.group(1).replace('.', ',') + '″'))
         v = F.get('Prędkość', '')
-        if v: wy.append(('', re.sub(r'\s*[–-]\s*', '-', v)))
+        if v: wy.append(('Prędkość', re.sub(r'\s*[–-]\s*', '-', v)))
         v = F.get('Pas biegowy', '')
-        if v: wy.append(('', 'Pas ' + v.replace(' x ', 'x')))
+        if v: wy.append(('Pas biegowy', v.replace(' x ', 'x')))
         dod = dict(dodatki_biezni(p))
         mp = re.search(r'Liczba stopni nachylenia pasa:\s*(\d+)', tekst_o(p))
-        if mp: wy.append((IK_NACH, f'Nachylenie {mp.group(1)} poz.'))
-        elif 'apv8000' in p['slug']: wy.append((IK_NACH, 'Nachylenie 20 poz.'))   # klient 03.12: APV8000 ma 20 poziomow
+        if mp: wy.append(('Nachylenie', f'{mp.group(1)} poz.'))
+        elif 'apv8000' in p['slug']: wy.append(('Nachylenie', '20 poz.'))   # klient 03.12: APV8000 ma 20 poziomow
         elif 'Nachylenie' in dod:
-            b = dod['Nachylenie']; wy.append((IK_NACH, 'Nachylenie' if 'elektron' in b else 'Nachylenie ' + b.replace('do ', '')))
+            b = dod['Nachylenie']; wy.append(('Nachylenie', 'tak' if 'elektron' in b else b.replace('do ', '')))
         mo = re.search(r'(\d+)\s*kg', F.get('Maks. obciążenie', ''))
-        if mo: wy.append(('', f'Maks. obciążenie {mo.group(1)} kg'))
-        if 'Bluetooth' in dod: wy.append((IK_BT, 'Bluetooth'))
-        if 'Aplikacje' in dod: wy.append((IK_APP, 'App'))
+        if mo: wy.append(('Maks. obciążenie', f'{mo.group(1)} kg'))
+        if 'Bluetooth' in dod: wy.append(('Bluetooth', 'tak'))
+        if 'Aplikacje' in dod: wy.append(('Aplikacje', 'tak'))
     else:
         t = tekst_o(p)
         w = p.get('wym') or ()
-        if len(w) >= 2: wy.append(('', f'{w[0]}x{w[1]} cm'))
+        if len(w) >= 2: wy.append(('Wymiary', f'{w[0]}x{w[1]} cm'))
         else:
             m = re.search(r'(\d{3}) x (\d{2,3}) x \d{2} cm', p['nazwa'])
-            if m: wy.append(('', f'{m.group(1)}x{m.group(2)} cm'))
+            if m: wy.append(('Wymiary', f'{m.group(1)}x{m.group(2)} cm'))
+        # 03.12 klient (WA): kafelki "pojemnosc" i "pilot" (tylko gdy sa w danych oferty)
+        v = re.match(r'(\d{2,4})', F.get('Pojemność', '') or str(p.get('pojemnosc') or ''))
+        if v: wy.append(('Pojemność', f'{v.group(1)} l'))
         v = F.get('Podgrzewacz wody', '')
-        if v: wy.append(('', 'Podgrzewacz ' + v))
+        if v: wy.append(('Podgrzewacz', v))
         dp, dw = F.get('Dysze powietrzne', ''), F.get('Dysze wodne', '')
         n = sum(int(re.match(r'\d+', x).group(0)) for x in (dp, dw) if re.match(r'\d+', x))
-        if n: wy.append(('', f'{n} dysz'))
-        if re.search(r'wodospad', t, re.I): wy.append(('', 'Wodospad'))
-        if re.search(r'LED RGB', t): wy.append(('', 'LED RGB'))
-        if re.search(r'bluetooth', t, re.I): wy.append((IK_BT, 'Bluetooth'))
+        if n: wy.append(('Dysze', str(n)))
+        if re.search(r'wodospad', t, re.I): wy.append(('Wodospad', 'tak'))
+        if re.search(r'LED RGB', t): wy.append(('LED RGB', 'tak'))
+        if re.search(r'bluetooth', t, re.I): wy.append(('Bluetooth', 'tak'))
+        if p.get('cechy_n', {}).get('pilot'): wy.append(('Pilot', 'tak'))
+    return wy
+
+def chipy(p):
+    """krotkie ramki parametrow na kartach list (jak kettlersport.pl), z kafelki_dane w stalej kolejnosci"""
+    if p['typ'] not in ('bieznia', 'wanna'): return []
+    D = dict(kafelki_dane(p)); IK = {'nach': IK_NACH, 'bt': IK_BT, 'app': IK_APP, 'pilot': IK_PILOT, '': ''}
+    wy = []
+    for k, ik, wz in (KAF_B if p['typ'] == 'bieznia' else KAF_W):
+        v = (D.get(k) or '').strip()
+        if not v or v.lower() in ('nie', '-', '0'): continue
+        wy.append((IK[ik], wz.replace(' {}', '').replace('{}', '') if v.lower() == 'tak' else wz.format(v)))
     return wy[:8]
 
 def nazwa_listy(p):
@@ -1442,6 +1465,8 @@ def strona_produktu(p):
 
 for p in P: strona_produktu(p)
 json.dump(KADR, open(KADR_PLIK, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# 03.12: dane kafelkow do atrybutow WooCommerce ("Kafelek: <klucz>") - eksport do sklepu WordPress
+json.dump({x['slug']: kafelki_dane(x) for x in P}, open('kafelki.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 oferty.zapisz_obrazy()
 
 # --- kategorie
