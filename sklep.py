@@ -507,6 +507,16 @@ STYL_S = STYL_S.replace('</style>', '''
 .opis .kk-if .oi img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:0 auto}
 @media (max-width:640px){.opis .kk-if2{grid-template-columns:minmax(0,1fr)}}
 .opw .kk-if .mk:hover .oi img{transform:none}
+.opis .pak{margin-top:clamp(32px,3vw,48px);padding-top:clamp(24px,2.4vw,36px);border-top:1px solid var(--line)}
+.opis .pak-h{display:flex;align-items:center;gap:12px;color:var(--apv)}.opis .pak-h h3{margin:0;padding:0;border:0;color:var(--ink)}.opis .pak-h h3::before{content:none}.opis .pak-h svg{flex:none}
+.opis .pak-z{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;margin-top:20px}
+.opis .pak-f{margin:0;height:var(--h);width:auto;flex:0 0 auto;overflow:hidden;background:#f4f6f8}
+.opis .pak-f .oi{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.opis .pak-f img{display:block;width:100%;height:100%;object-fit:contain;transform:none!important;max-width:none;max-height:none}
+.opis .pak-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:24px}
+.opis .pak-tx p{margin:0 0 8px;text-align:left}.opis .pak-t{margin:0}
+@media (max-width:1100px){.opis .pak-f{height:auto;width:100%;flex:1 1 100%}}
+@media (max-width:760px){.opis .pak-d{grid-template-columns:minmax(0,1fr)}}
 .opis ul.temp{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .opis ul.temp li{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;background:#f4f6f8;border:1px solid var(--line);font-weight:600;line-height:1.3}
 .opis ul.temp li::before{content:none}
@@ -623,6 +633,50 @@ def karta_info(h3, tekst, figs, z):
     return (f'<article class="kk-i"><div class="kk-if{k2}">' + ''.join(_fig_kk(f) for f in figs) + '</div>'
             f'<div class="kk-ih">{znak(ZN[z], 30)}{h3}</div><div class="kk-it">{tekst}</div></article>')
 
+# 03.12 klient (WA 18:35): lewe zdjecie pakowania przyciac od gory, zeby wyrownac z prawym (skrzynia zostaje cala)
+PAK_KADR = {'7db8165352c0.webp': (0, 150, 570, 695)}
+def pak_obraz(n, w, h):
+    """zdjecie pakowania po przycieciu z PAK_KADR (bez skalowania), wynik img/o/<nazwa>-pk.webp"""
+    if n not in PAK_KADR: return n, w, h
+    k = n.replace('.webp', '-pk.webp')
+    if not os.path.exists('img/o/' + k):
+        from PIL import Image
+        Image.open('img/o/' + n).convert('RGB').crop(PAK_KADR[n]).save('img/o/' + k, 'WEBP', quality=88, method=6)
+    x0, y0, x1, y1 = PAK_KADR[n]
+    return k, x1 - x0, y1 - y0
+
+def pakowanie_dane(p):
+    """dane przesylki tylko z ofert klienta i stron sklepu (Dostawa i platnosci); bez zgadywania"""
+    wy = []
+    if p['typ'] == 'bieznia':
+        m = re.search(r'Wymiary opakowania:\s*([\d,. x]+cm)', tekst_o(p))
+        if m: wy.append(('Wymiary paczki', re.sub(r'\s+', ' ', m.group(1)).strip()))
+        if p.get('model') in WAGI: wy.append(('Waga z opakowaniem', WAGI[p['model']][1] + ' kg'))
+        wy.append(('Opakowanie', 'karton na palecie'))
+    else:
+        wy.append(('Opakowanie', 'drewniana skrzynia na palecie'))
+    wy += [('Dostawa', 'kurier, przesyłka paletowa'), ('Koszt dostawy', '0 zł'),
+           ('Odbiór osobisty', '0 zł, sklep w Bielsku Podlaskim'), ('Przesyłka', 'ubezpieczona')]
+    return wy
+
+def pakowanie_html(p, h3, tekst, calosc):
+    imgs, bylo = [], set()
+    for t in re.findall(r'<img [^>]*>', calosc):
+        s = re.search(r'src="\.\./img/o/([^"]+\.webp)"', t); wh = re.search(r'width="(\d+)" height="(\d+)"', t)
+        if not s or not wh or s.group(1) in bylo: continue
+        bylo.add(s.group(1))
+        imgs.append(pak_obraz(s.group(1), int(wh.group(1)), int(wh.group(2))))
+    imgs = imgs[:2]
+    hh = min([520] + [h for _, _, h in imgs])
+    alt = E(p['nazwa']) + ' - pakowanie'
+    figs = ''.join(f'<figure class="pak-f" style="aspect-ratio:{w}/{h};max-width:{w}px"><button type="button" class="oi" data-lb="../img/o/{n}" aria-label="Powiększ zdjęcie">'
+                   f'<img src="../img/o/{n}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></button></figure>' for n, w, h in imgs)
+    h3 = re.sub(r'<h3([^>]*)>.*?</h3>', r'<h3\1>Pakowanie i dostawa</h3>', h3, count=1, flags=re.S)
+    tab = '<table class="par pak-t"><tbody>' + ''.join(f'<tr><th scope="row">{E(a)}</th><td>{E(b)}</td></tr>' for a, b in pakowanie_dane(p)) + '</tbody></table>'
+    return (f'<div class="pak"><div class="pak-h">{znak(ZN["paczka"], 30)}{h3}</div>'
+            f'<div class="pak-z" style="--h:{hh}px">{figs}</div>'
+            f'<div class="pak-d"><div class="pak-tx">{tekst}</div>{tab}</div></div>')
+
 def karty_opisu(ciag, p):
     """Gratisy / Pas piersiowy (Zestaw promocyjny) / Skladanie / Pakowanie jako karty (bez rozowych ramek i pustej kolumny)"""
     wy, i, info = [], 0, []
@@ -646,10 +700,9 @@ def karty_opisu(ciag, p):
             while j < len(ciag) and not ciag[j].startswith(('<h3', '<div class="media-s', '<div class="kk', '<div class="obok ob-n')):
                 cial.append(ciag[j]); j += 1
             calosc = '\n'.join(cial)
-            figs = _figury(calosc)
             tekst = ''.join(f'<p>{x}</p>' for x in re.findall(r'<p>(.*?)</p>', calosc, re.S))
-            if figs:
-                info.append(karta_info(b, tekst, figs[:2], 'paczka')); i = j; continue
+            if re.search(r'<img ', calosc):          # 03.12 klient (WA 18:34-18:35): pakowanie wieksze, rowne, z danymi przesylki
+                zrzuc(); wy.append(pakowanie_html(p, b, tekst, calosc)); i = j; continue
         zrzuc(); wy.append(b); i += 1
     zrzuc()
     return wy
