@@ -530,6 +530,8 @@ STYL_S = STYL_S.replace('</style>', '''
 .opis .kk-if .oi img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:0 auto}
 @media (max-width:640px){.opis .kk-if2{grid-template-columns:minmax(0,1fr)}}
 .opw .kk-if .mk:hover .oi img{transform:none}
+.kat .at-l{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+@media (max-width:1000px){.kat .at-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .opis .pak{margin-top:clamp(32px,3vw,48px);padding-top:clamp(24px,2.4vw,36px);border-top:1px solid var(--line)}
 .opis .pak-h{display:flex;align-items:center;gap:12px;color:var(--apv)}.opis .pak-h h3{margin:0;padding:0;border:0;color:var(--ink)}.opis .pak-h h3::before{content:none}.opis .pak-h svg{flex:none}
 .opis .pak-z{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;margin-top:20px}
@@ -1476,6 +1478,7 @@ def kategoria(sciezka, h1, tytul, opis, lead, prod, filtry, dodatkowe=''):
   <div class="wrap">
     <nav class="okr" aria-label="Okruszki"><a href="../">TREG</a> / {E(h1)}</nav>
     <h1 id="h1">{E(h1)}</h1>{'<a class="pg-link" href="#w-pigulce">Czym różnią się bieżnie? Porównanie w pigułce &darr;</a>' if 'w-pigulce' in dodatkowe else ''}
+    {atuty_html(list(ATUTY)).replace('<ul class="atuty"', '<ul class="atuty at-l"', 1)}
     <div class="filtry" role="group" aria-label="Filtruj produkty">{fb}<label>Sortuj<select id="sort"><option value="">polecane</option><option value="r">cena: od najniższej</option><option value="m">cena: od najwyższej</option></select></label></div>
     <p class="ile" id="ile" aria-live="polite"></p>
   </div>
