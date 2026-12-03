@@ -365,20 +365,33 @@ def chipy(p):
     if p['typ'] not in ('bieznia', 'wanna'): return []
     o = oferty.O[p['id']]; F = dict(fakty(p, o)); wy = []
     if p['typ'] == 'bieznia':
-        m = re.match(r'([\d,]+)\s*KM', F.get('Moc silnika', ''))
-        if m: wy.append(('', m.group(1) + ' KM'))
-        v = F.get('Prędkość', '')
-        if v: wy.append(('', re.sub(r'\s*[–-]\s*', '-', v).replace(' km/h', ' km/h')))
-        v = F.get('Pas biegowy', '')
-        if v: wy.append(('', 'Pas ' + v.replace(' x ', 'x')))
+        # 03.12 klient (WA 17:25-17:44): moc stala/szczytowa | ekran | predkosc | pas | nachylenie N poz. | maks. obciazenie | (Bluetooth) | App
+        mc = F.get('Moc silnika', '')
+        m = re.match(r'([\d,]+)\s*KM', mc)
+        if m:
+            sz = re.search(r'/\s*([\d,]+)\s*KM', mc)
+            wy.append(('', m.group(1) + ' KM' + ('/' + sz.group(1) + ' KM' if sz else '')))
         v = F.get('Ekran', '')
         m = re.search(r'([\d,.]+)\s*(?:″|"|cal)', v)
         if m: wy.append(('', 'Ekran ' + m.group(1).replace('.', ',') + '″'))
         elif 'LCD' in v: wy.append(('', 'Ekran LCD'))
-        for a, b in dodatki_biezni(p):
-            if a == 'Nachylenie': wy.append((IK_NACH, 'Nachylenie' if 'elektron' in b else b.replace('do ', '')))
-            elif a == 'Bluetooth': wy.append((IK_BT, 'Bluetooth'))
-            elif a == 'Aplikacje': wy.append((IK_APP, 'App'))
+        else:                                        # APV6000 / APV5000: "duży dotykowy ekran TFT 10.1 (Android)" tylko w Cechach
+            m = re.search(r'ekran TFT\s*([\d.,]+)\s*\(', tekst_o(p))
+            if m: wy.append(('', 'Ekran ' + m.group(1).replace('.', ',') + '″'))
+        v = F.get('Prędkość', '')
+        if v: wy.append(('', re.sub(r'\s*[–-]\s*', '-', v)))
+        v = F.get('Pas biegowy', '')
+        if v: wy.append(('', 'Pas ' + v.replace(' x ', 'x')))
+        dod = dict(dodatki_biezni(p))
+        mp = re.search(r'Liczba stopni nachylenia pasa:\s*(\d+)', tekst_o(p))
+        if mp: wy.append((IK_NACH, f'Nachylenie {mp.group(1)} poz.'))
+        elif 'apv8000' in p['slug']: wy.append((IK_NACH, 'Nachylenie 20 poz.'))   # klient 03.12: APV8000 ma 20 poziomow
+        elif 'Nachylenie' in dod:
+            b = dod['Nachylenie']; wy.append((IK_NACH, 'Nachylenie' if 'elektron' in b else 'Nachylenie ' + b.replace('do ', '')))
+        mo = re.search(r'(\d+)\s*kg', F.get('Maks. obciążenie', ''))
+        if mo: wy.append(('', f'Maks. obciążenie {mo.group(1)} kg'))
+        if 'Bluetooth' in dod: wy.append((IK_BT, 'Bluetooth'))
+        if 'Aplikacje' in dod: wy.append((IK_APP, 'App'))
     else:
         t = tekst_o(p)
         w = p.get('wym') or ()
@@ -394,7 +407,7 @@ def chipy(p):
         if re.search(r'wodospad', t, re.I): wy.append(('', 'Wodospad'))
         if re.search(r'LED RGB', t): wy.append(('', 'LED RGB'))
         if re.search(r'bluetooth', t, re.I): wy.append((IK_BT, 'Bluetooth'))
-    return wy[:7]
+    return wy[:8]
 
 def nazwa_listy(p):
     """krotka nazwa na kartach list (jak kettlersport.pl); komercyjne zaczynaja sie od 'Komercyjna' (klient 28.11 22:08); pelna nazwa w ofercie"""
@@ -473,6 +486,20 @@ STYL_S = STYL_S.replace('</style>', '''
 .opis .obc .mk{max-width:340px}
 .opis .fopis{margin-top:10px;text-align:left}.opis .fopis p{margin:0 0 6px}.opis .fopis ul{margin:0}
 @media (max-width:560px){.opis .par1 td{padding:10px 12px}}
+.op-logo{display:block;width:auto;height:52px;max-width:119px;object-fit:contain;flex:none;align-self:center}
+@media (max-width:560px){.op-logo{height:44px}}
+.opis .war-d{max-width:760px;margin-top:10px}.opis .war-d .war-l{gap:12px}
+.opis .war-d .war-l a{gap:14px;padding:10px;min-height:96px}
+.opis .war-d .war-l img{width:96px;height:96px}
+.opis .war-d .war-l span{font-size:1.08rem;line-height:1.35}.opis .war-d .war-l b{font-weight:700}
+.opis .war-d .war-l small{font-size:.98rem;margin-top:2px}
+@media (max-width:560px){.opis .war-d .war-l{grid-template-columns:minmax(0,1fr)}.opis .war-d .war-l a{min-height:84px}.opis .war-d .war-l img{width:80px;height:80px}}
+.opis h3.of-k{margin-top:18px;font-size:1.05rem}
+.opw .siatka .mk:hover .oi img,.opw .siatka .mk:hover .fa img,.opw .obok .ob-f .mk:hover .oi img{transform:none}
+.opw .siatka{align-items:start}
+.opw .siatka .mk:not(.fm2),.opw .media-s .siatka .mk:not(.fm2){aspect-ratio:auto;background:none}
+.opw .siatka .mk:not(.fm2) .oi{display:block;height:auto}
+.opw .siatka .mk:not(.fm2) .oi img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%}
 </style>''')
 
 # --- 30.11 (tip-top): wlasne znaki w stylu logo TREG (kwadratowe zakonczenia linii), atuty pod galeria, karty sekcji opisu
@@ -669,7 +696,7 @@ if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smoo
 /* klient 30.11 13:33: wyrazne powiekszenie zdjec po najechaniu (komputer): warstwa nad trescia ok. 1,7x, z cieniem, w granicach ekranu i rozdzielczosci pliku; klik = lightbox */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){d.documentElement.classList.add('js-zoom');var zw=null,zt=null;
 function zdejmij(){clearTimeout(zt);if(zw){var x=zw;zw=null;x.style.opacity='0';x.style.transform='scale(.75)';setTimeout(function(){x.remove()},180)}}
-d.querySelectorAll('.opis .oi img').forEach(function(im){var b=im.closest('.oi');
+d.querySelectorAll('.opis:not(.opw) .oi img').forEach(function(im){var b=im.closest('.oi');
 b.addEventListener('mouseenter',function(){zdejmij();zt=setTimeout(function(){if(innerWidth<901)return;var r=im.getBoundingClientRect();if(r.width<40)return;
 var src=b.dataset.lb||im.currentSrc||im.src,nw=im.naturalWidth||r.width,k=Math.min(1.7,nw/r.width,(innerWidth-32)/r.width,(innerHeight-32)/r.height);if(k<1.15)k=Math.min(1.15,(innerWidth-32)/r.width,(innerHeight-32)/r.height);
 var w=r.width*k,h=r.height*k,x=Math.max(16,Math.min(innerWidth-16-w,r.left+r.width/2-w/2)),y=Math.max(16,Math.min(innerHeight-16-h,r.top+r.height/2-h/2));
@@ -1006,10 +1033,15 @@ def wanny_uklad(ciag, p):
             if nz(s).startswith(pref): seg.remove(s); return s
         return None
     wez('czekasz')                                   # 16:40: usunac "Czekasz - zyskujesz! ... *wanny dostepne od reki nie sa objete promocja"
-    gora = [uw] if uw else []
+    gora = []                                        # 03.12 klient (WA): ramka "Szanowny Kliencie!" usunieta
     of = wez('oferta dotyczy')
-    if of:                                           # 16:39: pod naglowkiem kafelki kolorow, stary tekst z linkiem i zdjecia kolorow wyrzucone
-        gora += [of[0].replace('<h3', '<h3 data-g', 1), kolory_html(p) or '\n'.join(of[1:])]
+    if of:                                           # 03.12: "Dostepne kolory" nad (wiekszymi) kafelkami, "Oferta dotyczy wanny w kolorze ..." pod nimi, przed Wymiarami
+        kol = kolory_html(p)
+        if kol:
+            gora += ['<h3 data-g id="s-kolory">Dostępne kolory</h3>', kol.replace('<div class="war">', '<div class="war war-d">', 1),
+                     of[0].replace('<h3', '<h3 data-g class="of-k"', 1)]
+        else:
+            gora += [of[0].replace('<h3', '<h3 data-g', 1), '\n'.join(of[1:])]
     kod = wez('kod produ'); wym = wez('wymiary')
     if kod or wym:                                   # 16:42: kod produktu + wymiary w 1 bialo-szarej tabeli
         wiersze = []
@@ -1063,6 +1095,9 @@ def wanny_uklad(ciag, p):
     for s in (rys, filmy, gal, now, sch, pak):
         if s: wy += s
     return [kadruj_html(b) for b in wy if b]
+
+# 03.12 klient (WA): w naglowku "Opis produktu" logo Aquaholm zamiast napisu (logo z aquaholm.pl, 550x241, wyswietlane 2x mniejsze)
+OP_LOGO = '<img class="op-logo" src="../img/logo-aquaholm.webp" width="550" height="241" loading="lazy" decoding="async" alt="Aquaholm">'
 
 def strona_produktu(p):
     o = dict(oferty.O[p['id']])
@@ -1176,7 +1211,7 @@ def strona_produktu(p):
     a1 = next((k for k in range(a0, len(ciag)) if kotwica(ciag[k])), len(ciag))
     gora, tekst, dol = ciag[:a0], ciag[a0:a1], ciag[a1:]
     zw = (f'<div class="opz-t{" po-g" if gora else ""}" id="opis-t">\n' + '\n'.join(tekst) + f'\n</div><div class="op-b"><button type="button" class="rozw" id="rozw" aria-controls="opis-t" aria-expanded="true" hidden><span>Zwiń opis</span>{CHV}</button></div>') if tekst else ''
-    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2><span class="op-m">{marka}</span></div><div class="opz" id="s-opis"><div class="opis" data-grupa>\n'
+    szcz = (f'<div class="op-g"><h2 class="op-h">Opis produktu</h2>{OP_LOGO if p['typ'] == 'wanna' else f'<span class="op-m">{marka}</span>'}</div><div class="opz" id="s-opis"><div class="opis{' opw' if p['typ'] == 'wanna' else ''}" data-grupa>\n'
             + '\n'.join(gora) + zw + '\n'.join(dol) + '\n</div></div>')
     # klient 30.11 13:59: szybkie przejscia do sekcji oferty (automatycznie z naglowkow tej oferty)
     def etyk(t, red):

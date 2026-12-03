@@ -1381,6 +1381,20 @@ body{font-size:15px}
 .opis .obc .mk{max-width:340px}
 .opis .fopis{margin-top:10px;text-align:left}.opis .fopis p{margin:0 0 6px}.opis .fopis ul{margin:0}
 @media (max-width:560px){.opis .par1 td{padding:10px 12px}}
+.op-logo{display:block;width:auto;height:52px;max-width:119px;object-fit:contain;flex:none;align-self:center}
+@media (max-width:560px){.op-logo{height:44px}}
+.opis .war-d{max-width:760px;margin-top:10px}.opis .war-d .war-l{gap:12px}
+.opis .war-d .war-l a{gap:14px;padding:10px;min-height:96px}
+.opis .war-d .war-l img{width:96px;height:96px}
+.opis .war-d .war-l span{font-size:1.08rem;line-height:1.35}.opis .war-d .war-l b{font-weight:700}
+.opis .war-d .war-l small{font-size:.98rem;margin-top:2px}
+@media (max-width:560px){.opis .war-d .war-l{grid-template-columns:minmax(0,1fr)}.opis .war-d .war-l a{min-height:84px}.opis .war-d .war-l img{width:80px;height:80px}}
+.opis h3.of-k{margin-top:18px;font-size:1.05rem}
+.opw .siatka .mk:hover .oi img,.opw .siatka .mk:hover .fa img,.opw .obok .ob-f .mk:hover .oi img{transform:none}
+.opw .siatka{align-items:start}
+.opw .siatka .mk:not(.fm2),.opw .media-s .siatka .mk:not(.fm2){aspect-ratio:auto;background:none}
+.opw .siatka .mk:not(.fm2) .oi{display:block;height:auto}
+.opw .siatka .mk:not(.fm2) .oi img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TREG", "item": "https://treg.pl/"}, {"@type": "ListItem", "position": 2, "name": "Bieżnie elektryczne", "item": "https://treg.pl/bieznie-elektryczne/"}, {"@type": "ListItem", "position": 3, "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV5000 S", "item": "https://treg.pl/bieznia-apv5000-s/"}]}, {"@type": "Product", "name": "Bieżnia elektryczna do biegania i chodzenia APVsport APV5000 S, ekran TFT Android 7 cali, pas biegowy 130 x 40 cm", "sku": "APV8000-5-1-1-1-1-2", "brand": {"@type": "Brand", "name": "APVsport"}, "image": ["https://treg.pl/img/o/bdeb806d8e68.webp", "https://treg.pl/img/o/a9333dd7973c.webp", "https://treg.pl/img/o/287451465042.webp"], "offers": {"@type": "Offer", "url": "https://treg.pl/bieznia-apv5000-s/", "priceCurrency": "PLN", "price": "5790.00", "availability": "https://schema.org/BackOrder", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TREG Łukasz Pawluczuk"}}}]}</script>
 </head>
@@ -1511,7 +1525,7 @@ if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:'smoo
 /* klient 30.11 13:33: wyrazne powiekszenie zdjec po najechaniu (komputer): warstwa nad trescia ok. 1,7x, z cieniem, w granicach ekranu i rozdzielczosci pliku; klik = lightbox */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){d.documentElement.classList.add('js-zoom');var zw=null,zt=null;
 function zdejmij(){clearTimeout(zt);if(zw){var x=zw;zw=null;x.style.opacity='0';x.style.transform='scale(.75)';setTimeout(function(){x.remove()},180)}}
-d.querySelectorAll('.opis .oi img').forEach(function(im){var b=im.closest('.oi');
+d.querySelectorAll('.opis:not(.opw) .oi img').forEach(function(im){var b=im.closest('.oi');
 b.addEventListener('mouseenter',function(){zdejmij();zt=setTimeout(function(){if(innerWidth<901)return;var r=im.getBoundingClientRect();if(r.width<40)return;
 var src=b.dataset.lb||im.currentSrc||im.src,nw=im.naturalWidth||r.width,k=Math.min(1.7,nw/r.width,(innerWidth-32)/r.width,(innerHeight-32)/r.height);if(k<1.15)k=Math.min(1.15,(innerWidth-32)/r.width,(innerHeight-32)/r.height);
 var w=r.width*k,h=r.height*k,x=Math.max(16,Math.min(innerWidth-16-w,r.left+r.width/2-w/2)),y=Math.max(16,Math.min(innerHeight-16-h,r.top+r.height/2-h/2));
